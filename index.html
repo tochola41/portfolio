@@ -187,7 +187,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 textarea{min-height:110px;resize:vertical}
 footer{background:#000;color:#8a8a85;padding:32px 0;font-size:.88rem;border-top:1px solid var(--line-d)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.wa{position:fixed;right:18px;bottom:18px;background:var(--acc);color:var(--acc-fg);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:60}
 
 /* customize panel (owner only) */
 #cz-btn{position:fixed;left:18px;bottom:18px;z-index:70;background:#fff;color:#000;border:1.5px solid #000;border-radius:99px;padding:12px 18px;font-weight:700;font-family:var(--fb);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
@@ -321,7 +320,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;op
 <section class="dark" id="work"><div class="wrap">
   <div class="mono muted rv">Selected work</div>
   <h2 class="rv">Things I've designed and built.</h2>
-  <p class="sub muted rv">Live demos and screenshots available on request.</p>
+  <p class="sub muted rv">Tap any project to walk through it screen by screen.</p>
   <div class="grid">
 
     <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:100%"></i></div></div></div>
@@ -377,6 +376,27 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;op
       <div class="row"><b>Solution:</b> 29 synthesised effects, shout-outs in English, Swahili and Sheng, a one-click name pack, and recording through the same effects.</div>
       <div class="tags"><span>Python</span><span>Desktop app</span><span>Audio</span></div></div></div>
 
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="ln w" style="width:45%"></div><div class="cols"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div></div></div>
+      <div class="body"><h3>MacFlex: footwear shop website</h3>
+      <p>A premium online shop for a footwear brand, with an admin page to manage stock and prices.</p>
+      <div class="row"><b>Problem:</b> customers could only see the shoes by visiting the shop or asking for photos on WhatsApp.</div>
+      <div class="row"><b>Solution:</b> a catalogue for men, women, kids, sandals and sale items, with sizes, cart and ordering, plus an admin page for products and prices.</div>
+      <div class="tags"><span>Online shop</span><span>Admin page</span><span>JavaScript</span><span>Python</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="ln w" style="width:55%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div></div></div>
+      <div class="body"><h3>Kaka Tech: phone repair shop system</h3>
+      <p>A website, till (POS) and repair tracker for a phone spares and repairs shop.</p>
+      <div class="row"><b>Problem:</b> repairs were tracked on paper, customers kept calling to ask if their phone was ready, and stock was hard to count.</div>
+      <div class="row"><b>Solution:</b> a public site where customers check repair status, a POS for spares sales with receipts, a repair board for technicians, stock and full financial books.</div>
+      <div class="tags"><span>POS</span><span>Repair tracking</span><span>Web app</span><span>Books</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="ln w" style="width:35%"></div></div></div>
+      <div class="body"><h3>Sokoni Hub: local marketplace</h3>
+      <p>A multi-vendor marketplace where local sellers open their own shops on one website.</p>
+      <div class="row"><b>Problem:</b> small sellers can't each afford a website, and buyers can't find them online.</div>
+      <div class="row"><b>Solution:</b> vendors join by invitation and run their own shop pages and orders, while the owner earns a commission on every sale.</div>
+      <div class="tags"><span>Flask</span><span>Marketplace</span><span>Vendor dashboards</span></div></div></div>
+
   </div>
 </div></section>
 
@@ -423,7 +443,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;op
     <div class="edu rv"><b>Programming training</b><span class="muted">Certificate · 2022</span></div>
     <div class="edu rv"><b>High school teacher</b><span class="muted">Mathematics &amp; Business Studies · Academic writing</span></div>
     <div class="nums rv">
-      <div><b data-n="8">0</b><span>Projects built</span></div>
+      <div><b data-n="11">0</b><span>Projects built</span></div>
       <div><b data-n="2">0</b><span>M-Pesa-ready systems</span></div>
       <div><b data-n="2">0</b><span>Languages (EN / SW)</span></div>
     </div>
@@ -489,7 +509,6 @@ for(var k in SOCIALS){if(SOCIALS[k])h+='<a href="'+SOCIALS[k]+'" target="_blank"
 if(h){var d=document.createElement('div');d.style.cssText='width:100%;margin-top:10px;font-size:.9rem';d.innerHTML='Follow: '+h;w.appendChild(d)}})();
 </script>
 
-<a class="wa" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
 
 <!-- Owner customize panel: only visible when opened from your own computer (file) or with ?edit -->
 <button id="cz-btn" type="button">✎ Customize</button>
@@ -600,23 +619,30 @@ window.addEventListener('scroll',function(){var h=document.documentElement;var p
   setTimeout(function(){},0);
 })();
 // demo buttons on the project cards (same order as the cards on the page)
-// When a project goes online, paste its link between the quotes and the button becomes "Live demo".
+// walk = the walkthrough page in work/<folder>/ ; live = the real site if it is online (adds a second button).
+// If a walkthrough is missing, the button falls back to asking on WhatsApp.
 var DEMOS=[
-  {name:'Tabby T',url:''},
-  {name:'Biashara',url:''},
-  {name:'the Café ordering system',url:''},
-  {name:'My Account ledger',url:''},
-  {name:'the Business books',url:''},
-  {name:'PDF Signer',url:''},
-  {name:'Mtaa Yangu',url:''},
-  {name:'DJ2san',url:''}
+  {name:'Tabby T',walk:'work/tabby-t/'},
+  {name:'Biashara',walk:'work/biashara/'},
+  {name:'the Café ordering system',walk:'work/cafe/',live:'https://rasunas.com'},
+  {name:'My Account ledger',walk:'work/my-account/'},
+  {name:'the Business books',walk:'work/business-books/'},
+  {name:'PDF Signer',walk:'work/pdf-signer/'},
+  {name:'Mtaa Yangu',walk:'work/mtaa-yangu/'},
+  {name:'DJ2san',walk:'work/dj2san/'},
+  {name:'MacFlex',walk:'work/macflex/'},
+  {name:'Kaka Tech',walk:'work/kaka-tech/'},
+  {name:'Sokoni Hub',walk:'work/sokoni-hub/'}
 ];
 document.querySelectorAll('.proj .body').forEach(function(b,i){
   var d=DEMOS[i];if(!d)return;
-  var a=document.createElement('a');a.className='btn demo';a.target='_blank';a.rel='noopener';
-  if(d.url){a.href=d.url;a.textContent='Live demo ↗'}
-  else{a.href='https://wa.me/254726630656?text='+encodeURIComponent('Hi Tom, I would like to see a demo of '+d.name+'.');a.textContent='Request a demo →'}
-  b.appendChild(a);
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-top:22px';
+  var a=document.createElement('a');a.className='btn demo';a.style.marginTop='0';
+  if(d.walk){a.href=d.walk;a.textContent='See the walkthrough →'}
+  else{a.href='https://wa.me/254726630656?text='+encodeURIComponent('Hi Tom, I would like to see a demo of '+d.name+'.');a.target='_blank';a.rel='noopener';a.textContent='Request a demo →'}
+  wrap.appendChild(a);
+  if(d.live){var l=document.createElement('a');l.className='btn ghost demo';l.style.marginTop='0';l.href=d.live;l.target='_blank';l.rel='noopener';l.textContent='Visit live site ↗';wrap.appendChild(l)}
+  b.appendChild(wrap);
 });
 // animated counters
 document.querySelectorAll('[data-n]').forEach(function(el){
