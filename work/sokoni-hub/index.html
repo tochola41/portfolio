@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sokoni Hub | Walkthrough | Tom Ochola</title>
+<meta name="description" content="Sokoni Hub: a local marketplace where shoppers find every business in their area, see prices and order, and the owner earns a commission.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/walk.css">
+<style>.zoom img{height:auto}</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../../">Tom Ochola<i>.</i></a><a class="back" href="../../#work">← All projects</a></div></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Project walkthrough</div>
+  <h1>Sokoni Hub: every shop and service in your area, in one place</h1>
+  <p class="lede">A local marketplace for an estate or town. Shoppers pick their area, see real prices and order or book in minutes with no sign-up. Businesses join by invite and manage their own products and orders. The owner earns a small commission on every completed order.</p>
+  <div class="tags"><span>Marketplace</span><span>Orders and bookings</span><span>Commission tracking</span><span>WhatsApp links</span><span>Python</span></div>
+  <span class="sample">Shown with sample data</span>
+  <div class="facts">
+    <div class="fact"><b>For shoppers</b><span>Browse by area and category, order with a name and phone number only.</span></div>
+    <div class="fact"><b>For businesses</b><span>Their own page, products with photos, incoming orders and a commission statement.</span></div>
+    <div class="fact"><b>For the owner</b><span>Invites, all orders, commission per category or business, and a jobs board.</span></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#shop">Shoppers</a><a href="#vendor">Businesses</a><a href="#owner">Owner</a><a href="#jobs">Jobs</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="shop">
+    <div class="head"><div class="eyebrow">01</div><h2>Shopping and ordering</h2><p>Shoppers choose their area and see every business near them, from eateries and chemists to welders and lodges. They order or book without an account and get a link to follow the order.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/</div><button class="zoom" type="button" aria-label="Enlarge: Home page"><img src="02-home-area.jpg" alt="Home page: Pick an area, search for anything, or browse 43 clear categories." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Home page</h3><p>Pick an area, search for anything, or browse 43 clear categories.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/browse?q=gas</div><button class="zoom" type="button" aria-label="Enlarge: Search"><img src="03-browse.jpg" alt="Search: Search finds businesses and the exact products they sell, with prices." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Search</h3><p>Search finds businesses and the exact products they sell, with prices.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/b/mama-pendo-eatery</div><button class="zoom" type="button" aria-label="Enlarge: A business page"><img src="04-business.jpg" alt="A business page: Photos, opening hours, delivery or pickup, prices and verified customer ratings." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>A business page</h3><p>Photos, opening hours, delivery or pickup, prices and verified customer ratings.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/b/mama-pendo-eatery/order</div><button class="zoom" type="button" aria-label="Enlarge: Checkout"><img src="05-checkout.jpg" alt="Checkout: Name, phone and pickup or delivery. Payment goes straight to the business." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Checkout</h3><p>Name, phone and pickup or delivery. Payment goes straight to the business.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/o/order-link</div><button class="zoom" type="button" aria-label="Enlarge: Order link"><img src="06-track.jpg" alt="Order link: The shopper follows the order here and can send it to the business on WhatsApp." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Order link</h3><p>The shopper follows the order here and can send it to the business on WhatsApp.</p></figcaption>
+      </figure>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Home page on a phone"><img src="p01-home.jpg" alt="Home page on a phone: Built for phones first. Scroll inside the frame to see the whole page." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>Home page on a phone</h3><p>Built for phones first. Scroll inside the frame to see the whole page.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Choosing items"><img src="p02-business.jpg" alt="Choosing items: Tap plus and minus. The total updates as you go." loading="lazy" width="780" height="2988"></button></div>
+        <figcaption><h3>Choosing items</h3><p>Tap plus and minus. The total updates as you go.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Checkout on a phone"><img src="p03-checkout.jpg" alt="Checkout on a phone: A short form, no password, no account." loading="lazy" width="780" height="2464"></button></div>
+        <figcaption><h3>Checkout on a phone</h3><p>A short form, no password, no account.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Rate the order"><img src="p04-track.jpg" alt="Rate the order: Only customers who completed an order can leave a rating, so ratings are real." loading="lazy" width="780" height="2178"></button></div>
+        <figcaption><h3>Rate the order</h3><p>Only customers who completed an order can leave a rating, so ratings are real.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="vendor">
+    <div class="head"><div class="eyebrow">02</div><h2>The business owner&#x27;s side</h2><p>Each business gets its own login from an invite link, sets up its page and goes live straight away. It sees new orders, marks them done and knows exactly what commission it owes.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/vendor</div><button class="zoom" type="button" aria-label="Enlarge: Business dashboard"><img src="10-vendor.jpg" alt="Business dashboard: New orders waiting, sales, rating and commission due, with a button to share the page on WhatsApp." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Business dashboard</h3><p>New orders waiting, sales, rating and commission due, with a button to share the page on WhatsApp.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/vendor/orders</div><button class="zoom" type="button" aria-label="Enlarge: Orders"><img src="11-orders.jpg" alt="Orders: Confirm, complete or cancel each order. The customer&#x27;s phone shows only after they order." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Orders</h3><p>Confirm, complete or cancel each order. The customer&#x27;s phone shows only after they order.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/vendor/products</div><button class="zoom" type="button" aria-label="Enlarge: My products"><img src="12-products.jpg" alt="My products: Add products and services with a price, unit and photo. Hide items that are out of stock." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>My products</h3><p>Add products and services with a price, unit and photo. Hide items that are out of stock.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/vendor/profile</div><button class="zoom" type="button" aria-label="Enlarge: Business profile"><img src="13-profile.jpg" alt="Business profile: Name, category, area, hours, delivery or pickup and a cover photo." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Business profile</h3><p>Name, category, area, hours, delivery or pickup and a cover photo.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/vendor/statement</div><button class="zoom" type="button" aria-label="Enlarge: Commission statement"><img src="14-statement.jpg" alt="Commission statement: Commission on each completed order, what has been paid and the balance." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Commission statement</h3><p>Commission on each completed order, what has been paid and the balance.</p></figcaption>
+      </figure>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Orders on a phone"><img src="p10-vendor-orders.jpg" alt="Orders on a phone: Most traders run it from their phone, right at the counter." loading="lazy" width="780" height="2572"></button></div>
+        <figcaption><h3>Orders on a phone</h3><p>Most traders run it from their phone, right at the counter.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="owner">
+    <div class="head"><div class="eyebrow">03</div><h2>The owner&#x27;s control room</h2><p>The person running the marketplace invites businesses, watches every order and records commission payments. Commission can be set for each category or for one business.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin</div><button class="zoom" type="button" aria-label="Enlarge: Overview"><img src="20-admin.jpg" alt="Overview: Live businesses, sales through the site, commission earned and still to collect, and orders left waiting." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Overview</h3><p>Live businesses, sales through the site, commission earned and still to collect, and orders left waiting.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin/vendors</div><button class="zoom" type="button" aria-label="Enlarge: Businesses"><img src="21-vendors.jpg" alt="Businesses: Every business with its orders, sales, commission rate and balance owed." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Businesses</h3><p>Every business with its orders, sales, commission rate and balance owed.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin/vendors/1</div><button class="zoom" type="button" aria-label="Enlarge: One business"><img src="22-vendor.jpg" alt="One business: Record an M-Pesa payment, set a custom rate, suspend or reset a login." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>One business</h3><p>Record an M-Pesa payment, set a custom rate, suspend or reset a login.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin/invites</div><button class="zoom" type="button" aria-label="Enlarge: Invites"><img src="24-invites.jpg" alt="Invites: Create an invite and send the link on WhatsApp. The business sets up its own login." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Invites</h3><p>Create an invite and send the link on WhatsApp. The business sets up its own login.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin/orders</div><button class="zoom" type="button" aria-label="Enlarge: All orders"><img src="23-orders.jpg" alt="All orders: Every order across the marketplace, filtered by status." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>All orders</h3><p>Every order across the marketplace, filtered by status.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin/catalog</div><button class="zoom" type="button" aria-label="Enlarge: Categories and commission"><img src="25-catalog.jpg" alt="Categories and commission: Set the commission for each category, for example 8% for food and 10% for services." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Categories and commission</h3><p>Set the commission for each category, for example 8% for food and 10% for services.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin/settings</div><button class="zoom" type="button" aria-label="Enlarge: Settings"><img src="26-settings.jpg" alt="Settings: Site name, area, default commission and the till businesses pay into." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Settings</h3><p>Site name, area, default commission and the till businesses pay into.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="jobs">
+    <div class="head"><div class="eyebrow">04</div><h2>Jobs and vetted workers</h2><p>A second way to earn: the owner interviews house helps, guards, cooks and other workers, lists them with first names only, and connects employers for a placement fee.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/jobs</div><button class="zoom" type="button" aria-label="Enlarge: Find a worker"><img src="07-jobs.jpg" alt="Find a worker: Filter by role, live-in or day work, pay and experience. Only interviewed workers appear." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Find a worker</h3><p>Filter by role, live-in or day work, pay and experience. Only interviewed workers appear.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin/jobs</div><button class="zoom" type="button" aria-label="Enlarge: Applicants"><img src="27-jobs.jpg" alt="Applicants: Workers who applied wait here for an interview before they are listed." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Applicants</h3><p>Workers who applied wait here for an interview before they are listed.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">sokonihub/admin/job-requests</div><button class="zoom" type="button" aria-label="Enlarge: Employer requests"><img src="28-job-requests.jpg" alt="Employer requests: Track each request from new to placed, and record the placement fee." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Employer requests</h3><p>Track each request from new to placed, and record the placement fee.</p></figcaption>
+      </figure>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: A worker&#x27;s profile"><img src="p05-worker.jpg" alt="A worker&#x27;s profile: Experience, languages and expected pay. Phone numbers stay private until the owner connects them." loading="lazy" width="780" height="3092"></button></div>
+        <figcaption><h3>A worker&#x27;s profile</h3><p>Experience, languages and expected pay. Phone numbers stay private until the owner connects them.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2>Want something like this for your business?</h2>
+  <p>I build systems like this to fit how your business already works, then train you and your staff to run them. A marketplace like this can be set up for any estate, town or trade.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20the%20Sokoni%20Hub%20marketplace%20walkthrough%20on%20your%20site." target="_blank" rel="noopener">Talk to me on WhatsApp →</a>
+    <a class="btn ghost" href="../../#work">See other projects</a>
+  </div>
+</div></div>
+<footer class="wrap">© Tom Ochola · tochola.co.ke · Screens shown with sample data; names, numbers and amounts are made up. Product photos are stock pictures.</footer>
+<script src="../assets/walk.js"></script>
+</body>
+</html>
