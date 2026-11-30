@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business books | Walkthrough | Tom Ochola</title>
+<meta name="description" content="Simple money-in and money-out books for a restaurant and an electronics shop: staff fill a phone form, the Google Sheet files it and builds the summary.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/walk.css">
+<style>.desk img,.phone img{height:auto}</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../../">Tom Ochola<i>.</i></a><a class="back" href="../../#work">← All projects</a></div></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Project walkthrough</div>
+  <h1>Business books: staff fill a form, the sheet does the sums</h1>
+  <p class="lede">Simple books for two businesses: a restaurant with two branches and a bank account, and an electronics shop. Staff record each payment on a short Google Form on their phone. The sheet files it, fills in anything left blank, and builds the summary by month, by account and by category. The restaurant also has a management workbook for stock, sales and staff hours.</p>
+  <div class="tags"><span>Google Forms</span><span>Google Sheets</span><span>Apps Script</span><span>Excel workbook</span></div>
+  <span class="sample">Shown with sample data</span>
+  <div class="facts">
+    <div class="fact"><b>Phone form</b><span>Under a minute per entry. No sheet to open.</span></div>
+    <div class="fact"><b>Fills the gaps</b><span>Blank account, type or category get the usual answer by themselves.</span></div>
+    <div class="fact"><b>Summary</b><span>Month, year, each account and each category, without typing a formula.</span></div>
+    <div class="fact"><b>Management workbook</b><span>Menu stock, daily sales and staff hours for the restaurant.</span></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#forms">The forms</a><a href="#restaurant">Restaurant books</a><a href="#shop">Electronics shop</a><a href="#management">Restaurant management</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="forms">
+    <div class="head"><div class="eyebrow">01</div><h2>The forms staff fill on the phone</h2><p>Each business has its own form link. The restaurant&#x27;s asks which branch and whether money came in or went out. The shop only records money received, so its form is even shorter.</p></div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Restaurant form"><img src="form-01-restaurant.jpg" alt="Restaurant money in and out form" loading="lazy" width="390" height="1284"></button></div>
+        <figcaption><h3>Restaurant form</h3><p>Date, branch or bank, in or out, amount, charges and who it was for.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Electronics shop form"><img src="form-02-shop.jpg" alt="Electronics shop money in form" loading="lazy" width="390" height="951"></button></div>
+        <figcaption><h3>Electronics shop form</h3><p>Date, amount, charges and the client. Four questions.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Saved"><img src="form-03-saved.jpg" alt="Form saved confirmation" loading="lazy" width="390" height="844"></button></div>
+        <figcaption><h3>Saved</h3><p>One tap to start the next entry.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="restaurant">
+    <div class="head"><div class="eyebrow">02</div><h2>The restaurant&#x27;s book</h2><p>Three tabs: Summary, Setup and Entries. Change the year and month at the top and the whole summary follows.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Summary</div><button class="zoom" type="button" aria-label="Enlarge: Summary"><img src="rest-01-summary.jpg" alt="Restaurant summary" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Summary</h3><p>Money in and out for the month and year, each branch and the bank, and a month-by-month closing balance.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Summary</div><button class="zoom" type="button" aria-label="Enlarge: By category"><img src="rest-02-categories.jpg" alt="Money in and out by category" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>By category</h3><p>Money in and money out by category. Transfers between branches and the bank are kept apart from income and spending.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Entries</div><button class="zoom" type="button" aria-label="Enlarge: Entries"><img src="rest-03-entries.jpg" alt="Restaurant entries" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Entries</h3><p>Every form answer, one line each. Categories left blank are filled in: Business Income for money in, Business Expenses for money out.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Setup</div><button class="zoom" type="button" aria-label="Enlarge: Setup"><img src="rest-04-setup.jpg" alt="Setup tab with opening balances" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Setup</h3><p>Opening balances for each account, and each balance now.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="shop">
+    <div class="head"><div class="eyebrow">03</div><h2>The electronics shop&#x27;s book</h2><p>The same book, set up for a shop that records money received. Account, type and category fill in by themselves.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Summary</div><button class="zoom" type="button" aria-label="Enlarge: Summary"><img src="shop-01-summary.jpg" alt="Electronics shop summary" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Summary</h3><p>Takings this month and this year, by Cash, M-Pesa and Bank.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Entries</div><button class="zoom" type="button" aria-label="Enlarge: Entries"><img src="shop-02-entries.jpg" alt="Electronics shop entries" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Entries</h3><p>Staff typed only date, amount and client. The sheet added M-Pesa, Money In and Business Income.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="management">
+    <div class="head"><div class="eyebrow">04</div><h2>The restaurant&#x27;s management workbook</h2><p>A separate workbook for running the kitchen and the floor: the menu with stock levels, daily sales by item, deliveries, and staff hours and pay. Yellow cells are typed, grey cells work themselves out.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">Management workbook · Summary</div><button class="zoom" type="button" aria-label="Enlarge: Daily summary"><img src="mgmt-01-summary.jpg" alt="Management workbook daily summary" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Daily summary</h3><p>Sales today and this month, items to reorder, stock value, and staff hours and pay this month.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">Management workbook · Stock</div><button class="zoom" type="button" aria-label="Enlarge: Menu and stock"><img src="mgmt-02-stock.jpg" alt="Menu and stock tab" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Menu and stock</h3><p>Every menu item with cost and selling price and profit per item. Bottled drinks are counted and flag REORDER or OUT OF STOCK.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">Management workbook · Sales</div><button class="zoom" type="button" aria-label="Enlarge: Sales"><img src="mgmt-03-sales.jpg" alt="Sales by item" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Sales</h3><p>One line per item sold: pick the code and quantity, the name and price fill in.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">Management workbook · Timesheet</div><button class="zoom" type="button" aria-label="Enlarge: Timesheet"><img src="mgmt-04-timesheet.jpg" alt="Staff timesheet" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Timesheet</h3><p>Clock-in and clock-out times give hours and pay. Night shifts past midnight count correctly.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2>Want something like this for your business?</h2>
+  <p>I build simple books like these to fit how your business already works, then train you and your staff to use them.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20the%20business%20books%20walkthrough%20on%20your%20site." target="_blank" rel="noopener">Talk to me on WhatsApp →</a>
+    <a class="btn ghost" href="../../#work">See other projects</a>
+  </div>
+</div></div>
+<footer class="wrap">© Tom Ochola · tochola.co.ke · Screens shown with sample data; names, numbers and amounts are made up.</footer>
+<script src="../assets/walk.js"></script>
+</body>
+</html>

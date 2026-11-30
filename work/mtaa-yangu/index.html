@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mtaa Yangu | Walkthrough | Tom Ochola</title>
+<meta name="description" content="Mtaa Yangu: a house-hunting website for tenants plus a property app for landlords, caretakers, agents and tenants in Kenya.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/walk.css">
+<style>.zoom img{height:auto}</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../../">Tom Ochola<i>.</i></a><a class="back" href="../../#work">← All projects</a></div></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Project walkthrough</div>
+  <h1>Mtaa Yangu: find a house without walking gate to gate</h1>
+  <p class="lede">A house-hunting website for people looking for a place to rent, and a property app for the landlords who own the houses. Visitors browse vacant houses, shortlist the ones they like and book one viewing trip. Landlords see their tenants, rent, repairs and move-outs without visiting the site.</p>
+  <div class="tags"><span>Website</span><span>Installable phone app</span><span>M-Pesa codes</span><span>Python</span><span>Works on any phone</span></div>
+  <span class="sample">Shown with sample data</span>
+  <div class="facts">
+    <div class="fact"><b>The website</b><span>For house seekers. Browse, shortlist and book a viewing with no account.</span></div>
+    <div class="fact"><b>The agent desk</b><span>For the business owner. Approve listings, confirm payments, arrange viewings.</span></div>
+    <div class="fact"><b>The property app</b><span>For landlords, caretakers, agents and tenants, each with their own login.</span></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#website">Website</a><a href="#desk">Agent desk</a><a href="#landlord">Landlord app</a><a href="#team">Caretakers and tenants</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="website">
+    <div class="head"><div class="eyebrow">01</div><h2>The website for house seekers</h2><p>Most people looking for a house are one-time visitors, so nobody has to create an account. They give a name and phone number, pay the viewing fee by M-Pesa and get a private link to follow their viewing.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/</div><button class="zoom" type="button" aria-label="Enlarge: Home page"><img src="01-home.jpg" alt="Home page: Search by estate or town, house type and the most rent you can pay." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Home page</h3><p>Search by estate or town, house type and the most rent you can pay.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/houses</div><button class="zoom" type="button" aria-label="Enlarge: All vacant houses"><img src="02-houses.jpg" alt="All vacant houses: Only houses that have been checked and approved show here, with rent and area on every card." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>All vacant houses</h3><p>Only houses that have been checked and approved show here, with rent and area on every card.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/h/12</div><button class="zoom" type="button" aria-label="Enlarge: One house"><img src="03-house.jpg" alt="One house: Photos, rent, deposit and the date it was last confirmed vacant. Fees are shown before anyone pays." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>One house</h3><p>Photos, rent, deposit and the date it was last confirmed vacant. Fees are shown before anyone pays.</p></figcaption>
+      </figure>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Home page on a phone"><img src="p01-home.jpg" alt="Home page on a phone: Most visitors come on a phone. Scroll inside the frame to see the whole page." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>Home page on a phone</h3><p>Most visitors come on a phone. Scroll inside the frame to see the whole page.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: A house on a phone"><img src="p02-house.jpg" alt="A house on a phone: Swipe through photos, ask a question, or add the house to a shortlist." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>A house on a phone</h3><p>Swipe through photos, ask a question, or add the house to a shortlist.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Shortlist"><img src="p03-shortlist.jpg" alt="Shortlist: Kept on the visitor&#x27;s phone. They tick up to five houses to see on one trip." loading="lazy" width="780" height="2730"></button></div>
+        <figcaption><h3>Shortlist</h3><p>Kept on the visitor&#x27;s phone. They tick up to five houses to see on one trip.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Book a viewing"><img src="p04-book.jpg" alt="Book a viewing: Name, phone, preferred day and the M-Pesa code for the viewing fee." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>Book a viewing</h3><p>Name, phone, preferred day and the M-Pesa code for the viewing fee.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Private viewing link"><img src="p05-viewing.jpg" alt="Private viewing link: Shows the day and status. The exact location appears only after the fee is confirmed." loading="lazy" width="780" height="2916"></button></div>
+        <figcaption><h3>Private viewing link</h3><p>Shows the day and status. The exact location appears only after the fee is confirmed.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Tell us what you want"><img src="p06-looking.jpg" alt="Tell us what you want: Areas, budget and moving date, plus help with moving if they need it." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>Tell us what you want</h3><p>Areas, budget and moving date, plus help with moving if they need it.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Their house search"><img src="p07-request.jpg" alt="Their house search: A private page where fitting houses show up as soon as they are listed." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>Their house search</h3><p>A private page where fitting houses show up as soon as they are listed.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Join the app"><img src="p08-join.jpg" alt="Join the app: Landlords, caretakers, agents and tenants join from here. Landlords wait for approval." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>Join the app</h3><p>Landlords, caretakers, agents and tenants join from here. Landlords wait for approval.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="desk">
+    <div class="head"><div class="eyebrow">02</div><h2>The agent desk for the business owner</h2><p>The back office. Nothing a landlord posts goes live until it is approved, every M-Pesa code is checked against the statement, and every viewing and placement is recorded.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/admin</div><button class="zoom" type="button" aria-label="Enlarge: Dashboard"><img src="10-desk.jpg" alt="Dashboard: What needs doing today: listings to approve, payments to confirm, viewings and requests to follow up." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Dashboard</h3><p>What needs doing today: listings to approve, payments to confirm, viewings and requests to follow up.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/admin/listings</div><button class="zoom" type="button" aria-label="Enlarge: Approve listings"><img src="11-listings.jpg" alt="Approve listings: Landlords&#x27; posts wait here. Changing a live listing&#x27;s words or photos sends it back for checking." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Approve listings</h3><p>Landlords&#x27; posts wait here. Changing a live listing&#x27;s words or photos sends it back for checking.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/admin/bookings/1</div><button class="zoom" type="button" aria-label="Enlarge: One viewing"><img src="12-viewing.jpg" alt="One viewing: Send the visitor their link on WhatsApp, set the time, and record the fee if they take a house." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>One viewing</h3><p>Send the visitor their link on WhatsApp, set the time, and record the fee if they take a house.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/admin/requests</div><button class="zoom" type="button" aria-label="Enlarge: Requests and moves"><img src="13-requests.jpg" alt="Requests and moves: People waiting for a house and their moving plans, with a WhatsApp button for each." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Requests and moves</h3><p>People waiting for a house and their moving plans, with a WhatsApp button for each.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/admin/monitor</div><button class="zoom" type="button" aria-label="Enlarge: Monitor"><img src="14-monitor.jpg" alt="Monitor: Figures across the whole system and the daily backups in one place." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Monitor</h3><p>Figures across the whole system and the daily backups in one place.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="landlord">
+    <div class="head"><div class="eyebrow">03</div><h2>The property app for landlords</h2><p>A landlord sees everything about their property without driving there: who lives where, who has paid, what is broken and who is moving out. Tenants still pay the landlord directly; the app keeps the records.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal</div><button class="zoom" type="button" aria-label="Enlarge: Dashboard"><img src="20-dashboard.jpg" alt="Dashboard: Units, vacancies, rent collected and owed, open repairs, ratings and recent activity." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Dashboard</h3><p>Units, vacancies, rent collected and owed, open repairs, ratings and recent activity.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal/payments</div><button class="zoom" type="button" aria-label="Enlarge: Rent and payments"><img src="21-payments.jpg" alt="Rent and payments: Each tenant&#x27;s balance for the month. Payments tenants report wait here until checked." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Rent and payments</h3><p>Each tenant&#x27;s balance for the month. Payments tenants report wait here until checked.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal/tenancies/2</div><button class="zoom" type="button" aria-label="Enlarge: One tenant"><img src="22-tenant.jpg" alt="One tenant: What they owe, every payment, their repairs, move-in date and rating." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>One tenant</h3><p>What they owe, every payment, their repairs, move-in date and rating.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal/tenants</div><button class="zoom" type="button" aria-label="Enlarge: Tenants"><img src="23-tenants.jpg" alt="Tenants: Everyone living in the landlord&#x27;s units, with move-in and move-out dates." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Tenants</h3><p>Everyone living in the landlord&#x27;s units, with move-in and move-out dates.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal/issues</div><button class="zoom" type="button" aria-label="Enlarge: Repairs and complaints"><img src="24-issues.jpg" alt="Repairs and complaints: Problems reported by tenants and staff, with urgent ones marked." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Repairs and complaints</h3><p>Problems reported by tenants and staff, with urgent ones marked.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal/issues/2</div><button class="zoom" type="button" aria-label="Enlarge: One repair"><img src="25-issue.jpg" alt="One repair: Updates go back and forth until it is fixed, then the tenant rates the fix." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>One repair</h3><p>Updates go back and forth until it is fixed, then the tenant rates the fix.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal/notices</div><button class="zoom" type="button" aria-label="Enlarge: Notices"><img src="26-notices.jpg" alt="Notices: Send a message to all tenants or one building, like a water cut or a meeting." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Notices</h3><p>Send a message to all tenants or one building, like a water cut or a meeting.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal/ratings</div><button class="zoom" type="button" aria-label="Enlarge: Ratings"><img src="27-ratings.jpg" alt="Ratings: How tenants rate their home and how repairs were handled." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Ratings</h3><p>How tenants rate their home and how repairs were handled.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">mtaayangu/portal/team</div><button class="zoom" type="button" aria-label="Enlarge: My team"><img src="28-team.jpg" alt="My team: The landlord adds caretakers and agents and gives each one a login." loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>My team</h3><p>The landlord adds caretakers and agents and gives each one a login.</p></figcaption>
+      </figure>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Dashboard on a phone"><img src="p20-landlord.jpg" alt="Dashboard on a phone: The same app works on a phone and can be added to the home screen." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>Dashboard on a phone</h3><p>The same app works on a phone and can be added to the home screen.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Phone menu"><img src="p21-menu.jpg" alt="Phone menu: Every section is one tap away." loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Phone menu</h3><p>Every section is one tap away.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="team">
+    <div class="head"><div class="eyebrow">04</div><h2>Caretakers, agents and tenants</h2><p>Caretakers and agents only see the properties their landlord gives them. Tenants join with a code from their landlord, then report payments and problems from their phone instead of calling.</p></div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Caretaker&#x27;s dashboard"><img src="p30-caretaker.jpg" alt="Caretaker&#x27;s dashboard: The same picture of the property, limited to the work a caretaker is allowed to do." loading="lazy" width="780" height="3800"></button></div>
+        <figcaption><h3>Caretaker&#x27;s dashboard</h3><p>The same picture of the property, limited to the work a caretaker is allowed to do.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Tenant&#x27;s home screen"><img src="p40-tenant.jpg" alt="Tenant&#x27;s home screen: Rent status, latest notices, open problems, a rating and a move-out notice." loading="lazy" width="780" height="2766"></button></div>
+        <figcaption><h3>Tenant&#x27;s home screen</h3><p>Rent status, latest notices, open problems, a rating and a move-out notice.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Rent"><img src="p41-pay.jpg" alt="Rent: How to pay the landlord, and an &quot;I&#x27;ve paid&quot; button with the M-Pesa code." loading="lazy" width="780" height="2744"></button></div>
+        <figcaption><h3>Rent</h3><p>How to pay the landlord, and an &quot;I&#x27;ve paid&quot; button with the M-Pesa code.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Report a problem"><img src="p42-issues.jpg" alt="Report a problem: Plumbing, water, security and more, followed until it is fixed." loading="lazy" width="780" height="1816"></button></div>
+        <figcaption><h3>Report a problem</h3><p>Plumbing, water, security and more, followed until it is fixed.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Notices"><img src="p43-notices.jpg" alt="Notices: Everything the landlord or caretaker has sent." loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Notices</h3><p>Everything the landlord or caretaker has sent.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2>Want something like this for your business?</h2>
+  <p>I build systems like this to fit how your business already works, then train you and your staff to run them. Rental agents, landlords and property managers can have one shaped to their own fees and rules.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20the%20Mtaa%20Yangu%20house-hunting%20walkthrough%20on%20your%20site." target="_blank" rel="noopener">Talk to me on WhatsApp →</a>
+    <a class="btn ghost" href="../../#work">See other projects</a>
+  </div>
+</div></div>
+<footer class="wrap">© Tom Ochola · tochola.co.ke · Screens shown with sample data; names, numbers and amounts are made up. House photos are stock pictures.</footer>
+<script src="../assets/walk.js"></script>
+</body>
+</html>

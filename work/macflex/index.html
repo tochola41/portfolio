@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacFlex | Walkthrough | Tom Ochola</title>
+<meta name="description" content="MacFlex: a premium footwear shop website with a bag and checkout, plus an admin page for orders, stock per size, deliveries and the homepage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/walk.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../../">Tom Ochola<i>.</i></a><a class="back" href="../../#work">← All projects</a></div></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Project walkthrough</div>
+  <h1>MacFlex: a shoe shop that sells online and counts every pair</h1>
+  <p class="lede">A premium footwear website for men, women and children, with its own admin page. Customers pick a style and size and place an order. The owner sees the order within seconds, confirms the sale, and the stock for that exact size goes down by itself.</p>
+  <div class="tags"><span>Online shop</span><span>Stock by size</span><span>Orders and sales</span><span>Deliveries by area</span><span>Works on phones</span></div>
+  <span class="sample">Shown with sample data</span>
+  <div class="facts">
+    <div class="fact"><b>Shop website</b><span>Men, women, children, sandals and sale pages, quick view and a bag.</span></div>
+    <div class="fact"><b>Orders arrive live</b><span>New orders show on the admin page with a sound and a badge.</span></div>
+    <div class="fact"><b>Stock per size</b><span>Every size has its own count. Sold out sizes can't be ordered.</span></div>
+    <div class="fact"><b>Owner controls the site</b><span>Change prices, photos, banner text and sections without a developer.</span></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#shop">The shop</a><a href="#buy">Buying</a><a href="#orders">Orders</a><a href="#stock">Stock and site</a><a href="#phone">On a phone</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="shop">
+    <div class="head"><div class="eyebrow">01</div><h2>The shop customers see</h2><p>A calm, premium look with real product photos. Each department has its own page with filters and search.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Home</div><button class="zoom" type="button" aria-label="Enlarge: Home page"><img src="01-home.jpg" alt="MacFlex home page with a large shop photo and Shop Men, Shop Women and Shop Children buttons" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Home page</h3><p>A strong first look. The top bar scrolls delivery and payment messages the owner can change.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Home</div><button class="zoom" type="button" aria-label="Enlarge: Departments"><img src="02-home-departments.jpg" alt="Three department tiles for Men, Women and Children" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Shop by department</h3><p>One tap takes the customer to men, women or children. Style counts update on their own.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Men</div><button class="zoom" type="button" aria-label="Enlarge: Men"><img src="03-men.jpg" alt="Men's shoes page with filters for sneakers, loafers, formal, boots and sandals" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Men</h3><p>Filter by type, search, show only what is in stock, or sort by price.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Women</div><button class="zoom" type="button" aria-label="Enlarge: Women"><img src="04-women.jpg" alt="Women's shoes page with heels, sandals and flats" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Women</h3><p>Labels like New, Bestseller and Sale help customers spot the right pair fast.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Children</div><button class="zoom" type="button" aria-label="Enlarge: Children"><img src="05-kids.jpg" alt="Children's shoes page" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Children</h3><p>A separate page for school shoes, sneakers and boots for little feet.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Sandals</div><button class="zoom" type="button" aria-label="Enlarge: Sandals"><img src="06-sandals.jpg" alt="Sandals page for men and women" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Sandals</h3><p>All sandals in one place, from every department.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Sale</div><button class="zoom" type="button" aria-label="Enlarge: Sale"><img src="07-sale.jpg" alt="Sale page showing reduced items" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Sale</h3><p>When the owner sets an old price, the item shows here with the old price crossed out.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="buy">
+    <div class="head"><div class="eyebrow">02</div><h2>Choosing a size and ordering</h2><p>No account needed. The customer picks a size, adds to the bag, and places the order in under a minute.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Women</div><button class="zoom" type="button" aria-label="Enlarge: Quick view"><img src="08-product.jpg" alt="Quick view of a shoe with price, description and size buttons" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Quick view</h3><p>Photo, price, description and sizes. A size that is sold out is greyed out so it can't be ordered.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Women</div><button class="zoom" type="button" aria-label="Enlarge: Bag"><img src="09-bag.jpg" alt="Shopping bag with one item, totals, delivery and the customer details form" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>The bag</h3><p>Totals and delivery fee are worked out for the customer. They pick their county and area from a list.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex shop · Women</div><button class="zoom" type="button" aria-label="Enlarge: Order received"><img src="10-order-received.jpg" alt="Order received message with an order number and a button to message the shop on WhatsApp" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Order received</h3><p>The customer gets an order number and can follow up on WhatsApp. The order is already with the shop.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="orders">
+    <div class="head"><div class="eyebrow">03</div><h2>Orders, sales and deliveries</h2><p>The owner's admin page. Orders come in on their own, and nothing leaves stock until the owner confirms the sale.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">MacFlex admin</div><button class="zoom" type="button" aria-label="Enlarge: Dashboard"><img src="11-dashboard.jpg" alt="Admin dashboard with sales today, sales this month, orders sold and orders waiting to be marked sold" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Dashboard</h3><p>Sales today and this month, recent sales, and new orders waiting for the owner.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex admin</div><button class="zoom" type="button" aria-label="Enlarge: Confirm sale"><img src="18-confirm-sale.jpg" alt="Confirm sale window showing the order, payment type and a confirm tick box" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Confirm the sale</h3><p>Check the order, choose how it was paid, tick and confirm. Only then do the pairs come off stock.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex admin</div><button class="zoom" type="button" aria-label="Enlarge: Orders and sales"><img src="12-sales.jpg" alt="Orders and sales page with totals, a sales chart and best sellers" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Sales report</h3><p>Total sales, average order, delivery fees, a chart by day and the best selling shoes. Filter by any period.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex admin</div><button class="zoom" type="button" aria-label="Enlarge: Order list"><img src="13-orders.jpg" alt="List of orders with status, area, items and buttons to message, edit, reverse or cancel" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Every order in one list</h3><p>Sales by department and payment type, then each order with buttons to message the customer, edit, reverse or cancel.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex admin</div><button class="zoom" type="button" aria-label="Enlarge: Deliveries"><img src="14-deliveries.jpg" alt="Deliveries page grouping orders by area with pairs to pack and cash to collect" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Deliveries by area</h3><p>Orders are grouped by area so one rider trip covers many customers. Print a delivery sheet and see cash to collect.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="stock">
+    <div class="head"><div class="eyebrow">04</div><h2>Stock and the website, run by the owner</h2><p>Keep stock right for every size, and change what the website says without calling a developer.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">MacFlex admin</div><button class="zoom" type="button" aria-label="Enlarge: Stock"><img src="15-stock.jpg" alt="Stock page with a count for each shoe size and plus and minus buttons" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Stock for each size</h3><p>Plus and minus for each size. Low sizes turn amber and empty sizes turn red, so you know what to restock.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex admin</div><button class="zoom" type="button" aria-label="Enlarge: Products and prices"><img src="16-products.jpg" alt="Products and prices page for editing names, prices, photos and departments" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Products and prices</h3><p>Add a new style, upload its photo, set the price, put it on sale or hide it.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">MacFlex admin</div><button class="zoom" type="button" aria-label="Enlarge: Homepage editor"><img src="17-homepage-editor.jpg" alt="Homepage editor with the top bar messages, banner photo, headline and section switches" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Homepage editor</h3><p>Change the banner photo, headline, top bar messages and which sections show on the home page.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="phone">
+    <div class="head"><div class="eyebrow">05</div><h2>On a phone</h2><p>Most customers shop from their phone, so every page is built for a small screen first. The owner can run the admin page from a phone too.</p></div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Home on a phone"><img src="p1-home.jpg" alt="MacFlex home page on a phone" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Home</h3><p>Big buttons, easy to tap.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Men on a phone"><img src="p2-men.jpg" alt="Men's shoes page on a phone" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Department page</h3><p>Filters and products fit the screen.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Bag on a phone"><img src="p4-bag.jpg" alt="Shopping bag and order form on a phone" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Bag and order</h3><p>Name, phone and area, then place order.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Admin on a phone"><img src="p5-admin.jpg" alt="MacFlex admin dashboard on a phone" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Admin on the go</h3><p>Check sales and new orders from anywhere.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2>Want something like this for your business?</h2>
+  <p>I build systems like this to fit how your business already works, then train you and your staff to run them.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20the%20MacFlex%20shop%20walkthrough%20on%20your%20site." target="_blank" rel="noopener">Talk to me on WhatsApp →</a>
+    <a class="btn ghost" href="../../#work">See other projects</a>
+  </div>
+</div></div>
+<footer class="wrap">© Tom Ochola · tochola.co.ke · Screens shown with sample data; names, numbers and amounts are made up.</footer>
+<script src="../assets/walk.js"></script>
+</body>
+</html>
