@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasunas Café Ordering | Walkthrough | Tom Ochola</title>
+<meta name="description" content="Screen-by-screen walkthrough of the Rasunas café website: online menu, M-Pesa checkout, order and rider tracking, plus the owner's page for orders, stock, money and offers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/walk.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../../index.html">Tom Ochola<i>.</i></a><a class="back" href="../../index.html#work">← All projects</a></div></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Project walkthrough</div>
+  <h1>Rasunas Café: order online, run the café from one page</h1>
+  <p class="lede">A website for a Nairobi café where customers see the menu, order, pay with M-Pesa and follow their order, even watch the rider on a map. The owner gets a private page to handle orders, stock, money, offers and catering requests. It is live and in daily use.</p>
+  <div class="tags"><span>Ordering website</span><span>M-Pesa till payments</span><span>Owner dashboard</span><span>Stock and recipes</span><span>Rider tracking</span><span>Works on any phone</span></div>
+  <span class="sample">Shown with sample data</span>
+  <div class="cta"><a class="btn" href="https://rasunas.com" target="_blank" rel="noopener">Visit the live site ↗</a></div>
+  <div class="facts">
+    <div class="fact"><b>For customers</b><span>Menu with photos, cart, checkout, M-Pesa steps, order tracking, catering quotes.</span></div>
+    <div class="fact"><b>For the owner</b><span>Orders, stock that counts itself down, money in and out, offers, catering and settings.</span></div>
+    <div class="fact"><b>No app to install</b><span>Opens in the browser on any phone or computer. New orders also ping the owner's phone.</span></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#menu">Menu</a><a href="#order">Ordering and M-Pesa</a><a href="#track">Tracking</a><a href="#phone">On a phone</a><a href="#owner">Owner: orders</a><a href="#stock">Stock and money</a><a href="#grow">Offers and catering</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="menu">
+    <div class="head"><div class="eyebrow">01</div><h2>The menu customers see</h2><p>Every dish with a photo and price, grouped so people find what they want fast. Today's special and running offers sit right at the top.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com</div><button class="zoom" type="button" aria-label="Enlarge: Home page with offer"><img src="01-home.jpg" alt="Home page with a meal offer banner and a discount code card" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Home page with offers</h3><p>A meal on offer gets a big banner with the new price. Discount codes show as cards the customer can claim in one tap.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#today</div><button class="zoom" type="button" aria-label="Enlarge: Today's special"><img src="02-today.jpg" alt="Today's breakfast special with photos of each item and the price" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Today's special</h3><p>The site knows the day of the week and shows that day's breakfast deal, with a photo of each item in it.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#specials</div><button class="zoom" type="button" aria-label="Enlarge: Daily specials"><img src="03-specials.jpg" alt="Weekly list of breakfast specials, one per day, with Order on WhatsApp buttons" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>The whole week of specials</h3><p>One card per day, today highlighted. Customers can order a special straight on WhatsApp.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#menu</div><button class="zoom" type="button" aria-label="Enlarge: Menu"><img src="04-menu.jpg" alt="Menu grid with dish photos, categories, prices and Add buttons" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Menu with photos</h3><p>Tap a category or search. Anything that has run out of stock shows "Sold out" by itself.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#menu</div><button class="zoom" type="button" aria-label="Enlarge: Platters"><img src="05-platters.jpg" alt="Sharing platters with a list of what each one includes" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Sharing platters</h3><p>Platters have their own side, each with how many people it serves and a ticked list of what comes in it.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="head"><div class="eyebrow">02</div><h2>Ordering and paying with M-Pesa</h2><p>The customer fills a cart, chooses dine in, pickup or delivery, and pays the way they like. Packaging is added only for takeaway, never for dine in.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#menu</div><button class="zoom" type="button" aria-label="Enlarge: Cart"><img src="06-cart.jpg" alt="Cart drawer with three items, quantities and subtotal" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Cart</h3><p>Change quantities with plus and minus. The subtotal updates as they go.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#menu</div><button class="zoom" type="button" aria-label="Enlarge: Checkout"><img src="07-checkout.jpg" alt="Checkout form with name, phone, pickup chosen, M-Pesa chosen and a discount code applied" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Checkout</h3><p>Name, phone, how they get the food, how they pay. A discount code takes money off before they place the order.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#menu</div><button class="zoom" type="button" aria-label="Enlarge: M-Pesa step"><img src="08-mpesa.jpg" alt="Order placed screen with an order code and step-by-step M-Pesa till payment instructions" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Order placed, pay by M-Pesa</h3><p>The customer gets an order code and clear Lipa na M-Pesa steps with the till number and amount, then pastes their M-Pesa code for the café to confirm.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="track">
+    <div class="head"><div class="eyebrow">03</div><h2>Order tracking, with the rider on a map</h2><p>No more "is my food ready?" calls. The customer sees each step as the kitchen moves the order along.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#track</div><button class="zoom" type="button" aria-label="Enlarge: Order tracking"><img src="09-track.jpg" alt="Tracking page showing order steps, the rider's name, distance away, and a map with the rider and the house" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Track my order</h3><p>Received, preparing, ready, on the way, delivered. For deliveries the rider shows live on a map with how far away they are and a Call button.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/#catering</div><button class="zoom" type="button" aria-label="Enlarge: Catering request"><img src="10-catering.jpg" alt="Outside catering section with event types and a request a quote form" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Outside catering quotes</h3><p>Weddings, office lunches, church events. People send the date, number of guests and budget, and the request lands in the owner's page.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="phone">
+    <div class="head"><div class="eyebrow">04</div><h2>On a phone</h2><p>Most customers order from their phone, so every screen is built for a small screen first. Scroll inside each phone to see the full screen.</p></div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Phone home"><img src="p-01-home.jpg" alt="Phone view of the home page with the meal offer" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Home</h3><p>Offers first, big buttons, easy to read.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Phone menu"><img src="p-04-menu.jpg" alt="Phone view of the menu with categories and search" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Menu</h3><p>Swipe the categories, or search by name.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Phone cart"><img src="p-06-cart.jpg" alt="Phone view of the cart" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Cart</h3><p>Full-screen cart with one big Checkout button.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Phone checkout"><img src="p-07-checkout.jpg" alt="Phone view of checkout" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Checkout</h3><p>Short form, thumb-sized choices.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Phone M-Pesa"><img src="p-08-mpesa.jpg" alt="Phone view of the M-Pesa payment steps" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>M-Pesa steps</h3><p>Pay from the same phone, then paste the code.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Phone tracking"><img src="p-09-track.jpg" alt="Phone view of order tracking with the rider on the way" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Tracking</h3><p>Steps, rider, and the map below.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Rider page"><img src="p-33-rider.jpg" alt="Rider's delivery page with address, items, cash to collect and a Delivered button" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>The rider's page</h3><p>The rider gets a link: address, what to carry, cash to collect, directions, and one tap when delivered.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Owner orders on phone"><img src="p-22-orders.jpg" alt="Owner's orders list on a phone" loading="lazy" width="780" height="1688"></button></div>
+        <figcaption><h3>Owner, on the go</h3><p>The owner's page works on a phone too, so orders can be handled from anywhere.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="owner">
+    <div class="head"><div class="eyebrow">05</div><h2>The owner's page: today at a glance, every order</h2><p>A private page behind a PIN. It refreshes by itself and beeps when a new order comes in.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Dashboard"><img src="21-dashboard.jpg" alt="Owner dashboard with sales today, orders, payments to verify, profit this month, a 7-day sales chart, top sellers and low stock" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Dashboard</h3><p>Sales today, orders in progress, payments to check, profit this month, best sellers and what is running low.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Orders"><img src="22-orders.jpg" alt="Orders list with status, customer, items, payment and rider details" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Orders</h3><p>One tap to start preparing, mark ready, confirm payment or cancel. The M-Pesa code the customer sent sits right on the order.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Delivery price"><img src="23-delivery-price.jpg" alt="Delivery order waiting for the owner to set a delivery price, with a map distance button" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Delivery price per order</h3><p>See how far the customer is on the map, send the delivery price, and the customer accepts it on their tracking page.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Menu editor"><img src="24-admin-menu.jpg" alt="Menu items table with photo, price, cost and status" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Menu editor</h3><p>Add dishes, change prices and photos, hide a dish for the day. No need to call a developer.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Daily specials editor"><img src="30-specials-editor.jpg" alt="Editor for the weekly breakfast specials" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Daily specials editor</h3><p>Change each day's special, its price and what it includes. The website updates straight away.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="stock">
+    <div class="head"><div class="eyebrow">06</div><h2>Stock and money</h2><p>Each dish has a recipe, so when an order is cooked the ingredients come off the stock count by themselves. Expenses go in, profit comes out.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Recipe"><img src="25-recipe.jpg" alt="Edit menu item form with a recipe of ingredients per serving" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Recipes</h3><p>Say what goes into one plate. The system then knows the cost of each dish and what to deduct from stock.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Inventory"><img src="26-inventory.jpg" alt="Inventory table with stock levels, reorder levels, unit cost and value" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Inventory</h3><p>How much is left, when to reorder, and what the stock is worth. Record restocks and wastage in a few taps.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Money"><img src="27-money.jpg" alt="Money page with paid sales, expenses, net profit and a list of recent expenses" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Money</h3><p>Paid sales, expenses and net profit for the month, plus money still owed on open orders.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="grow">
+    <div class="head"><div class="eyebrow">07</div><h2>Offers, customers and catering</h2><p>Tools to bring people back and to keep big jobs from slipping through the cracks.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Marketing"><img src="28-marketing.jpg" alt="Marketing page with announcement banner, social links and the meal offer form" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Marketing</h3><p>Put a dish on offer, run discount codes, show a notice at the top of the site, and add WhatsApp and social links.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Customer list"><img src="28b-customers.jpg" alt="Customer list with number of orders, total spent, last order and a WhatsApp button" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Customer list</h3><p>Who orders most and how much they spend, with a WhatsApp button to send them an offer.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Catering requests"><img src="29-catering.jpg" alt="Catering requests with status, quote, deposit and private notes" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Catering requests</h3><p>Every event request in one list. Track the quote, deposit and status from new to confirmed.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">rasunas.com/admin</div><button class="zoom" type="button" aria-label="Enlarge: Settings"><img src="32-settings.jpg" alt="Settings with café details, M-Pesa till, delivery options, PIN change and brand colour" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Settings</h3><p>Phone, address, hours, M-Pesa till, delivery rules, brand colour and photo. The owner changes their own PIN here.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2>Want something like this for your business?</h2>
+  <p>I build systems like this to fit how your business already works, then train you and your staff to run them. It works for cafés, restaurants, butcheries, bakeries and any shop that takes orders.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20the%20Rasunas%20caf%C3%A9%20ordering%20website%20walkthrough%20on%20your%20site." target="_blank" rel="noopener">Talk to me on WhatsApp →</a>
+    <a class="btn ghost" href="https://rasunas.com" target="_blank" rel="noopener">Visit the live site ↗</a>
+    <a class="btn ghost" href="../../index.html#work">See other projects</a>
+  </div>
+</div></div>
+<footer class="wrap">© Tom Ochola · tochola.co.ke · Screens shown with sample data; names, numbers and amounts are made up.</footer>
+<script src="../assets/walk.js"></script>
+</body>
+</html>
