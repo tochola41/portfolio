@@ -79,3 +79,28 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
 .lb{position:relative;max-height:92vh;overflow:auto;border-radius:10px;background:var(--surface)}
 .lb img{margin:0 auto}
 .lb .close{position:sticky;top:8px;float:right;margin:8px;z-index:2}
+
+/* download button */
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.print-only{display:none}
+
+/* PDF / print version: light pages, every screen shown, nothing interactive */
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  :root{--bg:#fff;--surface:#fff;--surface2:#f4f4f2;--line:#dcdcd6;--fg:#111;--mut:#555;--acc:#0c7a4d;--frame:#222;--sample:#8a5a00;--sample-bg:#fff3d6;color-scheme:light}
+  body{font-size:11pt;background:#fff}
+  .bar,.top .back,.dl,dialog,.end .btn.ghost{display:none!important}
+  .print-only{display:block}
+  .mast .wrap{padding-block:10px 18px}
+  section{padding-block:22px 0}
+  .head{break-after:avoid}
+  figure{break-inside:avoid}
+  .screens{grid-template-columns:1fr;gap:18px}
+  .phones{grid-template-columns:repeat(3,1fr);gap:14px}
+  .phone{height:auto;max-height:none;overflow:visible;border-width:6px;border-radius:18px}
+  .phone img{max-height:150mm;width:auto;margin:0 auto}
+  .desk img{max-height:200mm;width:auto;margin:0 auto}
+  .end{margin-top:24px;break-inside:avoid}
+  .end .btn{border:1px solid #0c7a4d;color:#fff;background:#0c7a4d}
+  a{text-decoration:none}
+}
