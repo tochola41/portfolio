@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabby T | Walkthrough | Tom Ochola</title>
+<meta name="description" content="Tabby T: a money app for Kenya. Record M-Pesa, cash and bank money from your phone; your Google Sheet builds the budget and statements.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/walk.css">
+<style>.desk img,.phone img{height:auto}</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../../index.html">Tom Ochola<i>.</i></a><a class="back" href="../../index.html#work">← All projects</a></div></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Project walkthrough</div>
+  <h1>Tabby T: every shilling, tallied</h1>
+  <p class="lede">A money app for people in Kenya. You record money in and money out from your phone, in English or Kiswahili. Behind it, your own Google Sheet keeps the books and builds your budget, goals and financial statements. I sell it as a monthly subscription and run it with a manager sheet that takes M-Pesa payments by itself.</p>
+  <div class="tags"><span>Phone app (PWA)</span><span>Google Sheets</span><span>Google Forms</span><span>Apps Script</span><span>M-Pesa SMS</span></div>
+  <span class="sample">Shown with sample data</span>
+  <div class="facts">
+    <div class="fact"><b>The app</b><span>Balance, money in and out, plan, tasks, budget and statements on the phone.</span></div>
+    <div class="fact"><b>The sheet</b><span>Each customer gets their own Google Sheet that fills itself.</span></div>
+    <div class="fact"><b>The form</b><span>A short phone form for quick entries, as another way in.</span></div>
+    <div class="fact"><b>The manager</b><span>Customers, payments, reminders and locking, all automatic.</span></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#app">The app</a><a href="#plans">Plans and tasks</a><a href="#statements">Statements</a><a href="#sheet">The sheet</a><a href="#form">The form</a><a href="#manager">Subscriptions</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="app">
+    <div class="head"><div class="eyebrow">01</div><h2>The app on your phone</h2><p>These are real screens of the app, opened in its built-in demo with example figures. Add it to the phone&#x27;s home screen and it works like any other app.</p></div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Log in"><img src="app-01-login.jpg" alt="Tabby T login screen with code, PIN and Try the demo" loading="lazy" width="390" height="844"></button></div>
+        <figcaption><h3>Log in</h3><p>Each customer gets a code and PIN by email. Anyone can tap Try the demo first.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Home"><img src="app-02-home.jpg" alt="Tabby T home screen with balance, accounts and recent entries" loading="lazy" width="390" height="1530"></button></div>
+        <figcaption><h3>Home</h3><p>Total balance, this month&#x27;s money in and out, each account, where the money went and the latest entries.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Add money in or out"><img src="app-03-add.jpg" alt="Entry form with amount, account, category and date" loading="lazy" width="390" height="844"></button></div>
+        <figcaption><h3>Add money in or out</h3><p>One sheet for Money in, Money out or Transfer. Pick the account and category, type the amount, save.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: In Kiswahili"><img src="app-10-home-sw.jpg" alt="Tabby T home screen in Kiswahili" loading="lazy" width="390" height="844"></button></div>
+        <figcaption><h3>In Kiswahili</h3><p>One tap on SW and the whole app switches to Kiswahili.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="plans">
+    <div class="head"><div class="eyebrow">02</div><h2>Daily plan and tasks</h2><p>For people who want more than a record: what you can safely spend today, and what needs doing first.</p></div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Plan today"><img src="app-04-plan.jpg" alt="Daily plan screen with safe-to-spend amount" loading="lazy" width="390" height="1606"></button></div>
+        <figcaption><h3>Plan today</h3><p>Safe to spend today, what you planned, what you spent, and what you spent outside the plan.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Tasks in four boxes"><img src="app-05-tasks.jpg" alt="Tasks sorted into urgent and important quadrants" loading="lazy" width="390" height="1477"></button></div>
+        <figcaption><h3>Tasks in four boxes</h3><p>Urgent and important first. Tasks that need money show the amount.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Budget"><img src="app-07-budget.jpg" alt="Budget screen with spent and left per category" loading="lazy" width="390" height="1141"></button></div>
+        <figcaption><h3>Budget</h3><p>Each budget line shows what is left, and turns red when you go over. Download it as a PDF.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Goals"><img src="app-08-goals.jpg" alt="Savings goals with progress" loading="lazy" width="390" height="844"></button></div>
+        <figcaption><h3>Goals</h3><p>How much is saved for each goal and how much to put away each month.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="statements">
+    <div class="head"><div class="eyebrow">03</div><h2>Financial statements</h2><p>Proper statements, made from your own entries: income and expenditure, financial position, changes in net worth and cash flows. This month next to last month.</p></div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Statements in the app"><img src="app-06-statements.jpg" alt="Income and expenditure statement on the phone" loading="lazy" width="390" height="1187"></button></div>
+        <figcaption><h3>Statements in the app</h3><p>Pick a month or a year and tap Show. Download the PDF to send to a bank or SACCO.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: My account"><img src="app-09-account.jpg" alt="Account screen with subscription status" loading="lazy" width="390" height="1164"></button></div>
+        <figcaption><h3>My account</h3><p>Customer code, subscription status, paid-until date and where to pay.</p></figcaption>
+      </figure>
+    </div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Statements</div><button class="zoom" type="button" aria-label="Enlarge: Statements tab in the sheet"><img src="sheet-05-statements.jpg" alt="Google Sheet Statements tab showing income and expenditure and financial position" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Statements tab in the sheet</h3><p>Choose language, period, year and month at the top; every statement below updates by itself, in English or Kiswahili.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="sheet">
+    <div class="head"><div class="eyebrow">04</div><h2>Your own Google Sheet</h2><p>Every customer has their own copy of the Tabby T sheet. Everything they record lands here and the tabs fill themselves. The Home tab lets them see only what they need.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Home</div><button class="zoom" type="button" aria-label="Enlarge: Home: choose what you see"><img src="sheet-01-home.jpg" alt="Home tab with the view chooser" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Home: choose what you see</h3><p>Simple, Full accounts or My day and plans. The other tabs are only hidden and keep working.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Summary</div><button class="zoom" type="button" aria-label="Enlarge: Summary"><img src="sheet-02-summary.jpg" alt="Summary tab with totals and account balances" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Summary</h3><p>Money held now, net worth, this year&#x27;s money in and out, every account balance and a month-by-month table.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Summary</div><button class="zoom" type="button" aria-label="Enlarge: Health checks"><img src="sheet-03-checks.jpg" alt="Health checks table with OK and FOLLOW UP" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Health checks</h3><p>The sheet checks itself: missing categories, transfers with no other half, M-Pesa below zero, receipts not kept.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Entries</div><button class="zoom" type="button" aria-label="Enlarge: Entries"><img src="sheet-04-entries.jpg" alt="Entries tab listing transactions" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Entries</h3><p>Every entry from the app or the form, one line each, with the account, category, charges and receipt number.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="form">
+    <div class="head"><div class="eyebrow">05</div><h2>A short form, as another way in</h2><p>Customers can also record money with a Google Form on the phone. It asks only what it needs: the date, the account, in or out, what for and how much. Extra details are optional.</p></div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Start"><img src="form-01-start.jpg" alt="Google Form first page with date, account and type" loading="lazy" width="390" height="925"></button></div>
+        <figcaption><h3>Start</h3><p>Date, account and type. The answer decides which questions come next.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: What was it for?"><img src="form-02-category.jpg" alt="Google Form page with money out category" loading="lazy" width="390" height="844"></button></div>
+        <figcaption><h3>What was it for?</h3><p>Money out shows only spending categories; money in shows only income.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><button class="zoom" type="button" aria-label="Enlarge: Amount and save"><img src="form-03-amount.jpg" alt="Google Form page with amount, charges and save" loading="lazy" width="390" height="990"></button></div>
+        <figcaption><h3>Amount and save</h3><p>Amount and charges, then No, save it. That is the whole entry.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="manager">
+    <div class="head"><div class="eyebrow">06</div><h2>The subscription manager</h2><p>My side of the business, also a Google Sheet. It makes each new customer&#x27;s copy, sends the welcome email with their code and PIN, and keeps track of who has paid.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Customers</div><button class="zoom" type="button" aria-label="Enlarge: Customers"><img src="sub-01-customers.jpg" alt="Customers tab with Active, Grace and Expired statuses" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Customers</h3><p>One line per customer: plan, paid-until date, status and access. Late payers go to Grace, then Expired, and their sheet locks.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Payments</div><button class="zoom" type="button" aria-label="Enlarge: Payments"><img src="sub-02-payments.jpg" alt="Payments tab" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Payments</h3><p>Every payment and the new paid-until date. Most are recorded automatically from the M-Pesa message.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · SMS Log</div><button class="zoom" type="button" aria-label="Enlarge: M-Pesa messages"><img src="sub-03-sms-log.jpg" alt="SMS log with recorded, unmatched and duplicate results" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>M-Pesa messages</h3><p>The business phone forwards each M-Pesa message. The manager matches it to a customer, or puts it on Unmatched for me to assign.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2>Want something like this for your business?</h2>
+  <p>I build systems like this to fit how you already handle money, then train you and your staff to run them. This one is mine and is for sale: KES 500 a month, first 7 days free.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20the%20Tabby%20T%20walkthrough%20on%20your%20site." target="_blank" rel="noopener">Talk to me on WhatsApp →</a>
+    <a class="btn ghost" href="../../index.html#work">See other projects</a>
+  </div>
+</div></div>
+<footer class="wrap">© Tom Ochola · tochola.co.ke · Screens shown with sample data; names, numbers and amounts are made up.</footer>
+<script src="../assets/walk.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biashara | Walkthrough | Tom Ochola</title>
+<meta name="description" content="Biashara: a shop and stock system on Google Sheets. M-Pesa payments arrive by themselves, stock goes down, and the books fill themselves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/walk.css">
+<style>.desk img,.phone img{height:auto}</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../../index.html">Tom Ochola<i>.</i></a><a class="back" href="../../index.html#work">← All projects</a></div></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Project walkthrough</div>
+  <h1>Biashara: your shop&#x27;s sales, stock and books in one sheet</h1>
+  <p class="lede">For a small shop or kiosk. M-Pesa payments land on the Sales tab by themselves, stock goes down as you sell, and the daily tally, monthly tally, profit and loss, cash book and balance sheet fill themselves. The books switch between English and Kiswahili. It is the business version of Tabby T.</p>
+  <div class="tags"><span>Google Sheets</span><span>Apps Script</span><span>M-Pesa SMS</span><span>English / Kiswahili</span></div>
+  <span class="sample">Shown with sample data</span>
+  <div class="facts">
+    <div class="fact"><b>Sales by themselves</b><span>A forwarded M-Pesa message becomes a sales line in seconds.</span></div>
+    <div class="fact"><b>Stock</b><span>In stock now, value, and LOW or OUT warnings.</span></div>
+    <div class="fact"><b>Books</b><span>Profit and loss, cash book by payment method, balance sheet with a check.</span></div>
+    <div class="fact"><b>Two languages</b><span>The Books tab in English or Kiswahili.</span></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#summary">Summary</a><a href="#sales">Sales</a><a href="#stock">Stock</a><a href="#tallies">Daily and monthly</a><a href="#books">The books</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="summary">
+    <div class="head"><div class="eyebrow">01</div><h2>The summary: how is the shop doing?</h2><p>The first tab. Today&#x27;s sales by M-Pesa and cash, money left after costs, the cash you should have in the drawer, and what needs your attention.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Summary</div><button class="zoom" type="button" aria-label="Enlarge: Summary"><img src="01-summary.jpg" alt="Biashara Summary tab" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Summary</h3><p>Sales today and all time, money left after stock and expenses, cash in hand, and three things to fix.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="sales">
+    <div class="head"><div class="eyebrow">02</div><h2>Sales that record themselves</h2><p>An SMS-forwarding app on the business phone sends every M-Pesa payment to the sheet. If the amount matches one product&#x27;s price, the item is filled in too. Cash sales take one line: pick the item and quantity.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Sales</div><button class="zoom" type="button" aria-label="Enlarge: Sales"><img src="02-sales.jpg" alt="Sales tab with M-Pesa and cash sales" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Sales</h3><p>Auto SMS lines come with the code, customer and amount. A yellow line waits for you to pick the item; a red status means the amount and items do not match.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · SMS Log</div><button class="zoom" type="button" aria-label="Enlarge: SMS Log"><img src="11-sms-log.jpg" alt="SMS log with recorded, duplicate and ignored messages" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>SMS Log</h3><p>Every message the phone sent, and what the sheet did with it. Repeats and money you sent out are ignored.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="stock">
+    <div class="head"><div class="eyebrow">03</div><h2>Stock that keeps count</h2><p>Type each product once with its price and starting quantity. Sales take stock out, deliveries put it back in.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Stock</div><button class="zoom" type="button" aria-label="Enlarge: Stock"><img src="06-stock.jpg" alt="Stock tab with quantities and status" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Stock</h3><p>Stock in, sold, in stock now, value at selling and buying price, and a status of OK, LOW or OUT.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Stock In</div><button class="zoom" type="button" aria-label="Enlarge: Stock In"><img src="07-stock-in.jpg" alt="Stock In tab with deliveries" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Stock In</h3><p>Deliveries with supplier and how they were paid. A minus quantity records damaged or lost stock.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Expenses</div><button class="zoom" type="button" aria-label="Enlarge: Expenses"><img src="08-expenses.jpg" alt="Expenses tab" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Expenses</h3><p>Rent, transport, wages and other running costs. Money the owner takes is kept apart as drawings.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="tallies">
+    <div class="head"><div class="eyebrow">04</div><h2>Daily and monthly tallies</h2><p>Pick a month to see every day, or a year to see every month. Nothing to add up by hand.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Daily</div><button class="zoom" type="button" aria-label="Enlarge: Daily tally"><img src="04-daily.jpg" alt="Daily tally for November" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Daily tally</h3><p>Each day&#x27;s M-Pesa, cash and card sales, number of sales, gross profit, expenses, stock bought and money left.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Monthly</div><button class="zoom" type="button" aria-label="Enlarge: Monthly tally"><img src="05-monthly.jpg" alt="Monthly tally for the year" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Monthly tally</h3><p>The whole year month by month: sales, cost of goods, gross and net profit, stock bought and drawings.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="books">
+    <div class="head"><div class="eyebrow">05</div><h2>Proper books, in English or Kiswahili</h2><p>Choose the language, a month or a year. The profit and loss, cash book and balance sheet below update by themselves.</p></div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Books</div><button class="zoom" type="button" aria-label="Enlarge: Profit and loss and cash book"><img src="03-books.jpg" alt="Profit and loss and cash book" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Profit and loss and cash book</h3><p>Sales, cost of goods, each expense, net profit and a turnover tax estimate. The cash book shows Cash, M-Pesa, Card and Bank side by side.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Books</div><button class="zoom" type="button" aria-label="Enlarge: Balance sheet with a check"><img src="03b-balance-sheet.jpg" alt="Balance sheet with difference zero" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Balance sheet with a check</h3><p>What the business has against what financed it. The difference line should read zero.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Books</div><button class="zoom" type="button" aria-label="Enlarge: Kwa Kiswahili"><img src="09-books-sw.jpg" alt="Books tab in Kiswahili" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Kwa Kiswahili</h3><p>The same books in Kiswahili: Faida na hasara, Daftari la fedha, Mizania.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">docs.google.com/spreadsheets · Settings</div><button class="zoom" type="button" aria-label="Enlarge: Settings"><img src="10-settings.jpg" alt="Settings tab" loading="lazy" width="1440" height="900"></button></div>
+        <figcaption><h3>Settings</h3><p>Business name, till number, starting balances, the tax rate and the private SMS word.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2>Want something like this for your business?</h2>
+  <p>I build systems like this to fit how your shop already works, then train you and your staff to run them.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20the%20Biashara%20walkthrough%20on%20your%20site." target="_blank" rel="noopener">Talk to me on WhatsApp →</a>
+    <a class="btn ghost" href="../../index.html#work">See other projects</a>
+  </div>
+</div></div>
+<footer class="wrap">© Tom Ochola · tochola.co.ke · Screens shown with sample data; names, numbers and amounts are made up.</footer>
+<script src="../assets/walk.js"></script>
+</body>
+</html>

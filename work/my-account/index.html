@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account | Walkthrough | Tom Ochola</title>
+<meta name="description" content="My Account: a full personal money book in Excel and Google Sheets for bank, cash and M-Pesa, with budget, loans, investments, net worth, reconciliation and KRA tax.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/walk.css">
+<style>
+  /* spreadsheet screens are wide, so they get a full row each */
+  .screens.wide{grid-template-columns:1fr}
+  .desk .sheet{background:#fff}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../../index.html">Tom Ochola<i>.</i></a><a class="back" href="../../index.html#work">← All projects</a></div></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Project walkthrough</div>
+  <h1>My Account: all your money in one book</h1>
+  <p class="lede">A personal ledger built by an accountant for everyday Kenyan life. You type what comes in and goes out of your bank, cash and M-Pesa, and the workbook does the rest: budget, loans, savings, net worth, month-end checks and a KRA tax estimate.</p>
+  <div class="tags"><span>Excel with macros (.xlsm)</span><span>Google Sheets + Google Form</span><span>KES and USD</span><span>M-Pesa</span></div>
+  <span class="sample">Shown with sample data</span>
+  <div class="facts">
+    <div class="fact"><b>Three books</b><span>Bank, cash and M-Pesa, each with its own running balance.</span></div>
+    <div class="fact"><b>Two currencies</b><span>Dollar income is changed to shillings at the rate you set.</span></div>
+    <div class="fact"><b>Fills itself</b><span>Reports, budget and net worth update from your entries.</span></div>
+    <div class="fact"><b>Excel or Google</b><span>Use it on a laptop, or log entries from your phone with a Google Form.</span></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#dashboard">Dashboard</a><a href="#books">The books</a><a href="#budget">Budget and spending</a><a href="#owe-own">Loans and net worth</a><a href="#monthend">Month end and tax</a><a href="#setup">Setup and guide</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="dashboard">
+    <div class="head"><div class="eyebrow">01</div><h2>The dashboard</h2><p>Open the Summary sheet and see where you stand: money you hold, net worth, what came in and what went out, month by month.</p></div>
+    <div class="screens wide">
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Summary</div><button class="zoom sheet" type="button" aria-label="Enlarge: Summary"><img src="01-summary-top.jpg" alt="Summary sheet with totals at a glance, balance per account and a month by month table" loading="lazy" width="1285" height="772"></button></div>
+        <figcaption><h3>Summary at a glance</h3><p>Total money held, net worth, savings rate and every account balance in shillings at today's rate.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Summary · Health checks</div><button class="zoom sheet" type="button" aria-label="Enlarge: Health checks"><img src="02-summary-checks.jpg" alt="Health checks list with OK, CHECK and FOLLOW UP flags" loading="lazy" width="946" height="486"></button></div>
+        <figcaption><h3>Health checks</h3><p>The book checks itself: missing categories, unbalanced transfers, overdue loans and receipts not kept are flagged.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="head"><div class="eyebrow">02</div><h2>Bank, cash and M-Pesa books</h2><p>Every shilling goes into one of three books. Yellow cells are for typing, grey cells work themselves out.</p></div>
+    <div class="screens wide">
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · M-Pesa</div><button class="zoom sheet" type="button" aria-label="Enlarge: M-Pesa book"><img src="03-mpesa.jpg" alt="M-Pesa book with dates, M-Pesa codes, categories, charges and running balance" loading="lazy" width="1464" height="540"></button></div>
+        <figcaption><h3>M-Pesa book</h3><p>Copy lines from your M-Pesa statement. The transaction cost goes under Charges, so you see what fees really cost you.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Bank</div><button class="zoom sheet" type="button" aria-label="Enlarge: Bank book"><img src="04-bank.jpg" alt="Bank book with KES and USD lines, exchange rate and bank account column" loading="lazy" width="1464" height="475"></button></div>
+        <figcaption><h3>Bank book, in KES and USD</h3><p>All banks and wallets share one book. Dollar lines carry their rate, and the KES columns are worked out for you.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Cash</div><button class="zoom sheet" type="button" aria-label="Enlarge: Cash book"><img src="05-cash.jpg" alt="Cash book with fare, vegetables and haircut entries" loading="lazy" width="1464" height="343"></button></div>
+        <figcaption><h3>Cash book</h3><p>Small daily spending like fare and vegetables, with a cash balance that should never go below zero.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="budget">
+    <div class="head"><div class="eyebrow">03</div><h2>Budget and spending</h2><p>Set the budget as percentages, because income changes. The amounts follow the monthly total you type.</p></div>
+    <div class="screens wide">
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Budget</div><button class="zoom sheet" type="button" aria-label="Enlarge: Budget"><img src="06-budget.jpg" alt="Monthly budget by category with percentage, spent, remaining and OK, CLOSE or OVER status" loading="lazy" width="1464" height="660"></button></div>
+        <figcaption><h3>Percentage budget</h3><p>Needs, giving, wants and savings. Each line shows OK, CLOSE or OVER for the month you pick.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Expenses</div><button class="zoom sheet" type="button" aria-label="Enlarge: Expenses"><img src="07-expenses.jpg" alt="Expenses by category and month with year total and budget used" loading="lazy" width="1464" height="629"></button></div>
+        <figcaption><h3>Expenses by month</h3><p>Where the money went, month by month, compared with the budget. Nothing to type here.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Money Received</div><button class="zoom sheet" type="button" aria-label="Enlarge: Money Received"><img src="08-money-received.jpg" alt="Money received by category and month" loading="lazy" width="1404" height="432"></button></div>
+        <figcaption><h3>Money received</h3><p>Salary, side jobs and other income by month, so you know which source carries you.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Savings &amp; Loans</div><button class="zoom sheet" type="button" aria-label="Enlarge: Savings and Loans"><img src="09-savings-loans.jpg" alt="Savings deposits, loans received, repaid and lent by month" loading="lazy" width="1464" height="323"></button></div>
+        <figcaption><h3>Savings and loans</h3><p>Money saved, borrowed, repaid or lent is kept apart, so it does not look like income or spending.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="owe-own">
+    <div class="head"><div class="eyebrow">04</div><h2>Loans, investments and net worth</h2><p>Who owes you, who you owe, what your savings are worth, and the one number that sums it all up.</p></div>
+    <div class="screens wide">
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Loans &amp; Debts</div><button class="zoom sheet" type="button" aria-label="Enlarge: Loans and Debts"><img src="10-loans-debts.jpg" alt="Loans and debts register with due dates, balance and Overdue or Open status" loading="lazy" width="1390" height="254"></button></div>
+        <figcaption><h3>Loans and debts</h3><p>Friends, chama, SACCO loans and Fuliza, with due dates. Late ones turn to Overdue by themselves.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Investments</div><button class="zoom sheet" type="button" aria-label="Enlarge: Investments"><img src="11-investments.jpg" alt="SACCO, money market fund and treasury bill with value and gain" loading="lazy" width="1243" height="254"></button></div>
+        <figcaption><h3>Savings and investments</h3><p>SACCO, money market fund and treasury bills, updated from each statement, with the gain worked out.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Net Worth</div><button class="zoom sheet" type="button" aria-label="Enlarge: Net Worth"><img src="12-net-worth.jpg" alt="Net worth statement: what I own, what I owe and other assets" loading="lazy" width="1033" height="546"></button></div>
+        <figcaption><h3>Net worth</h3><p>What you own minus what you owe, including things like a laptop or furniture.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="monthend">
+    <div class="head"><div class="eyebrow">05</div><h2>Month end and tax</h2><p>A 15-minute routine at month end keeps the books honest, and the tax sheet helps you prepare for iTax.</p></div>
+    <div class="screens wide">
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Reconciliation</div><button class="zoom sheet" type="button" aria-label="Enlarge: Reconciliation"><img src="13-reconciliation.jpg" alt="Monthly reconciliation comparing ledger balance with statement balance" loading="lazy" width="1033" height="310"></button></div>
+        <figcaption><h3>Reconciliation</h3><p>Type the balance from your statement or cash count. Any difference shows CHECK until you find it.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Tax</div><button class="zoom sheet" type="button" aria-label="Enlarge: Tax"><img src="14-tax.jpg" alt="KRA tax estimate with tax bands, reliefs and tax still to pay" loading="lazy" width="991" height="666"></button></div>
+        <figcaption><h3>KRA tax estimate</h3><p>Taxable income runs through the KRA bands and reliefs. The rates can be edited when the law changes.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="setup">
+    <div class="head"><div class="eyebrow">06</div><h2>Setup and guide</h2><p>Fill in Setup once: your accounts, opening balances, exchange rate and categories. The Guide explains every sheet in plain words.</p></div>
+    <div class="screens wide">
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Setup</div><button class="zoom sheet" type="button" aria-label="Enlarge: Setup"><img src="15-setup.jpg" alt="Setup sheet with accounts, opening balances, currency rates and categories" loading="lazy" width="1464" height="656"></button></div>
+        <figcaption><h3>Setup</h3><p>Name your banks and wallets, set the dollar rate and add your own categories. They flow into every dropdown.</p></figcaption>
+      </figure>
+    </div>
+    <div class="screens">
+      <figure>
+        <div class="desk"><div class="addr">My Account.xlsm · Guide</div><button class="zoom sheet" type="button" aria-label="Enlarge: Guide"><img src="16-guide.jpg" alt="Guide sheet explaining each sheet, colours, how to record and the month-end routine" loading="lazy" width="1221" height="1357"></button></div>
+        <figcaption><h3>Built-in guide</h3><p>Colours, how to record each kind of entry, and a month-end checklist. Date cells open a pop-up calendar.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="fact"><b>Also in Google Sheets</b><span>The same books run in Google Sheets. Entries come in from a Google Form on your phone, with separate tabs for cash, M-Pesa and bank, and the reports build themselves from there.</span></div>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2>Want a money book like this for you or your business?</h2>
+  <p>I build systems like this to fit how you already handle money, then train you to run them.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20the%20My%20Account%20walkthrough%20on%20your%20site." target="_blank" rel="noopener">Talk to me on WhatsApp →</a>
+    <a class="btn ghost" href="../../index.html#work">See other projects</a>
+  </div>
+</div></div>
+<footer class="wrap">© Tom Ochola · tochola.co.ke · Screens shown with sample data; names, numbers and amounts are made up.</footer>
+<script src="../assets/walk.js"></script>
+</body>
+</html>
