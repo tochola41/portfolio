@@ -425,7 +425,7 @@ V.more=()=>`<h1>More</h1><div class="list">
  ${rowHtml("pin:","🔒 Change my PIN","","")}
  ${det("SheetUrl")?rowHtml("sheet:","📄 Open my Google Sheet","Your records. File > Download > Excel for a copy","") :""}
  ${rowHtml("csv:","⬇ Download backup","All records as a JSON file","")}
- ${rowHtml("install:","📲 Install on this phone / computer","","")}
+ ${IN_APP?rowHtml("bubble:","🫧 Floating bubble: "+(TocholaApp.bubbleOn()?"ON":"OFF"),"Tap to turn "+(TocholaApp.bubbleOn()?"off":"on")+". The bubble stays on your screen over other apps.",""):rowHtml("install:","📲 Install on this phone / computer","","")}
  ${rowHtml("out:","Sign out of this device","","")}</div>
  <p class="mut" style="font-size:12px">${isDemo()?"<b>DEMO MODE</b> (sample data, saved on this device only). ":""}Last synced: ${LS.get("synced")?new Date(LS.get("synced")).toLocaleString("en-GB"):"never"}</p>`;
 V.reports=()=>{
@@ -466,7 +466,7 @@ $("#app").addEventListener("click",async e=>{
  if(a){const t=a.dataset.act;
   if(t==="in")editMoneyIn(null,a.dataset.inv);else if(t==="out")editMoneyOut();else if(t==="inv")editInvoice(null,a.dataset.c);else if(t==="job")editJob(null,a.dataset.c);else if(t==="cl")editClient();
   else if(t==="editcl")editClient({...D.Clients.find(c=>c.id===a.dataset.id)});else if(t==="editinv")editInvoice(D.Invoices.find(i=>i.id===a.dataset.id));
-  else if(t==="print")window.print();
+  else if(t==="print")doPrint();
   return}
  const r=e.target.closest("[data-go]");if(!r)return;
  const g=r.dataset.go;
@@ -480,6 +480,7 @@ $("#app").addEventListener("click",async e=>{
   else if(k==="sheet")window.open(det("SheetUrl"),"_blank");
   else if(k==="csv")backup();
   else if(k==="install")installHelp();
+  else if(k==="bubble"){TocholaApp.bubble(!TocholaApp.bubbleOn());setTimeout(render,600)}
   else if(k==="out"){if(confirm("Sign out of this device?"))signOut()}
  }
 });
@@ -488,7 +489,10 @@ function changePin(){
  $("#fCan").onclick=closeSheet;
  $("#fSave").onclick=async e=>{const a=$("#f_np").value,b=$("#f_np2").value;if(!/^\d{4,}$/.test(a))return toast("At least 4 digits");if(a!==b)return toast("The two PINs differ");if(await busy(e.target,()=>call({action:"pin",newPin:a}))){closeSheet();toast("PIN changed")}};
 }
-function backup(){const blob=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="Tochola.co-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function doPrint(){if(window.TocholaApp)TocholaApp.print();else window.print()}
+const IN_APP=!!window.TocholaApp;
+function tcAction(a){if(!D||!TOKEN)return;closeSheet();if(a==="in")editMoneyIn();else if(a==="out")editMoneyOut();else if(a==="inv")editInvoice();else if(a==="job")editJob();else if(a==="cl")editClient()}
+function backup(){if(IN_APP){TocholaApp.share("Tochola.co backup "+today(),JSON.stringify(D));return}const blob=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="Tochola.co-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#instBtn").classList.remove("hidden")});
 $("#instBtn").onclick=()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall=null;$("#instBtn").classList.add("hidden")}};
@@ -521,7 +525,9 @@ $("#loginBtn").onclick=async()=>{
 };
 $("#pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginBtn").click()});
 
-if(TOKEN&&API&&D){showApp();sync(true)}else if(TOKEN&&API){sync(true).then(()=>D?showApp():showLogin())}else showLogin();
+const START_ACT=new URLSearchParams(location.search).get("act");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&TOKEN&&D)render()});
+if(TOKEN&&API&&D){showApp();sync(true);if(START_ACT)setTimeout(()=>tcAction(START_ACT),50)}else if(TOKEN&&API){sync(true).then(()=>D?showApp():showLogin())}else showLogin();
 if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
