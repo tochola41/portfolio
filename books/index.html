@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex">
+<title>Tochola.co</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tochola.co">
+<style>
+:root{--bk:#0a0a0a;--g:#3ecf8e;--dg:#0c7a4d;--bg:#f4f5f2;--card:#fff;--line:#e3e5e0;--mut:#6b7280;--red:#c0392b;--amb:#b7791f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#111;font:15px/1.45 "Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
+button,input,select,textarea{font:inherit}
+a{color:var(--dg)}
+.hidden{display:none!important}
+/* layout */
+header.top{position:sticky;top:0;z-index:5;background:var(--bk);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.5px}.logo b{color:var(--g)}
+header.top .sp{flex:1}
+header.top button{background:none;border:1px solid #333;color:#ddd;border-radius:20px;padding:5px 12px;font-size:13px;cursor:pointer}
+main{padding:14px 14px 96px;max-width:1100px;margin:0 auto}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;text-align:center;padding:8px 2px 7px;font-size:11px;color:var(--mut);text-decoration:none;font-weight:600}
+nav.tabs a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
+nav.tabs a.on{color:var(--bk)}nav.tabs a.on i{color:var(--dg)}
+@media(min-width:900px){
+ nav.tabs{top:56px;bottom:0;right:auto;width:190px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding-top:14px}
+ nav.tabs a{flex:none;text-align:left;padding:12px 20px;font-size:14px;display:flex;gap:10px;align-items:center}
+ nav.tabs a i{display:inline}
+ header.top{padding-left:24px}
+ main,#sheet .box{margin-left:max(200px,calc((100vw - 1100px)/2 + 100px))}
+ main{padding-bottom:40px}
+}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:15px;margin:22px 0 8px;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.kpi b{font-size:20px}
+.kpi.dark{background:var(--bk);color:#fff;border-color:var(--bk)}.kpi.dark small{color:#9ca3af}.kpi.dark b{color:var(--g)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.btn{border:0;border-radius:22px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--bk);color:#fff}
+.btn.g{background:var(--g);color:#04130c}.btn.w{background:#fff;color:#111;border:1px solid var(--line)}.btn.r{background:#fff;color:var(--red);border:1px solid #f1c4bf}
+.btn.sm{padding:6px 12px;font-size:13px}
+.list .row{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:#fff;cursor:pointer}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.list .row:last-child{border-bottom:0}
+.list .row:hover{background:#fafaf8}
+.row .m{flex:1;min-width:0}.row .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m small{color:var(--mut);font-size:12.5px}
+.row .amt{text-align:right;font-weight:700;white-space:nowrap}
+.row .amt small{display:block;font-weight:600;font-size:12px}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11.5px;font-weight:700}
+.p-Paid{background:#d1fae5;color:#065f46}.p-Overdue{background:#fee2e2;color:#991b1b}.p-Part{background:#fef3c7;color:#92400e}.p-Unpaid{background:#e5e7eb;color:#374151}
+.neg{color:var(--red)}.pos{color:var(--dg)}.mut{color:var(--mut)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.toolbar input,.toolbar select{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--line);border-radius:22px;background:#fff}
+.seg{display:flex;background:#e8eae5;border-radius:22px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:7px;border-radius:20px;font-weight:700;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:#111;box-shadow:0 1px 2px #0002}
+table.t{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+table.t th{text-align:left;background:var(--bk);color:#fff;padding:8px 10px;font-size:12px}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--line)}
+table.t .n{text-align:right}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.empty{color:var(--mut);text-align:center;padding:24px}
+/* sheet (forms) */
+#sheet{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#sheet .box{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#sheet{align-items:center}#sheet .box{border-radius:18px;margin-left:auto!important}}
+#sheet h3{margin:0 0 12px;font-size:18px}
+.f{margin-bottom:10px}.f label{display:block;font-size:12.5px;font-weight:700;color:#374151;margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;padding:10px 12px;border:1px solid #d6d9d3;border-radius:10px;background:#fff}
+.f textarea{min-height:64px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.lineed{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fafaf8}
+.lineed .f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bk);color:#fff;padding:10px 18px;border-radius:22px;z-index:30;font-weight:600;box-shadow:0 4px 14px #0004}
+/* login */
+#login{max-width:380px;margin:8vh auto;padding:20px}
+#login .card{padding:22px}
+#login input{width:100%;padding:12px;border:1px solid #d6d9d3;border-radius:10px;margin:4px 0 12px}
+.err{color:var(--red);font-weight:600;min-height:20px}
+/* invoice paper */
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;max-width:800px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:13px}
+.paper .hd{background:var(--bk);color:#fff;padding:22px 26px 16px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:5px solid var(--g)}
+.paper .wm{font:900 30px Arial Black,Arial,sans-serif;letter-spacing:-.5px}.paper .tag{color:var(--g);font-size:11px;margin-top:2px}
+.paper .ti{text-align:right;font-size:28px;font-weight:700}.paper .ti small{display:block;font-size:12px;color:var(--g)}
+.paper .bd{padding:20px 26px}
+.paper .three{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;margin-bottom:18px}
+.paper .lb{font-size:9.5px;font-weight:700;color:var(--mut);letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+.paper .r{text-align:right}
+.paper table{width:100%;border-collapse:collapse}
+.paper th{background:var(--bk);color:#fff;font-size:10.5px;text-align:left;padding:8px}
+.paper td{padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.paper .n{text-align:right}.paper .dt{color:var(--mut);font-size:11px}
+.paper .tot td{border:0;padding:4px 8px}
+.paper .due td{background:#e8fbf2;border-top:3px solid var(--g);font-size:16px;font-weight:700;padding:12px 8px}
+.paper .pay{margin-top:18px}.paper .thanks{text-align:center;color:var(--mut);font-style:italic;margin:18px 0 0}
+.paper .ft{background:var(--bk);color:#fff;text-align:center;font-size:10.5px;padding:8px}
+.paper .so{text-align:center;color:var(--mut);font-size:10px;padding:5px 0 8px}
+@media print{
+ html,body{background:#fff!important}
+ header.top,nav.tabs,.noprint,#toast{display:none!important}
+ main{padding:0;margin:0!important;max-width:none}
+ .paper{border:0;max-width:none}
+ .paper .hd,.paper th,.paper .ft,.paper .due td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<header class="top" id="hdr"><div class="logo">tochola<b>.co</b></div><div class="sp"></div><button id="syncBtn" title="Refresh">↻ Sync</button><button id="instBtn" class="hidden">Install app</button></header>
+
+<div id="login" class="hidden">
+  <div class="card">
+    <div class="logo" style="color:#111;font-size:28px">tochola<b style="color:var(--dg)">.co</b></div>
+    <p class="mut" style="margin:4px 0 16px">My business books: clients, jobs, invoices, money.</p>
+    <div id="linkBox">
+      <label class="f"><b style="font-size:12.5px">Link to my Google Sheet app</b> <span class="mut" style="font-size:12px">(the Web app URL, once per phone/computer)</span></label>
+      <input id="apiIn" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+    </div>
+    <label class="f"><b style="font-size:12.5px">PIN</b></label>
+    <input id="pinIn" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••">
+    <div class="err" id="loginErr"></div>
+    <button class="btn g" id="loginBtn" style="width:100%">Sign in</button>
+    <p class="mut" style="font-size:12px;margin-top:14px"><a href="#" id="chgLink">Change the Google link</a> · Type <b>demo</b> as the link to try it with sample data.</p>
+  </div>
+</div>
+
+<main id="app" class="hidden"></main>
+<nav class="tabs hidden" id="nav">
+  <a href="#home" data-t="home"><i>⌂</i>Home</a>
+  <a href="#clients" data-t="clients"><i>☺</i>Clients</a>
+  <a href="#jobs" data-t="jobs"><i>✎</i>Jobs</a>
+  <a href="#invoices" data-t="invoices"><i>▤</i>Invoices</a>
+  <a href="#money" data-t="money"><i>⇅</i>Money</a>
+  <a href="#more" data-t="more"><i>≡</i>More</a>
+</nav>
+<div id="sheet" class="hidden"><div class="box" id="sheetBox"></div></div>
+<div id="toast" class="hidden"></div>
+
+<script>
+"use strict";
+const LISTS={
+ types:["Website","Business system / app","POS system","Accounting / bookkeeping","Financial statements / tax","Graphic design (logo, poster, menu)","Printing","Hosting & domain","Document / proposal","Training","Support & maintenance","Other"],
+ status:["Quoted","Agreed","In progress","Done","Handed over","On hold","Cancelled"],
+ methods:["M-Pesa","Bank","Cash","Card","Payoneer","Other"],
+ cats:["Hosting / servers","Domains","Internet & airtime","Software & subscriptions","Transport","Printing & stationery","Equipment","Marketing & ads","Bank & M-Pesa charges","Subcontractor","Training & books","Other"],
+ yesno:["No","Yes"]
+};
+const DETAIL_FIELDS=[["CoName","Company name"],["CoWeb","Website"],["CoTag","Tagline"],["Owner","Owner / contact"],["CoPhone","Phone / WhatsApp"],["CoEmail","Email"],["CoKRA","KRA PIN"],["CoAddr","Location"],["MpesaHow","M-Pesa: how to pay (Send Money / Till / Paybill)"],["MpesaNo","M-Pesa number / till"],["MpesaName","M-Pesa name"],["BankName","Bank name (blank = hide)"],["BankAcc","Bank account name and number"],["BankBranch","Bank branch"],["PayNote","Note on every invoice"],["Socials","Socials line"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=Number(String(v??"").replace(/,/g,""));return isFinite(n)?n:0};
+const ksh=n=>"KSh "+Math.round(num(n)).toLocaleString("en-KE");
+const k0=n=>Math.round(num(n)).toLocaleString("en-KE");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fdate=s=>{if(!s)return"";const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+const fdateL=s=>{if(!s)return"";const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hidden"),2200)}
+
+/* ---------------- storage + API ---------------- */
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem("tc_"+k))}catch(e){return null}},set:(k,v)=>localStorage.setItem("tc_"+k,JSON.stringify(v)),del:k=>localStorage.removeItem("tc_"+k)};
+let API=LS.get("api")||"",TOKEN=LS.get("token")||"",D=LS.get("data")||null;
+const DEMO_SEED={Details:[["CoName","Tochola.co"],["CoWeb","tochola.co.ke"],["CoTag","Accounting systems · Business websites · Bookkeeping"],["Owner","Tom Ochola"],["CoPhone","+254 700 000 000"],["CoEmail","demo@example.com"],["CoKRA","A000000000Z"],["MpesaHow","Send Money"],["MpesaNo","0700 000 000"],["MpesaName","Tom Ochola"],["PayNote","Please send the M-Pesa confirmation message once paid, and use the invoice number as reference."],["Socials","@tochola.co.ke"]].map(([id,value])=>({id,value})),
+ Clients:[{id:"c1",name:"Sample Cafe",contact:"Jane",phone:"0711 111 111",email:"",location:"Nairobi",business:"Cafe",since:"2026-11-01",notes:"Demo client"},{id:"c2",name:"Sample Shop",contact:"",phone:"0722 222 222",email:"",location:"Nairobi",business:"Shop",since:"2026-12-01",notes:""}],
+ Jobs:[{id:"j1",code:"J-001",date:"2026-11-01",client:"c1",type:"Website",what:"Ordering website",status:"Done",price:20000,finished:"2026-11-20",notes:""},{id:"j2",code:"J-002",date:"2026-12-01",client:"c2",type:"POS system",what:"Shop POS",status:"In progress",price:15000,finished:"",notes:""}],
+ Invoices:[{id:"i1",no:"TOC-001",date:"2026-11-20",client:"c1",due:"2026-11-30",dueNote:"",notes:""}],
+ Lines:[{id:"l1",inv:"i1",job:"j1",item:"Website",details:"Ordering site and owner admin",qty:1,rate:20000}],
+ MoneyIn:[{id:"p1",date:"2026-11-21",inv:"i1",client:"c1",amount:12000,method:"M-Pesa",ref:"DEMO123",notes:""}],
+ MoneyOut:[{id:"e1",date:"2026-11-10",category:"Domains",paidTo:"Registrar",what:"Domain",amount:1500,method:"M-Pesa",ref:"",client:"c1",rebill:"Yes",notes:""}]};
+const isDemo=()=>API==="demo";
+async function call(q){
+ if(isDemo())return demoCall(q);
+ let r;
+ try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...q,token:TOKEN})});}
+ catch(e){throw new Error("No internet connection, or the Google link is wrong.")}
+ let j;try{j=await r.json()}catch(e){throw new Error("The Google link did not answer properly. Check it is the Web app URL ending in /exec.")}
+ if(!j.ok&&j.error==="signin"){signOut(true);throw new Error("Please sign in again.")}
+ if(!j.ok)throw new Error(j.error||"Something went wrong");
+ return j;
+}
+function demoCall(q){
+ let db=LS.get("demo")||JSON.parse(JSON.stringify(DEMO_SEED));
+ let out={ok:true};
+ if(q.action==="login")out.token="demo";
+ else if(q.action==="all")out.data=db;
+ else if(q.action==="save"){out.rows=(q.rows||[q.row]).map(r=>{r={...r};if(!r.id)r.id=uid();const t=db[q.table];const i=t.findIndex(x=>x.id===r.id);if(i<0)t.push(r);else t[i]=r;return r})}
+ else if(q.action==="delete"){const ids=q.ids||[q.id];db[q.table]=db[q.table].filter(x=>!ids.includes(x.id))}
+ LS.set("demo",db);return Promise.resolve(out);
+}
+async function sync(quiet){
+ try{const j=await call({action:"all"});D=j.data;LS.set("data",D);LS.set("synced",Date.now());if(!quiet)toast("Up to date");render()}
+ catch(e){if(!quiet||!D)toast(e.message)}
+}
+async function save(table,rows){
+ rows=Array.isArray(rows)?rows:[rows];
+ rows.forEach(r=>{if(!r.id)r.id=uid()});
+ await call({action:"save",table,rows});
+ rows.forEach(r=>{const t=D[table];const i=t.findIndex(x=>x.id===r.id);if(i<0)t.push(r);else t[i]=r});
+ LS.set("data",D);
+}
+async function del(table,ids){
+ ids=Array.isArray(ids)?ids:[ids];if(!ids.length)return;
+ await call({action:"delete",table,ids});
+ D[table]=D[table].filter(x=>!ids.includes(x.id));LS.set("data",D);
+}
+
+/* ---------------- calculations ---------------- */
+const det=k=>{const r=(D.Details||[]).find(x=>x.id===k);return r?r.value:""};
+const client=id=>D.Clients.find(c=>c.id===id)||{name:id?"(deleted client)":"",id:""};
+const cname=id=>client(id).name;
+const linesOf=iid=>D.Lines.filter(l=>l.inv===iid);
+const lineAmt=l=>(l.qty===""||l.qty==null?1:num(l.qty))*num(l.rate);
+const invTotal=i=>linesOf(i.id).reduce((s,l)=>s+lineAmt(l),0);
+const paysOf=iid=>D.MoneyIn.filter(p=>p.inv===iid).sort((a,b)=>a.date<b.date?-1:1);
+const invPaid=i=>paysOf(i.id).reduce((s,p)=>s+num(p.amount),0);
+function invStatus(i){const t=invTotal(i),p=invPaid(i),b=t-p;if(b<=0&&t>0)return"Paid";if(i.due&&today()>i.due)return"Overdue";if(p>0)return"Part paid";return"Unpaid"}
+const pill=s=>`<span class="pill p-${s.split(" ")[0]}">${s}</span>`;
+function clientStats(cid){const inv=D.Invoices.filter(i=>i.client===cid).reduce((s,i)=>s+invTotal(i),0);const rec=D.MoneyIn.filter(p=>p.client===cid).reduce((s,p)=>s+num(p.amount),0);return{inv,rec,bal:inv-rec,jobs:D.Jobs.filter(j=>j.client===cid).length}}
+const jobInvoiced=jid=>D.Lines.filter(l=>l.job===jid).reduce((s,l)=>s+lineAmt(l),0);
+const inYear=(d,y)=>d&&d.slice(0,4)===String(y);
+function nextInvNo(){let m=0;D.Invoices.forEach(i=>{const x=/^TOC-(\d+)$/.exec(i.no||"");if(x)m=Math.max(m,+x[1])});return"TOC-"+String(m+1).padStart(3,"0")}
+function nextJobCode(){let m=0;D.Jobs.forEach(j=>{const x=/^J-(\d+)$/.exec(j.code||"");if(x)m=Math.max(m,+x[1])});return"J-"+String(m+1).padStart(3,"0")}
+
+/* ---------------- forms ---------------- */
+function field(f,v){
+ const id="f_"+f.k,val=v??f.def??"";
+ let inp;
+ if(f.type==="select")inp=`<select id="${id}">${f.blank!==false?'<option value=""></option>':""}${f.opts.map(o=>{const[ov,ot]=Array.isArray(o)?o:[o,o];return`<option value="${esc(ov)}"${String(ov)===String(val)?" selected":""}>${esc(ot)}</option>`}).join("")}</select>`;
+ else if(f.type==="textarea")inp=`<textarea id="${id}">${esc(val)}</textarea>`;
+ else inp=`<input id="${id}" type="${f.type||"text"}" ${f.type==="number"?'inputmode="decimal" step="any"':""} value="${esc(val)}" ${f.ph?`placeholder="${esc(f.ph)}"`:""}>`;
+ return`<div class="f"><label for="${id}">${esc(f.label)}</label>${inp}</div>`;
+}
+function readFields(fs,obj){fs.forEach(f=>{const e=document.getElementById("f_"+f.k);if(e)obj[f.k]=f.type==="number"?(e.value===""?"":num(e.value)):e.value.trim()});return obj}
+function openSheet(html){$("#sheetBox").innerHTML=html;$("#sheet").classList.remove("hidden");$("#sheetBox").scrollTop=0}
+function closeSheet(){$("#sheet").classList.add("hidden");$("#sheetBox").innerHTML=""}
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+async function busy(btn,fn){btn.disabled=true;const t=btn.textContent;btn.textContent="Saving…";try{await fn()}catch(e){toast(e.message);btn.disabled=false;btn.textContent=t;return false}return true}
+
+function formFor(title,fs,rec,onSave,onDelete){
+ openSheet(`<h3>${esc(title)}</h3>${fs.map(f=>f.pair?`<div class="f2">${f.pair.map(p=>field(p,rec[p.k])).join("")}</div>`:field(f,rec[f.k])).join("")}
+ <div class="acts"><div>${onDelete?'<button class="btn r" id="fDel">Delete</button>':""}</div><div style="display:flex;gap:8px"><button class="btn w" id="fCan">Cancel</button><button class="btn g" id="fSave">Save</button></div></div>`);
+ const flat=fs.flatMap(f=>f.pair||[f]);
+ $("#fCan").onclick=closeSheet;
+ $("#fSave").onclick=async e=>{const r=readFields(flat,{...rec});const err=onSave.validate&&onSave.validate(r);if(err)return toast(err);if(await busy(e.target,()=>onSave(r))){closeSheet();toast("Saved");render()}};
+ if(onDelete)$("#fDel").onclick=async e=>{if(!confirm("Delete this for good?"))return;if(await busy(e.target,onDelete)){closeSheet();toast("Deleted");location.hash=onDelete.back||location.hash;render()}};
+ return flat;
+}
+const clientOpts=()=>D.Clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.id,c.name]);
+
+function editClient(c){
+ c=c||{since:today()};
+ const fs=[{k:"name",label:"Client / business name"},{pair:[{k:"contact",label:"Contact person"},{k:"phone",label:"Phone",type:"tel"}]},{k:"email",label:"Email",type:"email"},{pair:[{k:"location",label:"Location"},{k:"business",label:"Type of business"}]},{k:"since",label:"Client since",type:"date"},{k:"notes",label:"Notes",type:"textarea"}];
+ const s=r=>save("Clients",r);s.validate=r=>!r.name&&"Type the client's name";
+ let d=null;if(c.id){d=async()=>{if(D.Jobs.some(j=>j.client===c.id)||D.Invoices.some(i=>i.client===c.id))throw new Error("This client has jobs or invoices. Delete those first.");await del("Clients",c.id)};d.back="#clients"}
+ formFor(c.id?"Edit client":"New client",fs,c,s,d);
+}
+function editJob(j,preClient){
+ j=j||{code:nextJobCode(),date:today(),status:"Agreed",client:preClient||""};
+ const fs=[{pair:[{k:"code",label:"Job ID"},{k:"date",label:"Date started",type:"date"}]},{k:"client",label:"Client",type:"select",opts:clientOpts()},{k:"type",label:"Type of work",type:"select",opts:LISTS.types},{k:"what",label:"What I did",type:"textarea"},{pair:[{k:"status",label:"Status",type:"select",opts:LISTS.status,blank:false},{k:"price",label:"Agreed price (KSh)",type:"number"}]},{k:"finished",label:"Date finished",type:"date"},{k:"notes",label:"Notes",type:"textarea"}];
+ const s=r=>save("Jobs",r);s.validate=r=>!r.client&&"Pick the client (add them in Clients first)";
+ let d=null;if(j.id){d=()=>del("Jobs",j.id);d.back="#jobs"}
+ formFor(j.id?"Edit job":"New job",fs,j,s,d);
+}
+function editMoneyIn(p,preInv){
+ const iv=preInv&&D.Invoices.find(i=>i.id===preInv);
+ p=p||{date:today(),method:"M-Pesa",inv:preInv||"",client:iv?iv.client:"",amount:iv?Math.max(0,invTotal(iv)-invPaid(iv))||"":""};
+ const invs=D.Invoices.slice().sort((a,b)=>(invStatus(a)==="Paid")-(invStatus(b)==="Paid")||(a.date<b.date?1:-1)).map(i=>[i.id,`${i.no} · ${cname(i.client)} · owes ${k0(invTotal(i)-invPaid(i))}`]);
+ const fs=[{pair:[{k:"date",label:"Date received",type:"date"},{k:"amount",label:"Amount (KSh)",type:"number"}]},{k:"inv",label:"For invoice (optional)",type:"select",opts:invs},{k:"client",label:"From client",type:"select",opts:clientOpts()},{pair:[{k:"method",label:"Method",type:"select",opts:LISTS.methods,blank:false},{k:"ref",label:"M-Pesa / bank code"}]},{k:"notes",label:"Notes",type:"textarea"}];
+ const s=r=>{if(r.inv){const i=D.Invoices.find(x=>x.id===r.inv);if(i)r.client=i.client}return save("MoneyIn",r)};s.validate=r=>(!num(r.amount)&&"Type the amount")||(!r.inv&&!r.client&&"Pick the invoice or the client");
+ let d=null;if(p.id){d=()=>del("MoneyIn",p.id)}
+ formFor(p.id?"Edit money in":"Money in",fs,p,s,d);
+ $("#f_ref").style.textTransform="uppercase";
+ $("#f_inv").onchange=e=>{const i=D.Invoices.find(x=>x.id===e.target.value);if(i){$("#f_client").value=i.client;if(!$("#f_amount").value)$("#f_amount").value=Math.max(0,invTotal(i)-invPaid(i))}};
+}
+function editMoneyOut(x){
+ x=x||{date:today(),method:"M-Pesa",rebill:"No"};
+ const fs=[{pair:[{k:"date",label:"Date",type:"date"},{k:"amount",label:"Amount (KSh)",type:"number"}]},{k:"category",label:"Category",type:"select",opts:LISTS.cats},{pair:[{k:"paidTo",label:"Paid to"},{k:"what",label:"What for"}]},{pair:[{k:"method",label:"Method",type:"select",opts:LISTS.methods,blank:false},{k:"ref",label:"Code / receipt"}]},{pair:[{k:"client",label:"For client (optional)",type:"select",opts:clientOpts()},{k:"rebill",label:"Client pays it back?",type:"select",opts:LISTS.yesno,blank:false}]},{k:"notes",label:"Notes",type:"textarea"}];
+ const s=r=>save("MoneyOut",r);s.validate=r=>(!num(r.amount)&&"Type the amount")||(!r.category&&"Pick a category");
+ let d=null;if(x.id){d=()=>del("MoneyOut",x.id)}
+ formFor(x.id?"Edit money out":"Money out",fs,x,s,d);
+}
+function editInvoice(inv,preClient){
+ const isNew=!inv;
+ inv=inv?{...inv}:{no:nextInvNo(),date:today(),client:preClient||"",due:"",dueNote:"On receipt"};
+ let lines=isNew?[{id:"",item:"",details:"",qty:1,rate:"",job:""}]:linesOf(inv.id).map(l=>({...l}));
+ const head=[{pair:[{k:"no",label:"Invoice no."},{k:"date",label:"Date",type:"date"}]},{k:"client",label:"Client",type:"select",opts:clientOpts()},{pair:[{k:"due",label:"Due date",type:"date"},{k:"dueNote",label:"Or due note (if no date)",ph:"On receipt"}]}];
+ function jobOpts(){const c=$("#f_client")?$("#f_client").value:inv.client;return D.Jobs.filter(j=>!c||j.client===c).map(j=>[j.id,`${j.code} · ${j.what||j.type}`])}
+ function lineHtml(l,i){return`<div class="lineed" data-i="${i}">${field({k:"item_"+i,label:"Item "+(i+1)},l.item)}${field({k:"details_"+i,label:"Details (small text)",type:"textarea"},l.details)}
+  <div class="f3">${field({k:"qty_"+i,label:"Qty",type:"number"},l.qty)}${field({k:"rate_"+i,label:"Rate (KSh)",type:"number"},l.rate)}${field({k:"job_"+i,label:"Job",type:"select",opts:jobOpts()},l.job)}</div>
+  <button class="btn r sm" data-rm="${i}">Remove line</button></div>`}
+ function grab(){lines.forEach((l,i)=>{["item","details","qty","rate","job"].forEach(k=>{const e=document.getElementById(`f_${k}_${i}`);if(e)l[k]=(k==="qty"||k==="rate")?(e.value===""?"":num(e.value)):e.value.trim()})})}
+ function draw(){
+  const keep=readFields(head.flatMap(f=>f.pair||[f]),{});if($("#f_no"))Object.assign(inv,keep);
+  openSheet(`<h3>${isNew?"New invoice":"Edit invoice "+esc(inv.no)}</h3>${head.map(f=>f.pair?`<div class="f2">${f.pair.map(p=>field(p,inv[p.k])).join("")}</div>`:field(f,inv[f.k])).join("")}
+  <h2 style="margin-top:14px">Items</h2><div id="lns">${lines.map(lineHtml).join("")}</div>
+  <button class="btn w sm" id="addLn">+ Add item</button> ${D.Jobs.length?'<button class="btn w sm" id="fromJob">+ From a job</button>':""}
+  <div class="card" style="margin-top:12px;display:flex;justify-content:space-between"><b>Total</b><b id="invTot"></b></div>
+  ${field({k:"notes",label:"Private note (not printed)",type:"textarea"},inv.notes)}
+  <div class="acts"><div>${!isNew?'<button class="btn r" id="fDel">Delete invoice</button>':""}</div><div style="display:flex;gap:8px"><button class="btn w" id="fCan">Cancel</button><button class="btn g" id="fSave">Save</button></div></div>`);
+  const tot=()=>{grab();$("#invTot").textContent=ksh(lines.reduce((s,l)=>s+lineAmt(l),0))};tot();
+  $("#lns").oninput=tot;
+  $("#lns").onclick=e=>{const i=e.target.dataset.rm;if(i!==undefined){grab();lines.splice(+i,1);draw()}};
+  $("#addLn").onclick=()=>{grab();lines.push({item:"",details:"",qty:1,rate:"",job:""});draw()};
+  if($("#fromJob"))$("#fromJob").onclick=()=>{grab();const c=$("#f_client").value;const js=D.Jobs.filter(j=>(!c||j.client===c)&&j.status!=="Cancelled");if(!js.length)return toast("No jobs for this client");const pick=js.find(j=>num(j.price)-jobInvoiced(j.id)>0)||js[0];if(!c)$("#f_client").value=pick.client;lines=lines.filter(l=>l.item||l.rate);lines.push({item:pick.what||pick.type,details:"",qty:1,rate:Math.max(0,num(pick.price)-jobInvoiced(pick.id))||num(pick.price)||"",job:pick.id});draw()};
+  $("#f_client").onchange=()=>{grab();draw()};
+  $("#fCan").onclick=closeSheet;
+  $("#fSave").onclick=async e=>{grab();const h=readFields(head.flatMap(f=>f.pair||[f]).concat([{k:"notes"}]),{...inv});
+   if(!h.client)return toast("Pick the client");if(!h.no)return toast("Type the invoice number");
+   if(D.Invoices.some(x=>x.no===h.no&&x.id!==h.id))return toast("Invoice number "+h.no+" is already used");
+   const good=lines.filter(l=>l.item||num(l.rate));if(!good.length)return toast("Add at least one item");
+   if(await busy(e.target,async()=>{if(!h.id)h.id=uid();await save("Invoices",h);const old=linesOf(h.id).map(l=>l.id);const rows=good.map(l=>({id:l.id||uid(),inv:h.id,job:l.job||"",item:l.item,details:l.details,qty:l.qty,rate:l.rate}));await save("Lines",rows);await del("Lines",old.filter(id=>!rows.some(r=>r.id===id)));inv.id=h.id})){closeSheet();toast("Invoice saved");location.hash="#inv/"+inv.id;render()}};
+  if($("#fDel"))$("#fDel").onclick=async e=>{if(paysOf(inv.id).length)return toast("This invoice has payments. Delete them first (Money tab).");if(!confirm("Delete invoice "+inv.no+"?"))return;if(await busy(e.target,async()=>{await del("Lines",linesOf(inv.id).map(l=>l.id));await del("Invoices",inv.id)})){closeSheet();location.hash="#invoices";render()}};
+ }
+ draw();
+}
+function editDetails(){
+ const rec={};DETAIL_FIELDS.forEach(([k])=>rec[k]=det(k));
+ const fs=DETAIL_FIELDS.map(([k,label])=>({k,label,type:k==="PayNote"?"textarea":"text"}));
+ formFor("My details (print on invoices)",fs,rec,async r=>{await save("Details",DETAIL_FIELDS.map(([k])=>({id:k,value:r[k]})))});
+}
+
+/* ---------------- views ---------------- */
+const V={};
+function rowHtml(href,title,sub,amt,amtSub){return`<div class="row" data-go="${href}"><div class="m"><b>${title}</b><small>${sub}</small></div><div class="amt">${amt}${amtSub?`<small>${amtSub}</small>`:""}</div></div>`}
+function invRow(i){const t=invTotal(i),b=t-invPaid(i),s=invStatus(i);return rowHtml("#inv/"+i.id,esc(i.no)+" · "+esc(cname(i.client)),fdate(i.date)+" "+pill(s),ksh(t),b>0?`<span class="neg">owes ${k0(b)}</span>`:"")}
+V.home=()=>{
+ const y=new Date().getFullYear();
+ const rec=D.MoneyIn.filter(p=>inYear(p.date,y)).reduce((s,p)=>s+num(p.amount),0);
+ const spent=D.MoneyOut.filter(p=>inYear(p.date,y)).reduce((s,p)=>s+num(p.amount),0);
+ const open=D.Invoices.filter(i=>invTotal(i)-invPaid(i)>0);
+ const owed=open.reduce((s,i)=>s+invTotal(i)-invPaid(i),0);
+ const ym=today().slice(0,7);
+ const recM=D.MoneyIn.filter(p=>(p.date||"").startsWith(ym)).reduce((s,p)=>s+num(p.amount),0);
+ const notInv=D.Jobs.filter(j=>j.status!=="Cancelled"&&num(j.price)>0).reduce((s,j)=>s+Math.max(0,num(j.price)-jobInvoiced(j.id)),0);
+ const recent=[...D.MoneyIn.map(p=>({d:p.date,t:"in",p})),...D.MoneyOut.map(p=>({d:p.date,t:"out",p}))].sort((a,b)=>a.d<b.d?1:-1).slice(0,6);
+ return`<h1>Hello ${esc((det("Owner")||"").split(" ")[0])} 👋</h1>
+ <div class="kpis"><div class="kpi dark"><small>Profit ${y} (cash)</small><b>${ksh(rec-spent)}</b></div><div class="kpi"><small>Received ${y}</small><b>${ksh(rec)}</b></div><div class="kpi"><small>Spent ${y}</small><b>${ksh(spent)}</b></div><div class="kpi"><small>Owed to me</small><b class="${owed>0?"neg":""}">${ksh(owed)}</b></div></div>
+ <div class="kpis" style="margin-top:10px"><div class="kpi"><small>Received this month</small><b>${ksh(recM)}</b></div><div class="kpi"><small>Work not yet invoiced</small><b>${ksh(notInv)}</b></div></div>
+ <div class="quick"><button class="btn g" data-act="in">+ Money in</button><button class="btn" data-act="out">− Money out</button><button class="btn w" data-act="inv">+ Invoice</button><button class="btn w" data-act="job">+ Job</button><button class="btn w" data-act="cl">+ Client</button></div>
+ <h2>Waiting for payment</h2><div class="list">${open.length?open.sort((a,b)=>(a.due||a.date)<(b.due||b.date)?-1:1).map(invRow).join(""):'<div class="empty">Nobody owes you. 🎉</div>'}</div>
+ <h2>Latest money</h2><div class="list">${recent.length?recent.map(r=>r.t==="in"?rowHtml("#money","↓ "+esc(cname(r.p.client)||"Money in"),fdate(r.p.date)+" · "+esc(r.p.method)+" "+esc(r.p.ref||""),`<span class="pos">+${k0(r.p.amount)}</span>`):rowHtml("#money/out","↑ "+esc(r.p.what||r.p.category),fdate(r.p.date)+" · "+esc(r.p.category),`<span class="neg">−${k0(r.p.amount)}</span>`)).join(""):'<div class="empty">Nothing yet</div>'}</div>`;
+};
+V.clients=()=>{
+ const q=(V.clients.q||"").toLowerCase();
+ const cs=D.Clients.filter(c=>!q||(c.name+c.contact+c.phone+c.business).toLowerCase().includes(q)).map(c=>({c,s:clientStats(c.id)})).sort((a,b)=>b.s.bal-a.s.bal||a.c.name.localeCompare(b.c.name));
+ return`<h1>Clients <span class="mut" style="font-size:15px">${D.Clients.length}</span></h1><div class="toolbar"><input id="q" placeholder="Search clients" value="${esc(V.clients.q||"")}"><button class="btn g" data-act="cl">+ Client</button></div>
+ <div class="list">${cs.length?cs.map(({c,s})=>rowHtml("#client/"+c.id,esc(c.name),esc([c.business,c.phone].filter(Boolean).join(" · "))+` · ${s.jobs} job${s.jobs===1?"":"s"}`,ksh(s.rec),s.bal>0?`<span class="neg">owes ${k0(s.bal)}</span>`:"received")).join(""):'<div class="empty">No clients yet</div>'}</div>`;
+};
+V.client=id=>{
+ const c=D.Clients.find(x=>x.id===id);if(!c)return'<div class="empty">Client not found</div>';
+ const s=clientStats(id);const js=D.Jobs.filter(j=>j.client===id);const is=D.Invoices.filter(i=>i.client===id).sort((a,b)=>a.date<b.date?1:-1);const ps=D.MoneyIn.filter(p=>p.client===id).sort((a,b)=>a.date<b.date?1:-1);
+ const tel=(c.phone||"").split("/")[0].replace(/\D/g,"");const wa=tel?("254"+tel.replace(/^0/,"").replace(/^254/,"")):"";
+ return`<p class="noprint"><a href="#clients">← Clients</a></p><h1>${esc(c.name)}</h1>
+ <div class="card">${[["Contact",c.contact],["Phone",c.phone],["Email",c.email],["Location",c.location],["Business",c.business],["Client since",fdate(c.since)],["Notes",c.notes]].filter(x=>x[1]).map(([a,b])=>`<div><span class="mut">${a}:</span> ${esc(b)}</div>`).join("")}
+ <div class="quick" style="margin-bottom:0">${tel?`<a class="btn w sm" href="tel:${tel}">Call</a><a class="btn w sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn w sm" data-act="editcl" data-id="${id}">Edit</button></div></div>
+ <div class="kpis"><div class="kpi"><small>Invoiced</small><b>${ksh(s.inv)}</b></div><div class="kpi"><small>Received</small><b>${ksh(s.rec)}</b></div><div class="kpi ${s.bal>0?"dark":""}"><small>Owes me</small><b>${ksh(s.bal)}</b></div><div class="kpi"><small>Jobs</small><b>${s.jobs}</b></div></div>
+ <div class="quick"><button class="btn w sm" data-act="job" data-c="${id}">+ Job</button><button class="btn w sm" data-act="inv" data-c="${id}">+ Invoice</button></div>
+ <h2>Jobs</h2><div class="list">${js.length?js.map(jobRow).join(""):'<div class="empty">No jobs</div>'}</div>
+ <h2>Invoices</h2><div class="list">${is.length?is.map(invRow).join(""):'<div class="empty">No invoices</div>'}</div>
+ <h2>Payments</h2><div class="list">${ps.length?ps.map(p=>rowHtml("pay:"+p.id,fdate(p.date)+" · "+esc(p.method),esc(p.ref||"")+" "+esc(invNo(p.inv)),`<span class="pos">${k0(p.amount)}</span>`)).join(""):'<div class="empty">No payments</div>'}</div>`;
+};
+const invNo=iid=>{const i=D.Invoices.find(x=>x.id===iid);return i?i.no:""};
+function jobRow(j){const ni=num(j.price)>0&&j.status!=="Cancelled"?num(j.price)-jobInvoiced(j.id):0;return rowHtml("job:"+j.id,esc(j.code)+" · "+esc(j.what||j.type),esc(cname(j.client))+" · "+esc(j.type||"")+" · "+esc(j.status),j.price===""?'<span class="mut">no price</span>':ksh(j.price),ni>0?`<span class="neg">not invoiced ${k0(ni)}</span>`:"")}
+V.jobs=()=>{
+ const st=V.jobs.st||"Open";
+ const open=j=>!["Done","Handed over","Cancelled"].includes(j.status);
+ const js=D.Jobs.filter(j=>st==="All"||(st==="Open"?open(j):!open(j))).sort((a,b)=>(a.date||"")<(b.date||"")?1:-1);
+ return`<h1>Jobs</h1><div class="seg" data-seg="jobs">${["Open","Finished","All"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">${x}</button>`).join("")}</div>
+ <div class="toolbar"><button class="btn g" data-act="job">+ Job</button></div><div class="list">${js.length?js.map(jobRow).join(""):'<div class="empty">No jobs here</div>'}</div>`;
+};
+V.invoices=()=>{
+ const st=V.invoices.st||"Unpaid";
+ const is=D.Invoices.filter(i=>st==="All"||(st==="Paid")===(invStatus(i)==="Paid")).sort((a,b)=>a.date<b.date?1:-1);
+ return`<h1>Invoices</h1><div class="seg" data-seg="invoices">${["Unpaid","Paid","All"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">${x}</button>`).join("")}</div>
+ <div class="toolbar"><button class="btn g" data-act="inv">+ Invoice</button></div><div class="list">${is.length?is.map(invRow).join(""):'<div class="empty">No invoices here</div>'}</div>`;
+};
+V.inv=id=>{
+ const i=D.Invoices.find(x=>x.id===id);if(!i)return'<div class="empty">Invoice not found</div>';
+ const c=client(i.client),ls=linesOf(id),ps=paysOf(id),t=invTotal(i),b=t-invPaid(i);
+ const due=i.due?fdateL(i.due):(i.dueNote||"On receipt");
+ const bank=det("BankName")?`<div>Bank: ${esc(det("BankName"))} · ${esc(det("BankAcc"))}${det("BankBranch")?" · "+esc(det("BankBranch"))+" branch":""}</div>`:"";
+ const tel=(c.phone||"").split("/")[0].replace(/\D/g,"");const wa=tel?("254"+tel.replace(/^0/,"").replace(/^254/,"")):"";
+ const msg=`Hello ${c.contact||c.name}, this is ${det("Owner")} from ${det("CoName")}. Invoice ${i.no}: total ${ksh(t)}${b>0?`, balance due ${ksh(b)} (${due})`:", paid in full. Thank you!"}.${b>0?` Pay via M-Pesa ${det("MpesaHow")} ${det("MpesaNo")} (${det("MpesaName")}).`:""}`;
+ return`<div class="noprint"><p><a href="#invoices">← Invoices</a></p>
+ <div class="quick"><button class="btn g" data-act="print">Save PDF / Print</button>${b>0?`<button class="btn" data-act="in" data-inv="${id}">+ Record payment</button>`:""}<a class="btn w" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">WhatsApp client</a><button class="btn w" data-act="editinv" data-id="${id}">Edit</button></div>
+ <p class="mut" style="font-size:12.5px">Tip: to send the PDF, tap <b>Save PDF / Print</b> and choose "Save as PDF", then attach it on WhatsApp or email.</p></div>
+ <div class="paper"><div class="hd"><div><div class="wm">${esc((det("CoName")||"").toLowerCase())}</div><div class="tag">${esc(det("CoTag"))}</div></div><div class="ti">INVOICE<small>${esc(det("CoWeb"))}</small></div></div>
+ <div class="bd"><div class="three"><div><div class="lb">From</div><b>${esc(det("CoName"))}</b><br>${esc(det("Owner"))}<br>${esc(det("CoPhone"))}<br>${esc(det("CoEmail"))}<br>${esc(det("CoWeb"))}<br><b>KRA PIN: ${esc(det("CoKRA")||"__________")}</b></div>
+ <div><div class="lb">Billed to</div><b>${esc(c.name)}</b>${[c.contact,c.location,c.phone,c.email].filter(Boolean).map(x=>"<br>"+esc(x)).join("")}</div>
+ <div class="r"><div class="lb">Invoice no.</div><b>${esc(i.no)}</b><div class="lb" style="margin-top:6px">Date</div>${fdateL(i.date)}<div class="lb" style="margin-top:6px">Due</div><b>${esc(due)}</b></div></div>
+ <table><tr><th>DESCRIPTION</th><th class="n">QTY</th><th class="n">RATE (KSH)</th><th class="n">AMOUNT (KSH)</th></tr>
+ ${ls.map(l=>`<tr><td><b>${esc(l.item)}</b>${l.details?`<div class="dt">${esc(l.details)}</div>`:""}</td><td class="n">${l.qty===""?1:esc(l.qty)}</td><td class="n">${k0(l.rate)}</td><td class="n">${k0(lineAmt(l))}</td></tr>`).join("")}</table>
+ <table style="margin-top:8px"><tr class="tot"><td class="n"><b>Total</b></td><td class="n" style="width:140px"><b>${ksh(t)}</b></td></tr>
+ ${ps.map(p=>`<tr class="tot"><td class="n">Less: paid ${fdate(p.date)} (${esc(p.method)}${p.ref?" "+esc(p.ref):""})</td><td class="n pos">- ${ksh(p.amount)}</td></tr>`).join("")}
+ <tr class="due"><td>BALANCE DUE</td><td class="n">${b>0?ksh(b):"PAID IN FULL"}</td></tr></table>
+ <div class="pay"><div class="lb">How to pay</div><b>M-Pesa ${esc(det("MpesaHow"))}: ${esc(det("MpesaNo"))} (${esc(det("MpesaName"))})</b>${bank}<div class="dt" style="margin-top:6px">${esc(det("PayNote"))}</div></div>
+ <p class="thanks">Thank you for your business.</p></div>
+ <div class="ft">${[det("CoName"),det("CoWeb"),det("CoPhone"),det("CoEmail")].map(esc).join("  ·  ")}</div><div class="so">${esc(det("Socials"))}</div></div>`;
+};
+V.money=()=>{
+ const st=V.money.st||"In";
+ const y=V.money.y||String(new Date().getFullYear());
+ const yrs=[...new Set([...D.MoneyIn,...D.MoneyOut].map(p=>(p.date||"").slice(0,4)).filter(Boolean).concat([String(new Date().getFullYear())]))].sort().reverse();
+ const rows=(st==="In"?D.MoneyIn:D.MoneyOut).filter(p=>inYear(p.date,y)).sort((a,b)=>a.date<b.date?1:-1);
+ const tot=rows.reduce((s,p)=>s+num(p.amount),0);
+ return`<h1>Money</h1><div class="seg" data-seg="money">${["In","Out"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">Money ${x.toLowerCase()}</button>`).join("")}</div>
+ <div class="toolbar"><select id="yr">${yrs.map(x=>`<option${x===y?" selected":""}>${x}</option>`).join("")}</select><button class="btn ${st==="In"?"g":""}" data-act="${st==="In"?"in":"out"}">${st==="In"?"+ Money in":"− Money out"}</button></div>
+ <div class="card" style="display:flex;justify-content:space-between"><b>Total ${st==="In"?"received":"spent"} ${y}</b><b class="${st==="In"?"pos":"neg"}">${ksh(tot)}</b></div>
+ <div class="list">${rows.length?rows.map(p=>st==="In"?rowHtml("pay:"+p.id,esc(cname(p.client)||"Money in"),fdate(p.date)+" · "+esc(p.method)+" "+esc(p.ref||"")+(p.inv?" · "+esc(invNo(p.inv)):""),`<span class="pos">+${k0(p.amount)}</span>`):rowHtml("exp:"+p.id,esc(p.what||p.category),fdate(p.date)+" · "+esc(p.category)+(p.paidTo?" · "+esc(p.paidTo):"")+(p.rebill==="Yes"?" · <b>rebill "+esc(cname(p.client))+"</b>":""),`<span class="neg">−${k0(p.amount)}</span>`)).join(""):'<div class="empty">Nothing recorded</div>'}</div>`;
+};
+V.more=()=>`<h1>More</h1><div class="list">
+ ${rowHtml("#reports","📊 Reports","Year summary, months, type of work, spending","")}
+ ${rowHtml("details:","🏢 My details","Company name, KRA PIN, M-Pesa, bank: what prints on invoices","")}
+ ${rowHtml("pin:","🔒 Change my PIN","","")}
+ ${det("SheetUrl")?rowHtml("sheet:","📄 Open my Google Sheet","Your records. File > Download > Excel for a copy","") :""}
+ ${rowHtml("csv:","⬇ Download backup","All records as a JSON file","")}
+ ${IN_APP?rowHtml("bubble:","🫧 Floating bubble: "+(TocholaApp.bubbleOn()?"ON":"OFF"),"Tap to turn "+(TocholaApp.bubbleOn()?"off":"on")+". The bubble stays on your screen over other apps.",""):rowHtml("install:","📲 Install on this phone / computer","","")}
+ ${rowHtml("out:","Sign out of this device","","")}</div>
+ <p class="mut" style="font-size:12px">${isDemo()?"<b>DEMO MODE</b> (sample data, saved on this device only). ":""}Last synced: ${LS.get("synced")?new Date(LS.get("synced")).toLocaleString("en-GB"):"never"}</p>`;
+V.reports=()=>{
+ const y=V.reports.y||String(new Date().getFullYear());
+ const yrs=[...new Set([...D.MoneyIn,...D.MoneyOut,...D.Invoices].map(p=>(p.date||"").slice(0,4)).filter(Boolean).concat([String(new Date().getFullYear())]))].sort().reverse();
+ const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ const sumBy=(arr,f,mm)=>arr.filter(p=>(p.date||"").startsWith(y+"-"+mm)).reduce((s,p)=>s+f(p),0);
+ let T=[0,0,0];
+ const mrows=M.map((m,i)=>{const mm=String(i+1).padStart(2,"0");const a=sumBy(D.Invoices,invTotal,mm),b=sumBy(D.MoneyIn,p=>num(p.amount),mm),c=sumBy(D.MoneyOut,p=>num(p.amount),mm);T[0]+=a;T[1]+=b;T[2]+=c;return`<tr><td>${m}</td><td class="n">${k0(a)}</td><td class="n">${k0(b)}</td><td class="n">${k0(c)}</td><td class="n ${b-c<0?"neg":""}">${k0(b-c)}</td></tr>`}).join("");
+ const byType=LISTS.types.map(t=>{const js=D.Jobs.filter(j=>j.type===t&&inYear(j.date,y));return[t,js.length,js.reduce((s,j)=>s+num(j.price),0),js.reduce((s,j)=>s+jobInvoiced(j.id),0)]}).filter(r=>r[1]);
+ const byCat=LISTS.cats.map(c=>[c,D.MoneyOut.filter(p=>p.category===c&&inYear(p.date,y)).reduce((s,p)=>s+num(p.amount),0)]).filter(r=>r[1]);
+ const byCl=D.Clients.map(c=>[c.name,D.MoneyIn.filter(p=>p.client===c.id&&inYear(p.date,y)).reduce((s,p)=>s+num(p.amount),0),clientStats(c.id).bal]).filter(r=>r[1]||r[2]).sort((a,b)=>b[1]-a[1]);
+ return`<p><a href="#more">← More</a></p><h1>Reports</h1><div class="toolbar"><select id="ryr">${yrs.map(x=>`<option${x===y?" selected":""}>${x}</option>`).join("")}</select><button class="btn w sm" data-act="print">Print / PDF</button></div>
+ <div class="kpis"><div class="kpi"><small>Invoiced ${y}</small><b>${ksh(T[0])}</b></div><div class="kpi"><small>Received</small><b>${ksh(T[1])}</b></div><div class="kpi"><small>Spent</small><b>${ksh(T[2])}</b></div><div class="kpi dark"><small>Profit (cash)</small><b>${ksh(T[1]-T[2])}</b></div></div>
+ <h2>By month</h2><div class="tw"><table class="t"><tr><th>Month</th><th class="n">Invoiced</th><th class="n">Received</th><th class="n">Spent</th><th class="n">Profit</th></tr>${mrows}<tr><td><b>Total</b></td><td class="n"><b>${k0(T[0])}</b></td><td class="n"><b>${k0(T[1])}</b></td><td class="n"><b>${k0(T[2])}</b></td><td class="n"><b>${k0(T[1]-T[2])}</b></td></tr></table></div>
+ <h2>By client</h2><div class="tw"><table class="t"><tr><th>Client</th><th class="n">Received ${y}</th><th class="n">Owes me now</th></tr>${byCl.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${k0(r[1])}</td><td class="n ${r[2]>0?"neg":""}">${k0(r[2])}</td></tr>`).join("")||'<tr><td colspan="3" class="mut">Nothing yet</td></tr>'}</table></div>
+ <h2>By type of work (jobs started ${y})</h2><div class="tw"><table class="t"><tr><th>Type</th><th class="n">Jobs</th><th class="n">Agreed</th><th class="n">Invoiced</th></tr>${byType.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${k0(r[2])}</td><td class="n">${k0(r[3])}</td></tr>`).join("")||'<tr><td colspan="4" class="mut">Nothing yet</td></tr>'}</table></div>
+ <h2>Spending by category</h2><div class="tw"><table class="t"><tr><th>Category</th><th class="n">Amount</th></tr>${byCat.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${k0(r[1])}</td></tr>`).join("")||'<tr><td colspan="2" class="mut">Nothing yet</td></tr>'}</table></div>
+ <p class="mut" style="font-size:12px">Profit is on a cash basis: money received minus money spent in the year.</p>`;
+};
+
+/* ---------------- router + events ---------------- */
+function render(){
+ if(!D)return;
+ const h=(location.hash||"#home").slice(1);const [v,arg]=h.split("/");
+ const view=V[v]?v:"home";
+ $("#app").innerHTML=V[view](arg);
+ const tab={client:"clients",inv:"invoices",reports:"more"}[view]||view;
+ document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab));
+ const q=$("#q");if(q){q.oninput=()=>{V.clients.q=q.value;const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)}}
+ const yr=$("#yr");if(yr)yr.onchange=()=>{V.money.y=yr.value;render()};
+ const ryr=$("#ryr");if(ryr)ryr.onchange=()=>{V.reports.y=ryr.value;render()};
+}
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+$("#app").addEventListener("click",async e=>{
+ const seg=e.target.closest("[data-seg] button");if(seg){V[seg.parentNode.dataset.seg].st=seg.dataset.v;render();return}
+ const a=e.target.closest("[data-act]");
+ if(a){const t=a.dataset.act;
+  if(t==="in")editMoneyIn(null,a.dataset.inv);else if(t==="out")editMoneyOut();else if(t==="inv")editInvoice(null,a.dataset.c);else if(t==="job")editJob(null,a.dataset.c);else if(t==="cl")editClient();
+  else if(t==="editcl")editClient({...D.Clients.find(c=>c.id===a.dataset.id)});else if(t==="editinv")editInvoice(D.Invoices.find(i=>i.id===a.dataset.id));
+  else if(t==="print")doPrint();
+  return}
+ const r=e.target.closest("[data-go]");if(!r)return;
+ const g=r.dataset.go;
+ if(g.startsWith("#"))location.hash=g;
+ else{const[k,id]=g.split(":");
+  if(k==="job")editJob({...D.Jobs.find(j=>j.id===id)});
+  else if(k==="pay")editMoneyIn({...D.MoneyIn.find(p=>p.id===id)});
+  else if(k==="exp")editMoneyOut({...D.MoneyOut.find(p=>p.id===id)});
+  else if(k==="details")editDetails();
+  else if(k==="pin")changePin();
+  else if(k==="sheet")window.open(det("SheetUrl"),"_blank");
+  else if(k==="csv")backup();
+  else if(k==="install")installHelp();
+  else if(k==="bubble"){TocholaApp.bubble(!TocholaApp.bubbleOn());setTimeout(render,600)}
+  else if(k==="out"){if(confirm("Sign out of this device?"))signOut()}
+ }
+});
+function changePin(){
+ openSheet(`<h3>Change my PIN</h3>${field({k:"np",label:"New PIN (at least 4 digits)",type:"password"})}${field({k:"np2",label:"Type it again",type:"password"})}<div class="acts"><span></span><div style="display:flex;gap:8px"><button class="btn w" id="fCan">Cancel</button><button class="btn g" id="fSave">Change PIN</button></div></div>`);
+ $("#fCan").onclick=closeSheet;
+ $("#fSave").onclick=async e=>{const a=$("#f_np").value,b=$("#f_np2").value;if(!/^\d{4,}$/.test(a))return toast("At least 4 digits");if(a!==b)return toast("The two PINs differ");if(await busy(e.target,()=>call({action:"pin",newPin:a}))){closeSheet();toast("PIN changed")}};
+}
+function doPrint(){if(window.TocholaApp)TocholaApp.print();else window.print()}
+const IN_APP=!!window.TocholaApp;
+function tcAction(a){if(!D||!TOKEN)return;closeSheet();if(a==="in")editMoneyIn();else if(a==="out")editMoneyOut();else if(a==="inv")editInvoice();else if(a==="job")editJob();else if(a==="cl")editClient()}
+function backup(){if(IN_APP){TocholaApp.share("Tochola.co backup "+today(),JSON.stringify(D));return}const blob=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="Tochola.co-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#instBtn").classList.remove("hidden")});
+$("#instBtn").onclick=()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall=null;$("#instBtn").classList.add("hidden")}};
+function installHelp(){
+ if(deferredInstall){deferredInstall.prompt();deferredInstall=null;return}
+ openSheet(`<h3>Install Tochola.co</h3><p><b>Android (Chrome):</b> tap the ⋮ menu (top right) → <b>Add to Home screen</b> / <b>Install app</b>.</p><p><b>iPhone (Safari):</b> tap Share ⬆ → <b>Add to Home Screen</b>.</p><p><b>Computer (Chrome or Edge):</b> click the install icon ⊕ at the right end of the address bar, or menu → <b>Apps</b> → <b>Install Tochola.co</b>.</p><p class="mut">If you already installed it, you are using the app now.</p><div class="acts"><span></span><button class="btn g" id="fCan">OK</button></div>`);
+ $("#fCan").onclick=closeSheet;
+}
+$("#syncBtn").onclick=()=>sync(false);
+
+/* ---------------- sign in ---------------- */
+function showLogin(){
+ $("#login").classList.remove("hidden");$("#app").classList.add("hidden");$("#nav").classList.add("hidden");$("#syncBtn").classList.add("hidden");
+ $("#linkBox").classList.toggle("hidden",!!API);$("#apiIn").value=API;
+}
+function showApp(){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#nav").classList.remove("hidden");$("#syncBtn").classList.remove("hidden");render()}
+function signOut(keepLink){TOKEN="";D=null;LS.del("token");LS.del("data");if(!keepLink){}showLogin()}
+$("#chgLink").onclick=e=>{e.preventDefault();$("#linkBox").classList.remove("hidden")};
+$("#loginBtn").onclick=async()=>{
+ const link=$("#apiIn").value.trim();
+ if(!$("#linkBox").classList.contains("hidden")){
+  if(link!=="demo"&&!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(link)){$("#loginErr").textContent="Paste the Web app link from Google (starts with https://script.google.com/)";return}
+  API=link;LS.set("api",API);
+ }
+ if(!API){$("#linkBox").classList.remove("hidden");$("#loginErr").textContent="Paste the Google link first";return}
+ $("#loginErr").textContent="";$("#loginBtn").disabled=true;$("#loginBtn").textContent="Signing in…";
+ try{const j=await call({action:"login",pin:$("#pinIn").value.trim()});if(!j.token)throw new Error("Wrong PIN");TOKEN=j.token;LS.set("token",TOKEN);$("#pinIn").value="";await sync(true);if(!D)throw new Error("Could not load your records");showApp()}
+ catch(e){$("#loginErr").textContent=e.message}
+ $("#loginBtn").disabled=false;$("#loginBtn").textContent="Sign in";
+};
+$("#pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginBtn").click()});
+
+const START_ACT=new URLSearchParams(location.search).get("act");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&TOKEN&&D)render()});
+if(TOKEN&&API&&D){showApp();sync(true);if(START_ACT)setTimeout(()=>tcAction(START_ACT),50)}else if(TOKEN&&API){sync(true).then(()=>D?showApp():showLogin())}else showLogin();
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
