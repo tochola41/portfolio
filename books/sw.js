@@ -1,5 +1,5 @@
 // Tochola.co app: keeps the app itself available offline. Records always come from Google.
-const VERSION = 'tochola-books-2';
+const VERSION = 'tochola-books-3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

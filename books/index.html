@@ -170,13 +170,15 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hidden
 
 /* ---------------- storage + API ---------------- */
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem("tc_"+k))}catch(e){return null}},set:(k,v)=>localStorage.setItem("tc_"+k,JSON.stringify(v)),del:k=>localStorage.removeItem("tc_"+k)};
-let API=LS.get("api")||"",TOKEN=LS.get("token")||"",D=LS.get("data")||null;
+let API=LS.get("api")||"",TOKEN=LS.get("token")||"",D=LS.get("data")||null;if(D){D.Inbox=D.Inbox||[];D.Recurring=D.Recurring||[]}
 const DEMO_SEED={Details:[["CoName","Tochola.co"],["CoWeb","tochola.co.ke"],["CoTag","Accounting systems · Business websites · Bookkeeping"],["Owner","Tom Ochola"],["CoPhone","+254 700 000 000"],["CoEmail","demo@example.com"],["CoKRA","A000000000Z"],["MpesaHow","Send Money"],["MpesaNo","0700 000 000"],["MpesaName","Tom Ochola"],["PayNote","Please send the M-Pesa confirmation message once paid, and use the invoice number as reference."],["Socials","@tochola.co.ke"]].map(([id,value])=>({id,value})),
  Clients:[{id:"c1",name:"Sample Cafe",contact:"Jane",phone:"0711 111 111",email:"",location:"Nairobi",business:"Cafe",since:"2026-11-01",notes:"Demo client"},{id:"c2",name:"Sample Shop",contact:"",phone:"0722 222 222",email:"",location:"Nairobi",business:"Shop",since:"2026-12-01",notes:""}],
  Jobs:[{id:"j1",code:"J-001",date:"2026-11-01",client:"c1",type:"Website",what:"Ordering website",status:"Done",price:20000,finished:"2026-11-20",notes:""},{id:"j2",code:"J-002",date:"2026-12-01",client:"c2",type:"POS system",what:"Shop POS",status:"In progress",price:15000,finished:"",notes:""}],
  Invoices:[{id:"i1",no:"TOC-001",date:"2026-11-20",client:"c1",due:"2026-11-30",dueNote:"",notes:""}],
  Lines:[{id:"l1",inv:"i1",job:"j1",item:"Website",details:"Ordering site and owner admin",qty:1,rate:20000}],
  MoneyIn:[{id:"p1",date:"2026-11-21",inv:"i1",client:"c1",amount:12000,method:"M-Pesa",ref:"DEMO123",notes:""}],
+ Inbox:[{id:"b1",date:"2026-12-19",time:"9:40 AM",code:"DEMO9X8Y7Z",amount:700,name:"MAMA MBOGA",phone:"0711***000",sms:"DEMO9X8Y7Z Confirmed.You have received Ksh700.00 from MAMA MBOGA 0711***000 on 19/12/26 at 9:40 AM",status:"new",moneyIn:""}],
+ Recurring:[],
  MoneyOut:[{id:"e1",date:"2026-11-10",category:"Domains",paidTo:"Registrar",what:"Domain",amount:1500,method:"M-Pesa",ref:"",client:"c1",rebill:"Yes",notes:""}]};
 const isDemo=()=>API==="demo";
 async function call(q){
@@ -195,11 +197,12 @@ function demoCall(q){
  if(q.action==="login")out.token="demo";
  else if(q.action==="all")out.data=db;
  else if(q.action==="save"){out.rows=(q.rows||[q.row]).map(r=>{r={...r};if(!r.id)r.id=uid();const t=db[q.table];const i=t.findIndex(x=>x.id===r.id);if(i<0)t.push(r);else t[i]=r;return r})}
+ else if(q.action==="summary"){out.text="Demo: no email sent"}
  else if(q.action==="delete"){const ids=q.ids||[q.id];db[q.table]=db[q.table].filter(x=>!ids.includes(x.id))}
  LS.set("demo",db);return Promise.resolve(out);
 }
 async function sync(quiet){
- try{const j=await call({action:"all"});D=j.data;LS.set("data",D);LS.set("synced",Date.now());if(!quiet)toast("Up to date");render()}
+ try{const j=await call({action:"all"});D=j.data;D.Inbox=D.Inbox||[];D.Recurring=D.Recurring||[];LS.set("data",D);LS.set("synced",Date.now());if(!quiet)toast("Up to date");render()}
  catch(e){if(!quiet||!D)toast(e.message)}
 }
 async function save(table,rows){
@@ -277,7 +280,7 @@ function editMoneyIn(p,preInv){
  p=p||{date:today(),method:"M-Pesa",inv:preInv||"",client:iv?iv.client:"",amount:iv?Math.max(0,invTotal(iv)-invPaid(iv))||"":""};
  const invs=D.Invoices.slice().sort((a,b)=>(invStatus(a)==="Paid")-(invStatus(b)==="Paid")||(a.date<b.date?1:-1)).map(i=>[i.id,`${i.no} · ${cname(i.client)} · owes ${k0(invTotal(i)-invPaid(i))}`]);
  const fs=[{pair:[{k:"date",label:"Date received",type:"date"},{k:"amount",label:"Amount (KSh)",type:"number"}]},{k:"inv",label:"For invoice (optional)",type:"select",opts:invs},{k:"client",label:"From client",type:"select",opts:clientOpts()},{pair:[{k:"method",label:"Method",type:"select",opts:LISTS.methods,blank:false},{k:"ref",label:"M-Pesa / bank code"}]},{k:"notes",label:"Notes",type:"textarea"}];
- const s=r=>{if(r.inv){const i=D.Invoices.find(x=>x.id===r.inv);if(i)r.client=i.client}return save("MoneyIn",r)};s.validate=r=>(!num(r.amount)&&"Type the amount")||(!r.inv&&!r.client&&"Pick the invoice or the client");
+ const s=async r=>{if(r.inv){const i=D.Invoices.find(x=>x.id===r.inv);if(i)r.client=i.client}const fromBox=r._inbox;delete r._inbox;await save("MoneyIn",r);if(fromBox){const b=D.Inbox.find(x=>x.id===fromBox);if(b)await save("Inbox",{...b,status:"recorded",moneyIn:r.id})}};s.validate=r=>(!num(r.amount)&&"Type the amount")||(!r.inv&&!r.client&&"Pick the invoice or the client");
  let d=null;if(p.id){d=()=>del("MoneyIn",p.id)}
  formFor(p.id?"Edit money in":"Money in",fs,p,s,d);
  $("#f_ref").style.textTransform="uppercase";
@@ -324,6 +327,35 @@ function editInvoice(inv,preClient){
  }
  draw();
 }
+function recordInbox(b){
+ const c=D.Clients.find(x=>(x.phone||"").replace(/\D/g,"").slice(-9)===String(b.phone).replace(/\D/g,"").slice(-9));
+ editMoneyIn({date:b.date,amount:num(b.amount),method:"M-Pesa",ref:b.code,client:c?c.id:"",inv:"",notes:"M-Pesa from "+b.name+" "+b.phone,_inbox:b.id});
+}
+function inboxSheet(id){
+ const b=D.Inbox.find(x=>x.id===id);if(!b)return;
+ openSheet(`<h3>${ksh(b.amount)} from ${esc(b.name)}</h3><p class="mut">${fdate(b.date)} ${esc(b.time)} · ${esc(b.phone)} · ${esc(b.code)}</p><div class="card" style="font-size:12.5px">${esc(b.sms)}</div>
+ <p>Is this money for the business?</p><div class="acts"><button class="btn w" id="bPers">Personal, ignore</button><button class="btn g" id="bBiz">Business, record it</button></div>`);
+ $("#bBiz").onclick=()=>{closeSheet();recordInbox(b)};
+ $("#bPers").onclick=async e=>{if(await busy(e.target,()=>save("Inbox",{...b,status:"ignored"}))){closeSheet();toast("Marked personal");render()}};
+}
+function editRecurring(r){
+ r=r||{every:"Monthly",next:today(),dueDays:7,active:"Yes",email:"Yes"};
+ const fs=[{k:"client",label:"Client",type:"select",opts:clientOpts()},{k:"item",label:"What is charged (prints on the invoice)",ph:"Website hosting (monthly)"},{k:"details",label:"Details (optional)"},
+ {pair:[{k:"amount",label:"Amount (KSh)",type:"number"},{k:"every",label:"Repeats",type:"select",opts:["Weekly","Monthly","Quarterly","Yearly"],blank:false}]},
+ {pair:[{k:"next",label:"Next invoice date",type:"date"},{k:"dueDays",label:"Days to pay",type:"number"}]},
+ {pair:[{k:"email",label:"Email it to the client?",type:"select",opts:["Yes","No"],blank:false},{k:"active",label:"Active?",type:"select",opts:["Yes","No"],blank:false}]},{k:"notes",label:"Notes",type:"textarea"}];
+ const s=x=>save("Recurring",x);s.validate=x=>(!x.client&&"Pick the client")||(!x.item&&"Type what is charged")||(!num(x.amount)&&"Type the amount")||(!x.next&&"Pick the next date");
+ let d=null;if(r.id){d=()=>del("Recurring",r.id);d.back="#recurring"}
+ formFor(r.id?"Edit repeat invoice":"New repeat invoice",fs,r,s,d);
+}
+const AUTO_FIELDS=[["SummaryOn","Morning summary email to me (about 7 AM)","yn"],["SummaryEmail","Send my summary to (blank = my email in My details)",""],["AutoRemind","Email clients when an invoice is overdue (with the invoice PDF)","yn"],["RemindEvery","Days between reminders for the same invoice",""],["TaxOn","Turnover Tax reminder on the 15th","yn"],["TaxRate","Turnover Tax rate (%)",""],["BackupOn","Excel backup to Google Drive every Sunday","yn"]];
+function editAuto(){
+ const DEF={SummaryOn:"Yes",AutoRemind:"Yes",RemindEvery:"7",TaxOn:"Yes",TaxRate:"1.5",BackupOn:"Yes"};const rec={};AUTO_FIELDS.forEach(([k])=>rec[k]=det(k)||DEF[k]||"");
+ const fs=AUTO_FIELDS.map(([k,label,t])=>t==="yn"?{k,label,type:"select",opts:["Yes","No"],blank:false}:{k,label});
+ formFor("Automations",fs,rec,async r=>{await save("Details",AUTO_FIELDS.map(([k])=>({id:k,value:r[k]})))});
+ $("#sheetBox").insertAdjacentHTML("beforeend",`<p class="mut" style="font-size:12.5px;margin-top:14px">Reminders only go to clients who have an email saved. ${IN_APP?"M-Pesa auto-record: "+(TocholaApp.smsOn&&TocholaApp.smsOn()?"<b>ON</b>":"<b>OFF</b>")+" (More > M-Pesa auto-record).":"M-Pesa auto-record works in the phone app."}</p><button class="btn w" id="sumNow">Email me today's summary now</button>`);
+ $("#sumNow").onclick=async e=>{if(await busy(e.target,()=>call({action:"summary"}))){e.target.textContent="Sent. Check your email";}};
+}
 function editDetails(){
  const rec={};DETAIL_FIELDS.forEach(([k])=>rec[k]=det(k));
  const fs=DETAIL_FIELDS.map(([k,label])=>({k,label,type:k==="PayNote"?"textarea":"text"}));
@@ -347,6 +379,7 @@ V.home=()=>{
  return`<h1>Hello ${esc((det("Owner")||"").split(" ")[0])} 👋</h1>
  <div class="kpis"><div class="kpi dark"><small>Profit ${y} (cash)</small><b>${ksh(rec-spent)}</b></div><div class="kpi"><small>Received ${y}</small><b>${ksh(rec)}</b></div><div class="kpi"><small>Spent ${y}</small><b>${ksh(spent)}</b></div><div class="kpi"><small>Owed to me</small><b class="${owed>0?"neg":""}">${ksh(owed)}</b></div></div>
  <div class="kpis" style="margin-top:10px"><div class="kpi"><small>Received this month</small><b>${ksh(recM)}</b></div><div class="kpi"><small>Work not yet invoiced</small><b>${ksh(notInv)}</b></div></div>
+ ${newBox().length?`<div class="card" data-go="#money/check" style="cursor:pointer;border-color:#f59e0b;background:#fffbeb;margin-top:12px"><b>📩 ${newBox().length} M-Pesa payment${newBox().length>1?"s":""} to check</b><div class="mut" style="font-size:13px">Tap to mark each one Business or Personal</div></div>`:""}
  <div class="quick"><button class="btn g" data-act="in">+ Money in</button><button class="btn" data-act="out">− Money out</button><button class="btn w" data-act="inv">+ Invoice</button><button class="btn w" data-act="job">+ Job</button><button class="btn w" data-act="cl">+ Client</button></div>
  <h2>Waiting for payment</h2><div class="list">${open.length?open.sort((a,b)=>(a.due||a.date)<(b.due||b.date)?-1:1).map(invRow).join(""):'<div class="empty">Nobody owes you. 🎉</div>'}</div>
  <h2>Latest money</h2><div class="list">${recent.length?recent.map(r=>r.t==="in"?rowHtml("#money","↓ "+esc(cname(r.p.client)||"Money in"),fdate(r.p.date)+" · "+esc(r.p.method)+" "+esc(r.p.ref||""),`<span class="pos">+${k0(r.p.amount)}</span>`):rowHtml("#money/out","↑ "+esc(r.p.what||r.p.category),fdate(r.p.date)+" · "+esc(r.p.category),`<span class="neg">−${k0(r.p.amount)}</span>`)).join(""):'<div class="empty">Nothing yet</div>'}</div>`;
@@ -408,19 +441,31 @@ V.inv=id=>{
  <p class="thanks">Thank you for your business.</p></div>
  <div class="ft">${[det("CoName"),det("CoWeb"),det("CoPhone"),det("CoEmail")].map(esc).join("  ·  ")}</div><div class="so">${esc(det("Socials"))}</div></div>`;
 };
-V.money=()=>{
+const newBox=()=>(D.Inbox||[]).filter(x=>x.status==="new").sort((a,b)=>a.date<b.date?1:-1);
+V.money=arg=>{
+ if(arg==="check"){V.money.st="Check";history.replaceState(null,"","#money")}
  const st=V.money.st||"In";
+ if(st==="Check"){const bx=newBox();return`<h1>Money</h1><div class="seg" data-seg="money">${["In","Out","Check"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">${x==="Check"?"To check ("+bx.length+")":"Money "+x.toLowerCase()}</button>`).join("")}</div>
+ <p class="mut" style="font-size:13px">M-Pesa payments from numbers that are not saved on a client. Tap one: <b>Business</b> records it, <b>Personal</b> ignores it.</p>
+ <div class="list">${bx.length?bx.map(b=>rowHtml("box:"+b.id,esc(b.name)+" · "+esc(b.phone),fdate(b.date)+" "+esc(b.time)+" · "+esc(b.code),`<span class="pos">+${k0(b.amount)}</span>`)).join(""):'<div class="empty">Nothing to check 👍</div>'}</div>`}
  const y=V.money.y||String(new Date().getFullYear());
  const yrs=[...new Set([...D.MoneyIn,...D.MoneyOut].map(p=>(p.date||"").slice(0,4)).filter(Boolean).concat([String(new Date().getFullYear())]))].sort().reverse();
  const rows=(st==="In"?D.MoneyIn:D.MoneyOut).filter(p=>inYear(p.date,y)).sort((a,b)=>a.date<b.date?1:-1);
  const tot=rows.reduce((s,p)=>s+num(p.amount),0);
- return`<h1>Money</h1><div class="seg" data-seg="money">${["In","Out"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">Money ${x.toLowerCase()}</button>`).join("")}</div>
+ return`<h1>Money</h1><div class="seg" data-seg="money">${["In","Out","Check"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">${x==="Check"?"To check ("+newBox().length+")":"Money "+x.toLowerCase()}</button>`).join("")}</div>
  <div class="toolbar"><select id="yr">${yrs.map(x=>`<option${x===y?" selected":""}>${x}</option>`).join("")}</select><button class="btn ${st==="In"?"g":""}" data-act="${st==="In"?"in":"out"}">${st==="In"?"+ Money in":"− Money out"}</button></div>
  <div class="card" style="display:flex;justify-content:space-between"><b>Total ${st==="In"?"received":"spent"} ${y}</b><b class="${st==="In"?"pos":"neg"}">${ksh(tot)}</b></div>
  <div class="list">${rows.length?rows.map(p=>st==="In"?rowHtml("pay:"+p.id,esc(cname(p.client)||"Money in"),fdate(p.date)+" · "+esc(p.method)+" "+esc(p.ref||"")+(p.inv?" · "+esc(invNo(p.inv)):""),`<span class="pos">+${k0(p.amount)}</span>`):rowHtml("exp:"+p.id,esc(p.what||p.category),fdate(p.date)+" · "+esc(p.category)+(p.paidTo?" · "+esc(p.paidTo):"")+(p.rebill==="Yes"?" · <b>rebill "+esc(cname(p.client))+"</b>":""),`<span class="neg">−${k0(p.amount)}</span>`)).join(""):'<div class="empty">Nothing recorded</div>'}</div>`;
 };
+V.recurring=()=>{const rs=(D.Recurring||[]).slice().sort((a,b)=>(a.next||"")<(b.next||"")?-1:1);return`<p><a href="#more">← More</a></p><h1>Repeat invoices</h1>
+ <p class="mut" style="font-size:13px">Charges that repeat (hosting, domains, retainers). On the date, the invoice is created by itself${""} and, if you choose, emailed to the client with the PDF.</p>
+ <div class="toolbar"><button class="btn g" data-act="rec">+ Repeat invoice</button></div>
+ <div class="list">${rs.length?rs.map(r=>rowHtml("rec:"+r.id,esc(r.item)+" · "+esc(cname(r.client)),esc(r.every)+" · next "+fdate(r.next)+(r.active==="No"?" · <b>paused</b>":""),ksh(r.amount))).join(""):'<div class="empty">No repeat invoices yet</div>'}</div>`};
 V.more=()=>`<h1>More</h1><div class="list">
  ${rowHtml("#reports","📊 Reports","Year summary, months, type of work, spending","")}
+ ${rowHtml("auto:","⚙ Automations","Morning summary, client reminders, tax reminder, backup","")}
+ ${rowHtml("#recurring","🔁 Repeat invoices","Hosting, domains, retainers: invoiced by themselves",(D.Recurring||[]).filter(r=>r.active!=="No").length||"")}
+ ${IN_APP&&TocholaApp.smsOn?rowHtml("sms:","📩 M-Pesa auto-record: "+(TocholaApp.smsOn()?"ON":"OFF"),"Reads M-Pesa 'received' messages and records client payments by themselves",""):""}
  ${rowHtml("details:","🏢 My details","Company name, KRA PIN, M-Pesa, bank: what prints on invoices","")}
  ${rowHtml("pin:","🔒 Change my PIN","","")}
  ${det("SheetUrl")?rowHtml("sheet:","📄 Open my Google Sheet","Your records. File > Download > Excel for a copy","") :""}
@@ -453,7 +498,7 @@ function render(){
  const h=(location.hash||"#home").slice(1);const [v,arg]=h.split("/");
  const view=V[v]?v:"home";
  $("#app").innerHTML=V[view](arg);
- const tab={client:"clients",inv:"invoices",reports:"more"}[view]||view;
+ const tab={client:"clients",inv:"invoices",reports:"more",recurring:"more"}[view]||view;
  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab));
  const q=$("#q");if(q){q.oninput=()=>{V.clients.q=q.value;const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)}}
  const yr=$("#yr");if(yr)yr.onchange=()=>{V.money.y=yr.value;render()};
@@ -466,7 +511,7 @@ $("#app").addEventListener("click",async e=>{
  if(a){const t=a.dataset.act;
   if(t==="in")editMoneyIn(null,a.dataset.inv);else if(t==="out")editMoneyOut();else if(t==="inv")editInvoice(null,a.dataset.c);else if(t==="job")editJob(null,a.dataset.c);else if(t==="cl")editClient();
   else if(t==="editcl")editClient({...D.Clients.find(c=>c.id===a.dataset.id)});else if(t==="editinv")editInvoice(D.Invoices.find(i=>i.id===a.dataset.id));
-  else if(t==="print")doPrint();
+  else if(t==="print")doPrint();else if(t==="rec")editRecurring();
   return}
  const r=e.target.closest("[data-go]");if(!r)return;
  const g=r.dataset.go;
@@ -476,6 +521,10 @@ $("#app").addEventListener("click",async e=>{
   else if(k==="pay")editMoneyIn({...D.MoneyIn.find(p=>p.id===id)});
   else if(k==="exp")editMoneyOut({...D.MoneyOut.find(p=>p.id===id)});
   else if(k==="details")editDetails();
+  else if(k==="auto")editAuto();
+  else if(k==="rec")editRecurring({...D.Recurring.find(r=>r.id===id)});
+  else if(k==="box")inboxSheet(id);
+  else if(k==="sms"){TocholaApp.sms(!TocholaApp.smsOn());setTimeout(render,800)}
   else if(k==="pin")changePin();
   else if(k==="sheet")window.open(det("SheetUrl"),"_blank");
   else if(k==="csv")backup();
@@ -491,7 +540,7 @@ function changePin(){
 }
 function doPrint(){if(window.TocholaApp)TocholaApp.print();else window.print()}
 const IN_APP=!!window.TocholaApp;
-function tcAction(a){if(!D||!TOKEN)return;closeSheet();if(a==="in")editMoneyIn();else if(a==="out")editMoneyOut();else if(a==="inv")editInvoice();else if(a==="job")editJob();else if(a==="cl")editClient()}
+function tcAction(a){if(!D||!TOKEN)return;closeSheet();if(a==="check"){location.hash="#money/check";render()}else if(a==="in")editMoneyIn();else if(a==="out")editMoneyOut();else if(a==="inv")editInvoice();else if(a==="job")editJob();else if(a==="cl")editClient()}
 function backup(){if(IN_APP){TocholaApp.share("Tochola.co backup "+today(),JSON.stringify(D));return}const blob=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="Tochola.co-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#instBtn").classList.remove("hidden")});
@@ -508,8 +557,9 @@ function showLogin(){
  $("#login").classList.remove("hidden");$("#app").classList.add("hidden");$("#nav").classList.add("hidden");$("#syncBtn").classList.add("hidden");
  $("#linkBox").classList.toggle("hidden",!!API);$("#apiIn").value=API;
 }
-function showApp(){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#nav").classList.remove("hidden");$("#syncBtn").classList.remove("hidden");render()}
-function signOut(keepLink){TOKEN="";D=null;LS.del("token");LS.del("data");if(!keepLink){}showLogin()}
+function giveAuth(){if(IN_APP&&TocholaApp.setAuth)TocholaApp.setAuth(isDemo()?"":API,isDemo()?"":TOKEN)}
+function showApp(){giveAuth();$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#nav").classList.remove("hidden");$("#syncBtn").classList.remove("hidden");render()}
+function signOut(keepLink){TOKEN="";D=null;LS.del("token");LS.del("data");if(IN_APP&&TocholaApp.setAuth)TocholaApp.setAuth("","");if(!keepLink){}showLogin()}
 $("#chgLink").onclick=e=>{e.preventDefault();$("#linkBox").classList.remove("hidden")};
 $("#loginBtn").onclick=async()=>{
  const link=$("#apiIn").value.trim();
