@@ -2,583 +2,697 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Ochola | Accounting Systems & Websites in Kenya</title>
+<meta name="description" content="Tom Ochola builds accounting systems, M-Pesa-ready tools and business websites for small businesses in Kenya. BSc Accounting and Finance with IT.">
+<meta name="author" content="Tom Ochola">
 <meta name="theme-color" content="#0a0a0a">
-<meta name="robots" content="noindex">
-<title>Tochola.co</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tochola.co">
+<meta name="google-site-verification" content="jnjtmZeSvGlKBYqvcWy2XnVpXC0oHrFM8UlXC1l_5_0" />
+<link rel="canonical" href="https://tochola.co.ke/">
+<meta property="og:url" content="https://tochola.co.ke/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tom Ochola | Accounting Systems & Websites">
+<meta property="og:description" content="Accounting systems and websites that make small businesses easier to run. Based in Kenya.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ETO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:wght@500;700;800&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Tom Ochola","description":"Accounting systems and business websites for small businesses in Kenya.","telephone":"+254726630656","email":"ocholatom10@gmail.com","areaServed":"Kenya","url":"https://tochola.co.ke/","sameAs":["https://www.linkedin.com/in/tom-ochola-6bb10a253","https://www.instagram.com/tochola.co.ke/","https://www.facebook.com/share/1ZHWQts4XR/","https://www.tiktok.com/@tochola.co.ke"],"founder":{"@type":"Person","name":"Tom Ochola","alumniOf":"BSc Accounting and Finance with IT"}}
+</script>
 <style>
-:root{--bk:#0a0a0a;--g:#3ecf8e;--dg:#0c7a4d;--bg:#f4f5f2;--card:#fff;--line:#e3e5e0;--mut:#6b7280;--red:#c0392b;--amb:#b7791f}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:#111;font:15px/1.45 "Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
-button,input,select,textarea{font:inherit}
-a{color:var(--dg)}
-.hidden{display:none!important}
-/* layout */
-header.top{position:sticky;top:0;z-index:5;background:var(--bk);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
-.logo{font-weight:900;font-size:21px;letter-spacing:-.5px}.logo b{color:var(--g)}
-header.top .sp{flex:1}
-header.top button{background:none;border:1px solid #333;color:#ddd;border-radius:20px;padding:5px 12px;font-size:13px;cursor:pointer}
-main{padding:14px 14px 96px;max-width:1100px;margin:0 auto}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;text-align:center;padding:8px 2px 7px;font-size:11px;color:var(--mut);text-decoration:none;font-weight:600}
-nav.tabs a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
-nav.tabs a.on{color:var(--bk)}nav.tabs a.on i{color:var(--dg)}
-@media(min-width:900px){
- nav.tabs{top:56px;bottom:0;right:auto;width:190px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding-top:14px}
- nav.tabs a{flex:none;text-align:left;padding:12px 20px;font-size:14px;display:flex;gap:10px;align-items:center}
- nav.tabs a i{display:inline}
- header.top{padding-left:24px}
- main,#sheet .box{margin-left:max(200px,calc((100vw - 1100px)/2 + 100px))}
- main{padding-bottom:40px}
+:root{
+  --bg-d:#0a0a0a; --bg-l:#ffffff; --bg-o:#f4f4f2; --card-d:#121212;
+  --fg-d:#ffffff; --fg-l:#111111; --mut-d:#a8a8a2; --mut-l:#5d5d58;
+  --line-d:#262626; --line-l:#e3e3df; --acc:#ffffff; --acc-fg:#000000; --acc-l:#000000; --acc-l-fg:#ffffff;
+  --fh:Syne,'Segoe UI',sans-serif; --fb:Manrope,'Segoe UI',system-ui,sans-serif; --fm:'JetBrains Mono',Consolas,monospace;
 }
-h1{font-size:22px;margin:4px 0 12px}h2{font-size:15px;margin:22px 0 8px;color:#333;text-transform:uppercase;letter-spacing:.5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi small{display:block;color:var(--mut);font-size:12px;font-weight:600}
-.kpi b{font-size:20px}
-.kpi.dark{background:var(--bk);color:#fff;border-color:var(--bk)}.kpi.dark small{color:#9ca3af}.kpi.dark b{color:var(--g)}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.btn{border:0;border-radius:22px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--bk);color:#fff}
-.btn.g{background:var(--g);color:#04130c}.btn.w{background:#fff;color:#111;border:1px solid var(--line)}.btn.r{background:#fff;color:var(--red);border:1px solid #f1c4bf}
-.btn.sm{padding:6px 12px;font-size:13px}
-.list .row{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:#fff;cursor:pointer}
-.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
-.list .row:last-child{border-bottom:0}
-.list .row:hover{background:#fafaf8}
-.row .m{flex:1;min-width:0}.row .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .m small{color:var(--mut);font-size:12.5px}
-.row .amt{text-align:right;font-weight:700;white-space:nowrap}
-.row .amt small{display:block;font-weight:600;font-size:12px}
-.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11.5px;font-weight:700}
-.p-Paid{background:#d1fae5;color:#065f46}.p-Overdue{background:#fee2e2;color:#991b1b}.p-Part{background:#fef3c7;color:#92400e}.p-Unpaid{background:#e5e7eb;color:#374151}
-.neg{color:var(--red)}.pos{color:var(--dg)}.mut{color:var(--mut)}
-.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.toolbar input,.toolbar select{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--line);border-radius:22px;background:#fff}
-.seg{display:flex;background:#e8eae5;border-radius:22px;padding:3px;margin-bottom:12px}
-.seg button{flex:1;border:0;background:none;padding:7px;border-radius:20px;font-weight:700;color:var(--mut);cursor:pointer}
-.seg button.on{background:#fff;color:#111;box-shadow:0 1px 2px #0002}
-table.t{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
-table.t th{text-align:left;background:var(--bk);color:#fff;padding:8px 10px;font-size:12px}
-table.t td{padding:8px 10px;border-bottom:1px solid var(--line)}
-table.t .n{text-align:right}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
-.empty{color:var(--mut);text-align:center;padding:24px}
-/* sheet (forms) */
-#sheet{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
-#sheet .box{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-@media(min-width:700px){#sheet{align-items:center}#sheet .box{border-radius:18px;margin-left:auto!important}}
-#sheet h3{margin:0 0 12px;font-size:18px}
-.f{margin-bottom:10px}.f label{display:block;font-size:12.5px;font-weight:700;color:#374151;margin-bottom:3px}
-.f input,.f select,.f textarea{width:100%;padding:10px 12px;border:1px solid #d6d9d3;border-radius:10px;background:#fff}
-.f textarea{min-height:64px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.acts{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
-.lineed{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fafaf8}
-.lineed .f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bk);color:#fff;padding:10px 18px;border-radius:22px;z-index:30;font-weight:600;box-shadow:0 4px 14px #0004}
-/* login */
-#login{max-width:380px;margin:8vh auto;padding:20px}
-#login .card{padding:22px}
-#login input{width:100%;padding:12px;border:1px solid #d6d9d3;border-radius:10px;margin:4px 0 12px}
-.err{color:var(--red);font-weight:600;min-height:20px}
-/* invoice paper */
-.paper{background:#fff;border:1px solid var(--line);border-radius:6px;max-width:800px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:13px}
-.paper .hd{background:var(--bk);color:#fff;padding:22px 26px 16px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:5px solid var(--g)}
-.paper .wm{font:900 30px Arial Black,Arial,sans-serif;letter-spacing:-.5px}.paper .tag{color:var(--g);font-size:11px;margin-top:2px}
-.paper .ti{text-align:right;font-size:28px;font-weight:700}.paper .ti small{display:block;font-size:12px;color:var(--g)}
-.paper .bd{padding:20px 26px}
-.paper .three{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;margin-bottom:18px}
-.paper .lb{font-size:9.5px;font-weight:700;color:var(--mut);letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
-.paper .r{text-align:right}
-.paper table{width:100%;border-collapse:collapse}
-.paper th{background:var(--bk);color:#fff;font-size:10.5px;text-align:left;padding:8px}
-.paper td{padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top}
-.paper .n{text-align:right}.paper .dt{color:var(--mut);font-size:11px}
-.paper .tot td{border:0;padding:4px 8px}
-.paper .due td{background:#e8fbf2;border-top:3px solid var(--g);font-size:16px;font-weight:700;padding:12px 8px}
-.paper .pay{margin-top:18px}.paper .thanks{text-align:center;color:var(--mut);font-style:italic;margin:18px 0 0}
-.paper .ft{background:var(--bk);color:#fff;text-align:center;font-size:10.5px;padding:8px}
-.paper .so{text-align:center;color:var(--mut);font-size:10px;padding:5px 0 8px}
-@media print{
- html,body{background:#fff!important}
- header.top,nav.tabs,.noprint,#toast{display:none!important}
- main{padding:0;margin:0!important;max-width:none}
- .paper{border:0;max-width:none}
- .paper .hd,.paper th,.paper .ft,.paper .due td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- @page{size:A4;margin:10mm}
+/* colour themes */
+/* black & white stay the base; each theme only blends in one accent colour */
+[data-theme="gold"]{--acc:#d4af37;--acc-fg:#111;--acc-l:#a67c00}
+[data-theme="blue"]{--acc:#4c8dff;--acc-fg:#fff;--acc-l:#1d4ed8}
+[data-theme="emerald"]{--acc:#3ecf8e;--acc-fg:#04130c;--acc-l:#0c7a4d}
+[data-theme="coral"]{--acc:#ff6b5b;--acc-fg:#1a0805;--acc-l:#d9382a}
+[data-theme="violet"]{--acc:#a78bfa;--acc-fg:#120a2a;--acc-l:#6d3fe0}
+/* font pairs */
+[data-font="serif"]{--fh:'Playfair Display',Georgia,serif;--fb:Inter,'Segoe UI',sans-serif}
+[data-font="grotesk"]{--fh:'Space Grotesk','Segoe UI',sans-serif;--fb:'DM Sans','Segoe UI',sans-serif}
+[data-font="soft"]{--fh:Fraunces,Georgia,serif;--fb:'Work Sans','Segoe UI',sans-serif}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--fb);background:var(--bg-l);color:var(--fg-l);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:6px;z-index:100}
+.skip:focus{left:8px}
+h1,h2,h3,.logo{font-family:var(--fh)}
+.mono{font-family:var(--fm);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.mono.muted::before{content:"";display:inline-block;width:26px;height:2px;background:var(--acc-l);vertical-align:middle;margin-right:10px}
+.dark .mono.muted::before{background:var(--acc)}
+h2::after{content:".";color:var(--acc-l)}
+.dark h2::after{color:var(--acc)}
+.logo i{color:var(--acc)}
+.card:hover{border-color:var(--acc-l)}
+.dark .card:hover{border-color:var(--acc)}
+.num,summary::after{color:var(--acc-l)}
+.stats b{border-left:2px solid var(--acc);padding-left:10px}
+.tags span:first-child{border-color:var(--acc);color:var(--acc)}
+
+header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg-d) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-d);color:var(--fg-d)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:.02em}
+.logo i{font-style:normal;opacity:.5}
+.nav nav{display:flex;align-items:center;gap:26px}
+.nav nav a{text-decoration:none;font-size:.9rem;color:var(--mut-d);transition:color .2s}
+.nav nav a:hover{color:var(--fg-d)}
+.nav nav a.pill{color:var(--acc-fg);background:var(--acc);padding:8px 16px;border-radius:99px;font-weight:600}
+.burger{display:none;background:none;border:1px solid var(--line-d);color:var(--fg-d);border-radius:8px;padding:7px 11px;font-size:1.1rem;cursor:pointer}
+@media(max-width:820px){
+  .burger{display:block}
+  .nav nav{position:absolute;top:64px;left:0;right:0;background:var(--bg-d);flex-direction:column;align-items:flex-start;padding:18px 22px 24px;gap:16px;border-bottom:1px solid var(--line-d);display:none}
+  .nav nav.open{display:flex}
 }
+
+section{padding:92px 0}
+.dark{background:var(--bg-d);color:var(--fg-d)}
+.dark .muted{color:var(--mut-d)}
+.light{background:var(--bg-l);color:var(--fg-l)}
+.off{background:var(--bg-o);color:var(--fg-l)}
+.muted{color:var(--mut-l)}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1;margin:10px 0 14px;font-weight:800}
+.sub{max-width:620px;margin-bottom:46px}
+
+/* hero */
+.hero{padding:100px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-140px;top:-140px;width:520px;height:520px;border-radius:50%;border:1px solid var(--line-d);box-shadow:0 0 0 70px rgba(255,255,255,.015),0 0 0 140px rgba(255,255,255,.012);pointer-events:none}
+.hero-grid{display:grid;gap:44px;grid-template-columns:1fr;align-items:center;position:relative;z-index:1}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.35fr .65fr}}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.03;font-weight:800;margin:18px 0 24px;letter-spacing:-.02em}
+h1 em{font-style:normal;-webkit-text-stroke:1.5px var(--acc);color:transparent}
+.hero p.lead{font-size:1.18rem;max-width:560px;color:var(--mut-d)}
+.cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;text-decoration:none;border:1.5px solid var(--acc);background:var(--acc);color:var(--acc-fg);transition:transform .15s,background .2s,color .2s;font-family:inherit;font-size:.98rem;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--fg-d);border-color:var(--fg-d)}
+.btn.ghost:hover{background:var(--fg-d);color:var(--bg-d)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:70px;border-top:1px solid var(--line-d);position:relative;z-index:1}
+.stats div{padding:22px 18px 0 0}
+.stats b{font-family:var(--fh);font-size:1.4rem;display:block}
+.stats span{color:var(--mut-d);font-size:.88rem}
+
+/* photo */
+.photo{width:min(330px,72vw);aspect-ratio:1;border-radius:50%;background:var(--card-d) center/cover no-repeat;border:1px solid var(--line-d);box-shadow:0 0 0 10px rgba(255,255,255,.04);display:grid;place-items:center;font-family:var(--fh);font-size:5rem;font-weight:800;color:var(--mut-d);justify-self:center}
+.photo.has{font-size:0}
+.photo.sq{border-radius:22px;aspect-ratio:4/5;width:min(300px,100%);box-shadow:none;border-color:var(--line-l);background-color:#dcdcd8;color:#999;margin-bottom:26px;justify-self:start}
+
+/* cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{border:1px solid var(--line-l);border-radius:18px;padding:30px;background:var(--bg-l);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.num{font-family:var(--fm);font-size:.8rem;color:#8a8a85;margin-bottom:26px;display:block}
+.card h3{font-size:1.35rem;margin-bottom:10px}
+.card p,.card li{color:var(--mut-l);font-size:.97rem}
+.card ul{margin:14px 0 0 18px}
+.card li{margin-bottom:4px}
+.dark .card{background:var(--card-d);border-color:var(--line-d)}
+.dark .card:hover{box-shadow:0 18px 40px rgba(255,255,255,.04)}
+.dark .card p,.dark .card li{color:var(--mut-d)}
+
+/* work mock-ups */
+.proj{padding:0;overflow:hidden}
+.mock{height:170px;background:linear-gradient(160deg,#1c1c1c,#0d0d0d);border-bottom:1px solid var(--line-d);padding:20px}
+.win{height:100%;border:1px solid #333;border-radius:10px;background:#0a0a0a;padding:10px 12px;overflow:hidden}
+.dots{display:flex;gap:5px;margin-bottom:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#444}
+.bars{display:flex;align-items:flex-end;gap:7px;height:62px;margin-top:6px}
+.bars i{flex:1;background:var(--acc);opacity:.85;border-radius:3px 3px 0 0}
+.bars i:nth-child(odd){opacity:.35}
+.ln{height:7px;border-radius:4px;background:#2c2c2c;margin:8px 0}
+.ln.w{background:var(--acc);opacity:.8}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.cols i{height:44px;border-radius:6px;background:#1f1f1f;border:1px solid #2c2c2c}
+.cols i:first-child{background:var(--acc);opacity:.9}
+.proj .body{padding:26px}
+.proj h3{font-size:1.25rem;margin-bottom:8px}
+.row{margin-top:10px;font-size:.92rem;color:var(--mut-d)}
+.row b{color:var(--fg-d)}
+.tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
+.tags span{border:1px solid #333;border-radius:99px;padding:3px 11px;font-size:.76rem;color:#c9c9c4;font-family:var(--fm)}
+
+/* pricing */
+.price{font-family:var(--fh);font-size:2rem;font-weight:800;margin:6px 0 2px}
+.price small{font-size:.85rem;font-weight:500;color:#8a8a85;font-family:var(--fb)}
+.feat{background:var(--bg-d);color:var(--fg-d);border-color:var(--bg-d)}
+.feat h3,.feat .price{color:var(--fg-d)}
+.feat li,.feat p{color:var(--mut-d)!important}
+.badge{display:inline-block;background:var(--acc);color:var(--acc-fg);border-radius:99px;font-size:.7rem;font-weight:700;padding:3px 10px;margin-bottom:10px;font-family:var(--fm);letter-spacing:.08em}
+.note{margin-top:26px;font-size:.95rem}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid var(--line-d)}
+.step{padding:28px 24px 10px 0}
+.step span{font-family:var(--fh);font-size:3rem;font-weight:800;-webkit-text-stroke:1px var(--acc);color:transparent;display:block;line-height:1}
+.step h3{margin:14px 0 8px;font-size:1.2rem}
+.step p{color:var(--mut-d);font-size:.95rem}
+
+/* about */
+.about{display:grid;gap:50px;grid-template-columns:1fr;align-items:start}
+@media(min-width:860px){.about{grid-template-columns:1.3fr 1fr}}
+.skills span{display:inline-block;border:1px solid var(--line-l);background:var(--bg-l);padding:7px 14px;border-radius:99px;margin:0 8px 10px 0;font-size:.88rem}
+.edu{margin-top:26px;border-left:3px solid var(--acc-l);padding:4px 0 4px 18px}
+.edu b{font-family:var(--fh);font-size:1.1rem;display:block}
+.edu+.edu{margin-top:16px}
+
+/* faq */
+details{border-top:1px solid var(--line-l);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--line-l)}
+summary{cursor:pointer;font-family:var(--fh);font-weight:700;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--mut-l);max-width:720px}
+
+/* contact */
+.contact-grid{display:grid;gap:44px;grid-template-columns:1fr}
+@media(min-width:860px){.contact-grid{grid-template-columns:1fr 1fr}}
+.links a{display:block;font-size:1.15rem;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-d);padding:16px 0;transition:padding .2s}
+.links a:hover{padding-left:8px}
+.links a span{display:block;font-size:.78rem;color:#8a8a85;font-weight:400}
+form{display:grid;gap:14px}
+label{font-size:.82rem;color:var(--mut-d)}
+input,select,textarea{width:100%;background:var(--card-d);border:1px solid #333;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;margin-top:6px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+textarea{min-height:110px;resize:vertical}
+footer{background:#000;color:#8a8a85;padding:32px 0;font-size:.88rem;border-top:1px solid var(--line-d)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* customize panel (owner only) */
+#cz-btn{position:fixed;left:18px;bottom:18px;z-index:70;background:#fff;color:#000;border:1.5px solid #000;border-radius:99px;padding:12px 18px;font-weight:700;font-family:var(--fb);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
+#cz{position:fixed;left:18px;bottom:72px;width:min(330px,calc(100vw - 36px));max-height:78vh;overflow:auto;background:#fff;color:#111;border:1.5px solid #000;border-radius:18px;padding:20px;z-index:70;box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;font-family:'Segoe UI',system-ui,sans-serif}
+#cz.open{display:block}
+#cz h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#777;margin:16px 0 8px}
+#cz h4:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1.5px solid #ddd;border-radius:10px;padding:9px 10px;font-size:.85rem;background:#fff;cursor:pointer;text-align:left;color:#111;font-family:inherit}
+.opt.on{border-color:#000;background:#000;color:#fff}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid #888}
+#cz .small{font-size:.8rem;color:#666;margin-top:8px;line-height:1.4}
+#cz button.act{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1.5px solid #000;background:#000;color:#fff;font-weight:600;cursor:pointer;font-family:inherit}
+#cz button.act.alt{background:#fff;color:#000}
+
+.btn.demo{margin-top:22px;padding:10px 22px;font-size:.88rem}
+/* motion */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+.tag-live{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-d);border-radius:99px;padding:7px 16px;font-family:var(--fm);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut-d)}
+.tag-live i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 65%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.nav nav a.active:not(.pill){color:var(--acc)}
+.num{font-family:var(--fh);font-size:3.2rem;font-weight:800;line-height:1;color:color-mix(in srgb,var(--acc-l) 24%,transparent);margin-bottom:18px}
+.nums{display:flex;gap:34px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line-l)}
+.nums b{font-family:var(--fh);font-size:2.3rem;color:var(--acc-l);display:block;line-height:1}
+.nums span{font-size:.85rem;color:var(--mut-l)}
+.meter{margin-bottom:16px}
+.mt{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:7px}
+.mt em{font-style:normal;color:var(--acc-l);font-family:var(--fm);font-size:.8rem}
+.mb{height:5px;background:var(--line-l);border-radius:99px;overflow:hidden}
+.mb i{display:block;height:100%;background:var(--acc-l);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .2s}
+.rv.in .mb i{transform:scaleX(var(--w))}
+.ok{display:none;border:1px solid var(--acc);color:var(--acc);border-radius:12px;padding:12px 14px;font-size:.9rem}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:80}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.22;background:var(--acc);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.blob.b1{width:340px;height:340px;left:-80px;top:40px}
+.blob.b2{width:260px;height:260px;right:12%;bottom:-60px;animation-duration:18s;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-40px) scale(1.2)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+.hero-grid>div:first-child>*{animation:up .8s both}
+.hero-grid>div:first-child>*:nth-child(2){animation-delay:.12s}
+.hero-grid>div:first-child>*:nth-child(3){animation-delay:.24s}
+.hero-grid>div:first-child>*:nth-child(4){animation-delay:.36s}
+.hero-grid>div:first-child>*:nth-child(5){animation-delay:.48s}
+.hero .photo{animation:float 6s ease-in-out infinite}
+.typed{font-family:var(--fh);font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:700;color:var(--fg-d);margin-bottom:16px;min-height:1.4em}
+.typed b{color:var(--acc);font-weight:700}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--acc);margin-left:3px;vertical-align:-3px;animation:blink 1s step-end infinite}
+.marquee{background:var(--bg-d);color:var(--fg-d);border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);overflow:hidden;padding:18px 0}
+.track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.track span{font-family:var(--fh);font-weight:700;font-size:1.15rem;white-space:nowrap;padding:0 26px;color:var(--mut-d)}
+.track span::after{content:"✦";color:var(--acc);margin-left:52px}
+.marquee:hover .track{animation-play-state:paused}
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 28%,transparent),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(460px circle at var(--hx,70%) var(--hy,35%),color-mix(in srgb,var(--acc) 15%,transparent),transparent 70%)}
+.card:hover::after{opacity:1}
+.bars i{transform-origin:bottom;transform:scaleY(.15);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in .bars i{transform:scaleY(1)}
+.bars i:nth-child(2){transition-delay:.08s}.bars i:nth-child(3){transition-delay:.16s}.bars i:nth-child(4){transition-delay:.24s}.bars i:nth-child(5){transition-delay:.32s}.bars i:nth-child(6){transition-delay:.4s}
+.rv:nth-child(2){transition-delay:.1s}.rv:nth-child(3){transition-delay:.2s}.rv:nth-child(4){transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){.blob,.hero .photo,.track{animation:none!important}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top" id="hdr"><div class="logo">tochola<b>.co</b></div><div class="sp"></div><button id="syncBtn" title="Refresh">↻ Sync</button><button id="instBtn" class="hidden">Install app</button></header>
+<div id="bar"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<div id="login" class="hidden">
-  <div class="card">
-    <div class="logo" style="color:#111;font-size:28px">tochola<b style="color:var(--dg)">.co</b></div>
-    <p class="mut" style="margin:4px 0 16px">My business books: clients, jobs, invoices, money.</p>
-    <div id="linkBox">
-      <label class="f"><b style="font-size:12.5px">Link to my Google Sheet app</b> <span class="mut" style="font-size:12px">(the Web app URL, once per phone/computer)</span></label>
-      <input id="apiIn" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">TOM<i>/</i>OCHOLA</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('menu');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
+  <nav id="menu">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a>
+    <a class="pill" href="#contact">Get a quote</a>
+  </nav>
+</div></header>
+
+<main id="main">
+
+<section class="dark hero" id="top"><i class="blob b1"></i><i class="blob b2"></i><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="tag-live"><i></i>Available for new projects · Kenya</div>
+      <h1>Accounting systems &amp; websites that <em>work</em> for your business.</h1>
+      <div class="typed">I'm <b id="ty"></b><span class="caret"></span></div>
+      <p class="lead">I'm an accountant who builds software. So the tools I make get the numbers right, understand M-Pesa and stock, and your website actually brings in customers.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Start a project →</a>
+        <a class="btn ghost" href="#work">See my work</a>
+        <a class="btn ghost" href="cv.html">View my CV</a>
+      </div>
     </div>
-    <label class="f"><b style="font-size:12.5px">PIN</b></label>
-    <input id="pinIn" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••">
-    <div class="err" id="loginErr"></div>
-    <button class="btn g" id="loginBtn" style="width:100%">Sign in</button>
-    <p class="mut" style="font-size:12px;margin-top:14px"><a href="#" id="chgLink">Change the Google link</a> · Type <b>demo</b> as the link to try it with sample data.</p>
+    <div class="photo" data-photo role="img" aria-label="Photo of Tom Ochola">TO</div>
   </div>
+  <div class="stats">
+    <div><b>M-Pesa ready</b><span>payments built into the tools</span></div>
+    <div><b>KES + USD</b><span>multi-currency books</span></div>
+    <div><b>English / Kiswahili</b><span>screens and reports</span></div>
+    <div><b>Training included</b><span>you can run it without me</span></div>
+  </div>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Accounting systems</span><span>Business websites</span><span>M-Pesa workflows</span><span>Bookkeeping</span><span>Stock &amp; sales tracking</span><span>Financial statements</span><span>Staff training</span><span>Excel &amp; Google Sheets</span>
+  <span>Accounting systems</span><span>Business websites</span><span>M-Pesa workflows</span><span>Bookkeeping</span><span>Stock &amp; sales tracking</span><span>Financial statements</span><span>Staff training</span><span>Excel &amp; Google Sheets</span>
+</div></div>
+
+<section class="light" id="services"><div class="wrap">
+  <div class="mono muted rv">What I do</div>
+  <h2 class="rv">Three services. Done properly.</h2>
+  <p class="sub muted rv">Systems that keep your money organised, websites that sell for you, and bookkeeping you can trust.</p>
+  <div class="grid">
+    <div class="card rv"><span class="num">01</span><h3>Accounting systems</h3>
+      <p>Custom bookkeeping and management tools built around how your business actually works.</p>
+      <ul><li>Cash, bank and M-Pesa books</li><li>Sales, stock and expense tracking</li><li>Profit &amp; loss, balance sheet, cash flow</li><li>Budgets, loans and tax estimates</li></ul></div>
+    <div class="card rv"><span class="num">02</span><h3>Business websites</h3>
+      <p>Fast, mobile-first websites with WhatsApp and M-Pesa ordering, so customers can reach and pay you.</p>
+      <ul><li>Shops, cafés, schools, service firms</li><li>Online menu or catalogue with orders</li><li>Admin panel to update it yourself</li><li>Domain, hosting and maintenance</li></ul></div>
+    <div class="card rv"><span class="num">03</span><h3>Bookkeeping &amp; set-up</h3>
+      <p>I set up your books, train you to use them, and can keep them for you every month.</p>
+      <ul><li>Monthly management accounts</li><li>Clean-up of messy records</li><li>Staff training on your system</li><li>Ongoing support and updates</li></ul></div>
+  </div>
+</div></section>
+
+<section class="dark" id="work"><div class="wrap">
+  <div class="mono muted rv">Selected work</div>
+  <h2 class="rv">Things I've designed and built.</h2>
+  <p class="sub muted rv">Tap any project to walk through it screen by screen.</p>
+  <div class="grid">
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:100%"></i></div></div></div>
+      <div class="body"><h3>Tabby T: personal &amp; business money app</h3>
+      <p>A finance app for Kenyans with a free Personal plan and a Business plan on monthly subscription.</p>
+      <div class="row"><b>Problem:</b> people and small shops track money in notebooks and lose track of M-Pesa.</div>
+      <div class="row"><b>Solution:</b> entries by form or app, automatic M-Pesa SMS capture, full financial statements, and a subscription manager that locks unpaid accounts.</div>
+      <div class="tags"><span>Google Sheets</span><span>Apps Script</span><span>PWA</span><span>M-Pesa</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="ln w" style="width:70%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:55%"></div></div></div>
+      <div class="body"><h3>Biashara: shop &amp; stock system</h3>
+      <p>A business sheet for a small trader: stock, sales, daily and monthly reports.</p>
+      <div class="row"><b>Problem:</b> no idea of real profit or what is left in stock.</div>
+      <div class="row"><b>Solution:</b> each M-Pesa payment becomes a sales line automatically, with P&amp;L, a cash book by method and a balance sheet with a built-in check.</div>
+      <div class="tags"><span>Stock</span><span>P&amp;L</span><span>Balance sheet</span><span>EN / SW</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="ln w" style="width:40%"></div><div class="cols"><i></i><i></i><i></i></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div></div></div>
+      <div class="body"><h3>Café ordering site with admin panel</h3>
+      <p>A complete ordering website and owner system for a café, built to be sold to other restaurants.</p>
+      <div class="row"><b>Problem:</b> orders taken by phone and chat are easy to miss, and stock is guesswork.</div>
+      <div class="row"><b>Solution:</b> online menu and checkout with M-Pesa till confirmation, order tracking, promo codes and meal deals, inventory that deducts stock from recipes, expenses, catering quotes, and live rider tracking, all run from an owner admin panel.</div>
+      <div class="tags"><span>Web app</span><span>Admin dashboard</span><span>Python</span><span>M-Pesa</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="ln w" style="width:35%"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:75%"></div><div class="ln w" style="width:50%"></div></div></div>
+      <div class="body"><h3>My Account: full personal ledger</h3>
+      <p>An Excel and Google workbook that runs a person's whole financial life.</p>
+      <div class="row"><b>Solution:</b> bank, cash and M-Pesa books, multi-currency (KES/USD), percentage budget, loans and debts, investments, net worth, reconciliation and KRA tax bands.</div>
+      <div class="tags"><span>Excel</span><span>VBA</span><span>Multi-currency</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div></div></div>
+      <div class="body"><h3>Restaurant management workbooks</h3>
+      <p>Simple money-in, money-out books for a restaurant and an electronics shop.</p>
+      <div class="row"><b>Problem:</b> staff record sales and expenses in different ways, so the owner can't see the real picture.</div>
+      <div class="row"><b>Solution:</b> staff fill a short form on their phones, and the sheet files each entry, tracks cash, M-Pesa and bank, and builds the summary automatically.</div>
+      <div class="tags"><span>Google Forms</span><span>Google Sheets</span><span>Apps Script</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="ln w" style="width:30%;margin-top:22px;height:10px"></div></div></div>
+      <div class="body"><h3>PDF Signer</h3>
+      <p>A free, private tool for signing PDFs: draw, type or upload a signature, place it and download.</p>
+      <div class="row"><b>Why it matters:</b> nothing is uploaded, so documents never leave the user's computer.</div>
+      <div class="tags"><span>JavaScript</span><span>Privacy-first</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="ln w" style="width:60%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:45%"></div></div></div>
+      <div class="body"><h3>Mtaa Yangu: house-hunting platform</h3>
+      <p>A property platform for a client, with a public website for house hunters and a separate portal for landlords, agents and caretakers.</p>
+      <div class="row"><b>Problem:</b> finding a house means long searches and unreliable listings, and landlords struggle to manage units and tenants.</div>
+      <div class="row"><b>Solution:</b> no-login browsing with photo listings, viewing bookings with M-Pesa confirmation, and a portal for properties, units, tenants, notices, move-outs and rent records.</div>
+      <div class="tags"><span>Flask</span><span>SQLite</span><span>Web app</span><span>M-Pesa</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="bars"><i style="height:30%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:75%"></i></div></div></div>
+      <div class="body"><h3>DJ2san: sound effects &amp; voice drops</h3>
+      <p>A Windows desktop app built for a DJ to generate sound effects and voice drops and use them while mixing.</p>
+      <div class="row"><b>Solution:</b> 29 synthesised effects, shout-outs in English, Swahili and Sheng, a one-click name pack, and recording through the same effects.</div>
+      <div class="tags"><span>Python</span><span>Desktop app</span><span>Audio</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="ln w" style="width:45%"></div><div class="cols"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div></div></div>
+      <div class="body"><h3>MacFlex: footwear shop website</h3>
+      <p>A premium online shop for a footwear brand, with an admin page to manage stock and prices.</p>
+      <div class="row"><b>Problem:</b> customers could only see the shoes by visiting the shop or asking for photos on WhatsApp.</div>
+      <div class="row"><b>Solution:</b> a catalogue for men, women, kids, sandals and sale items, with sizes, cart and ordering, plus an admin page for products and prices.</div>
+      <div class="tags"><span>Online shop</span><span>Admin page</span><span>JavaScript</span><span>Python</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="ln w" style="width:55%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div></div></div>
+      <div class="body"><h3>Kaka Tech: phone repair shop system</h3>
+      <p>A website, till (POS) and repair tracker for a phone spares and repairs shop.</p>
+      <div class="row"><b>Problem:</b> repairs were tracked on paper, customers kept calling to ask if their phone was ready, and stock was hard to count.</div>
+      <div class="row"><b>Solution:</b> a public site where customers check repair status, a POS for spares sales with receipts, a repair board for technicians, stock and full financial books.</div>
+      <div class="tags"><span>POS</span><span>Repair tracking</span><span>Web app</span><span>Books</span></div></div></div>
+
+    <div class="card proj rv"><div class="mock"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="cols"><i></i><i></i><i></i></div><div class="ln w" style="width:35%"></div></div></div>
+      <div class="body"><h3>Sokoni Hub: local marketplace</h3>
+      <p>A multi-vendor marketplace where local sellers open their own shops on one website.</p>
+      <div class="row"><b>Problem:</b> small sellers can't each afford a website, and buyers can't find them online.</div>
+      <div class="row"><b>Solution:</b> vendors join by invitation and run their own shop pages and orders, while the owner earns a commission on every sale.</div>
+      <div class="tags"><span>Flask</span><span>Marketplace</span><span>Vendor dashboards</span></div></div></div>
+
+  </div>
+</div></section>
+
+<section class="light" id="pricing"><div class="wrap">
+  <div class="mono muted rv">Pricing</div>
+  <h2 class="rv">Fair, clear pricing.</h2>
+  <p class="sub muted rv">Starting prices in Kenya shillings. The final quote depends on what you need, and you always know the cost before I start.</p>
+  <div class="grid">
+    <div class="card rv"><h3>Starter Website</h3><div class="price">KES 15,000<small> from</small></div>
+      <ul><li>Up to 5 pages, mobile-friendly</li><li>WhatsApp and contact buttons</li><li>Basic Google visibility set-up</li><li>1 round of changes</li></ul></div>
+    <div class="card feat rv"><span class="badge">MOST POPULAR</span><h3>Business Website</h3><div class="price">KES 35,000<small> from</small></div>
+      <ul><li>Menu or catalogue with online orders</li><li>M-Pesa payment details at checkout</li><li>Admin panel to update it yourself</li><li>Training included</li></ul></div>
+    <div class="card rv"><h3>Accounting System</h3><div class="price">KES 25,000<small> from</small></div>
+      <ul><li>Books built around your business</li><li>Sales, stock, expenses, M-Pesa</li><li>P&amp;L, balance sheet, cash flow</li><li>Staff training and handover</li></ul></div>
+    <div class="card rv"><h3>Monthly Bookkeeping</h3><div class="price">KES 6,000<small> / month from</small></div>
+      <ul><li>Records kept up to date</li><li>Monthly management accounts</li><li>Records clean-up if needed</li><li>Support on WhatsApp</li></ul></div>
+    <div class="card rv"><h3>Care Plan</h3><div class="price">KES 2,000<small> / month from</small></div>
+      <ul><li>Hosting and domain handled</li><li>Updates and small changes</li><li>Backups and fixes</li><li>Priority replies</li></ul></div>
+  </div>
+  <p class="note muted rv">Work starts with a 50% deposit and the balance on delivery. Need something different? <a href="#contact"><b>Ask for a custom quote</b></a>.</p>
+</div></section>
+
+<section class="dark" id="process"><div class="wrap">
+  <div class="mono muted rv">Process</div>
+  <h2 class="rv">How we work together.</h2>
+  <p class="sub muted rv">Simple, clear and no surprises.</p>
+  <div class="steps">
+    <div class="step rv"><span>01</span><h3>Talk</h3><p>Tell me how your business runs. I ask about your sales, expenses and the reports you need.</p></div>
+    <div class="step rv"><span>02</span><h3>Quote</h3><p>You get a clear scope and price. I start after a 50% deposit.</p></div>
+    <div class="step rv"><span>03</span><h3>Build</h3><p>I build it and show you progress along the way, so you can correct me early.</p></div>
+    <div class="step rv"><span>04</span><h3>Train &amp; support</h3><p>I train you and your staff, then stay available for updates and maintenance.</p></div>
+  </div>
+</div></section>
+
+<section class="off" id="about"><div class="wrap about">
+  <div>
+    <div class="photo sq" data-photo role="img" aria-label="Photo of Tom Ochola">TO</div>
+    <div class="mono muted rv">About</div>
+    <h2 class="rv">An accountant who builds.</h2>
+    <p class="muted rv" style="margin-bottom:14px">I'm Tom Ochola, based in Kenya. I studied accounting and IT at Maseno University, and I've worked as a high school teacher of Mathematics and Business Studies. Along the way I taught myself to build the tools I kept wishing existed: systems, apps and websites.</p>
+    <p class="muted rv" style="margin-bottom:14px">That mix means I don't just make something that looks good. I make something whose numbers are right, that fits how Kenyan businesses really get paid, and that you can run without me.</p>
+    <p class="muted rv">Teaching taught me to explain things simply and patiently. So when I build your system, I also train you and your staff to use it with confidence.</p>
+    <div class="edu rv"><b>BSc Accounting &amp; Finance with IT</b><span class="muted">Maseno University · Second Class Honours · Graduated 2025</span></div>
+    <div class="edu rv"><b>Programming training</b><span class="muted">Certificate · 2022</span></div>
+    <div class="edu rv"><b>High school teacher</b><span class="muted">Mathematics &amp; Business Studies · Academic writing</span></div>
+    <div class="nums rv">
+      <div><b data-n="11">0</b><span>Projects built</span></div>
+      <div><b data-n="2">0</b><span>M-Pesa-ready systems</span></div>
+      <div><b data-n="2">0</b><span>Languages (EN / SW)</span></div>
+    </div>
+  </div>
+  <div class="skills rv">
+    <h3 style="margin-bottom:18px;font-size:1.2rem">Strengths</h3>
+    <div class="meter rv"><div class="mt"><span>Accounting &amp; bookkeeping</span><em>90%</em></div><div class="mb"><i style="--w:.9"></i></div></div>
+    <div class="meter rv"><div class="mt"><span>Excel &amp; Google Sheets systems</span><em>90%</em></div><div class="mb"><i style="--w:.9"></i></div></div>
+    <div class="meter rv"><div class="mt"><span>M-Pesa &amp; business workflows</span><em>80%</em></div><div class="mb"><i style="--w:.8"></i></div></div>
+    <div class="meter rv"><div class="mt"><span>Web development</span><em>75%</em></div><div class="mb"><i style="--w:.75"></i></div></div>
+    <div class="meter rv" style="margin-bottom:28px"><div class="mt"><span>Teaching &amp; training</span><em>90%</em></div><div class="mb"><i style="--w:.9"></i></div></div>
+    <h3 style="margin-bottom:16px;font-size:1.2rem">Tools &amp; skills</h3>
+    <span>Financial accounting</span><span>Bookkeeping</span><span>Management accounts</span><span>Excel &amp; VBA</span><span>Google Sheets &amp; Apps Script</span><span>Web development</span><span>Python</span><span>M-Pesa workflows</span><span>KRA tax basics</span><span>Teaching &amp; training</span><span>Mathematics</span><span>Business Studies</span><span>Academic writing</span><span>Video editing</span>
+  </div>
+</div></section>
+
+<section class="light" id="faq"><div class="wrap">
+  <div class="mono muted rv">FAQ</div>
+  <h2 class="rv">Questions people ask.</h2>
+  <div style="max-width:820px;margin-top:30px">
+    <details class="rv"><summary>How long does a project take?</summary><p>A starter website usually takes about a week. Business websites and accounting systems take two to four weeks, depending on how much you need. I give you a date in the quote.</p></details>
+    <details class="rv"><summary>Can customers pay through M-Pesa?</summary><p>Yes. I show your till, paybill or phone number at checkout, and for accounting systems I can capture M-Pesa payment messages so sales are recorded automatically.</p></details>
+    <details class="rv"><summary>Will I be able to update things myself?</summary><p>Yes. Business websites come with an admin panel, and I train you and your staff. If you prefer, the Care Plan lets me handle updates for you.</p></details>
+    <details class="rv"><summary>Do I need to pay everything upfront?</summary><p>No. You pay 50% to start and the balance when the work is delivered and you're happy with it.</p></details>
+    <details class="rv"><summary>Is my business data safe?</summary><p>Your data stays in accounts you own, such as your own Google or Excel files. I don't keep or sell your information.</p></details>
+    <details class="rv"><summary>Do you work with clients outside Nairobi?</summary><p>Yes. I work with clients across Kenya and beyond, over WhatsApp, calls and screen sharing.</p></details>
+  </div>
+</div></section>
+
+<section class="dark" id="contact"><div class="wrap">
+  <div class="mono muted rv">Contact</div>
+  <h2 class="rv">Let's build something for your business.</h2>
+  <p class="sub muted rv">Tell me what you need. I reply quickly, usually the same day.</p>
+  <div class="contact-grid">
+    <div class="links rv">
+      <a href="https://wa.me/254726630656" target="_blank" rel="noopener"><span>WhatsApp (fastest)</span>+254 726 630 656</a>
+      <a href="mailto:ocholatom10@gmail.com"><span>Email</span>ocholatom10@gmail.com</a>
+      <a href="tel:+254726630656"><span>Call</span>+254 726 630 656</a>
+    </div>
+    <form class="rv" id="qf">
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Phone or email<input name="c" required autocomplete="email"></label>
+      <label>What do you need?
+        <select name="s"><option>Accounting system</option><option>Business website</option><option>Starter website</option><option>Monthly bookkeeping</option><option>Something else</option></select></label>
+      <label>Tell me a little about your business<textarea name="m" required></textarea></label>
+      <input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+      <p style="font-size:.78rem;opacity:.7;margin:2px 0 10px">By sending, you agree I may use your details only to reply to you. <a href="privacy.html" style="text-decoration:underline">Privacy notice</a></p>
+      <div class="ok" id="ok">✅ Opening WhatsApp. Press Send there to deliver your message.</div>
+      <button class="btn" type="submit">Send message →</button>
+    </form>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap"><span>© <script>document.write(new Date().getFullYear())</script> Tom Ochola · Accounting systems &amp; websites · Kenya</span><span><a href="privacy.html" style="color:#fff;margin-right:16px">Privacy</a><a href="#top" style="color:#fff">Back to top ↑</a></span></div></footer>
+<a href="https://wa.me/254726630656?text=Hi%20Tom%2C%20I%20saw%20your%20website%20and%20I%20need%20help%20with%20" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#04130c;font:700 .9rem 'Segoe UI',sans-serif;text-decoration:none;padding:13px 20px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.35)">💬 Chat on WhatsApp</a>
+<script>
+/* Paste your profile links between the quotes. Empty ones stay hidden. */
+var SOCIALS={LinkedIn:'https://www.linkedin.com/in/tom-ochola-6bb10a253',Instagram:'https://www.instagram.com/tochola.co.ke/',Facebook:'https://www.facebook.com/share/1ZHWQts4XR/',TikTok:'https://www.tiktok.com/@tochola.co.ke',YouTube:''};
+(function(){var w=document.querySelector('footer .wrap');if(!w)return;var h='';
+for(var k in SOCIALS){if(SOCIALS[k])h+='<a href="'+SOCIALS[k]+'" target="_blank" rel="noopener me" style="color:#fff;margin-right:14px">'+k+'</a>'}
+if(h){var d=document.createElement('div');d.style.cssText='width:100%;margin-top:10px;font-size:.9rem';d.innerHTML='Follow: '+h;w.appendChild(d)}})();
+</script>
+
+
+<!-- Owner customize panel: only visible when opened from your own computer (file) or with ?edit -->
+<button id="cz-btn" type="button">✎ Customize</button>
+<div id="cz" role="dialog" aria-label="Customize">
+  <h4>Profile photo</h4>
+  <input type="file" id="cz-file" accept="image/*" style="display:none">
+  <button class="act" type="button" id="cz-up">Upload a photo</button>
+  <button class="act alt" type="button" id="cz-dl" style="display:none">Download as profile.jpg</button>
+  <button class="act alt" type="button" id="cz-rm" style="display:none">Remove preview photo</button>
+  <p class="small">To keep the photo when the site goes online, click Download, then save it as <b>profile.jpg</b> inside the Portfolio folder.</p>
+  <h4>Colour theme</h4>
+  <div class="opts" id="cz-themes">
+    <button class="opt" data-v="mono"><span class="sw" style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></span>Pure B&amp;W</button>
+    <button class="opt" data-v="gold"><span class="sw" style="background:#d4af37"></span>B&amp;W + Gold</button>
+    <button class="opt" data-v="blue"><span class="sw" style="background:#4c8dff"></span>B&amp;W + Blue</button>
+    <button class="opt" data-v="emerald"><span class="sw" style="background:#3ecf8e"></span>B&amp;W + Green</button>
+    <button class="opt" data-v="coral"><span class="sw" style="background:#ff6b5b"></span>B&amp;W + Coral</button>
+    <button class="opt" data-v="violet"><span class="sw" style="background:#a78bfa"></span>B&amp;W + Violet</button>
+  </div>
+  <h4>Font style</h4>
+  <div class="opts" id="cz-fonts">
+    <button class="opt" data-v="syne">Syne + Manrope<br><small>Bold, modern</small></button>
+    <button class="opt" data-v="serif">Playfair + Inter<br><small>Classic, editorial</small></button>
+    <button class="opt" data-v="grotesk">Space Grotesk + DM Sans<br><small>Tech, clean</small></button>
+    <button class="opt" data-v="soft">Fraunces + Work Sans<br><small>Warm, friendly</small></button>
+  </div>
+  <p class="small">Your choices are saved on this computer. Tell Claude which theme and font you like best and it will lock them in for everyone who visits.</p>
 </div>
 
-<main id="app" class="hidden"></main>
-<nav class="tabs hidden" id="nav">
-  <a href="#home" data-t="home"><i>⌂</i>Home</a>
-  <a href="#clients" data-t="clients"><i>☺</i>Clients</a>
-  <a href="#jobs" data-t="jobs"><i>✎</i>Jobs</a>
-  <a href="#invoices" data-t="invoices"><i>▤</i>Invoices</a>
-  <a href="#money" data-t="money"><i>⇅</i>Money</a>
-  <a href="#more" data-t="more"><i>≡</i>More</a>
-</nav>
-<div id="sheet" class="hidden"><div class="box" id="sheetBox"></div></div>
-<div id="toast" class="hidden"></div>
-
 <script>
-"use strict";
-const LISTS={
- types:["Website","Business system / app","POS system","Accounting / bookkeeping","Financial statements / tax","Graphic design (logo, poster, menu)","Printing","Hosting & domain","Document / proposal","Training","Support & maintenance","Other"],
- status:["Quoted","Agreed","In progress","Done","Handed over","On hold","Cancelled"],
- methods:["M-Pesa","Bank","Cash","Card","Payoneer","Other"],
- cats:["Hosting / servers","Domains","Internet & airtime","Software & subscriptions","Transport","Printing & stationery","Equipment","Marketing & ads","Bank & M-Pesa charges","Subcontractor","Training & books","Other"],
- yesno:["No","Yes"]
-};
-const DETAIL_FIELDS=[["CoName","Company name"],["CoWeb","Website"],["CoTag","Tagline"],["Owner","Owner / contact"],["CoPhone","Phone / WhatsApp"],["CoEmail","Email"],["CoKRA","KRA PIN"],["CoAddr","Location"],["MpesaHow","M-Pesa: how to pay (Send Money / Till / Paybill)"],["MpesaNo","M-Pesa number / till"],["MpesaName","M-Pesa name"],["BankName","Bank name (blank = hide)"],["BankAcc","Bank account name and number"],["BankBranch","Bank branch"],["PayNote","Note on every invoice"],["Socials","Socials line"]];
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=v=>{const n=Number(String(v??"").replace(/,/g,""));return isFinite(n)?n:0};
-const ksh=n=>"KSh "+Math.round(num(n)).toLocaleString("en-KE");
-const k0=n=>Math.round(num(n)).toLocaleString("en-KE");
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const fdate=s=>{if(!s)return"";const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
-const fdateL=s=>{if(!s)return"";const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hidden"),2200)}
+// ---- defaults (lock your final choice here) ----
+var DEFAULTS={theme:'emerald',font:'syne'};
+// Paste your Formspree form ID here (the part after formspree.io/f/). Leave empty to use WhatsApp only.
+var FORMSPREE='mkjrjjkr';
+var OWNER=(location.protocol==='file:')||/[?&]edit/.test(location.search);
+var root=document.documentElement;
+function store(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 
-/* ---------------- storage + API ---------------- */
-const LS={get:k=>{try{return JSON.parse(localStorage.getItem("tc_"+k))}catch(e){return null}},set:(k,v)=>localStorage.setItem("tc_"+k,JSON.stringify(v)),del:k=>localStorage.removeItem("tc_"+k)};
-let API=LS.get("api")||"",TOKEN=LS.get("token")||"",D=LS.get("data")||null;if(D){D.Inbox=D.Inbox||[];D.Recurring=D.Recurring||[]}
-const DEMO_SEED={Details:[["CoName","Tochola.co"],["CoWeb","tochola.co.ke"],["CoTag","Accounting systems · Business websites · Bookkeeping"],["Owner","Tom Ochola"],["CoPhone","+254 700 000 000"],["CoEmail","demo@example.com"],["CoKRA","A000000000Z"],["MpesaHow","Send Money"],["MpesaNo","0700 000 000"],["MpesaName","Tom Ochola"],["PayNote","Please send the M-Pesa confirmation message once paid, and use the invoice number as reference."],["Socials","@tochola.co.ke"]].map(([id,value])=>({id,value})),
- Clients:[{id:"c1",name:"Sample Cafe",contact:"Jane",phone:"0711 111 111",email:"",location:"Nairobi",business:"Cafe",since:"2026-11-01",notes:"Demo client"},{id:"c2",name:"Sample Shop",contact:"",phone:"0722 222 222",email:"",location:"Nairobi",business:"Shop",since:"2026-12-01",notes:""}],
- Jobs:[{id:"j1",code:"J-001",date:"2026-11-01",client:"c1",type:"Website",what:"Ordering website",status:"Done",price:20000,finished:"2026-11-20",notes:""},{id:"j2",code:"J-002",date:"2026-12-01",client:"c2",type:"POS system",what:"Shop POS",status:"In progress",price:15000,finished:"",notes:""}],
- Invoices:[{id:"i1",no:"TOC-001",date:"2026-11-20",client:"c1",due:"2026-11-30",dueNote:"",notes:""}],
- Lines:[{id:"l1",inv:"i1",job:"j1",item:"Website",details:"Ordering site and owner admin",qty:1,rate:20000}],
- MoneyIn:[{id:"p1",date:"2026-11-21",inv:"i1",client:"c1",amount:12000,method:"M-Pesa",ref:"DEMO123",notes:""}],
- Inbox:[{id:"b1",date:"2026-12-19",time:"9:40 AM",code:"DEMO9X8Y7Z",amount:700,name:"MAMA MBOGA",phone:"0711***000",sms:"DEMO9X8Y7Z Confirmed.You have received Ksh700.00 from MAMA MBOGA 0711***000 on 19/12/26 at 9:40 AM",status:"new",moneyIn:""}],
- Recurring:[],
- MoneyOut:[{id:"e1",date:"2026-11-10",category:"Domains",paidTo:"Registrar",what:"Domain",amount:1500,method:"M-Pesa",ref:"",client:"c1",rebill:"Yes",notes:""}]};
-const isDemo=()=>API==="demo";
-async function call(q){
- if(isDemo())return demoCall(q);
- let r;
- try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...q,token:TOKEN})});}
- catch(e){throw new Error("No internet connection, or the Google link is wrong.")}
- let j;try{j=await r.json()}catch(e){throw new Error("The Google link did not answer properly. Check it is the Web app URL ending in /exec.")}
- if(!j.ok&&j.error==="signin"){signOut(true);throw new Error("Please sign in again.")}
- if(!j.ok)throw new Error(j.error||"Something went wrong");
- return j;
+// theme + font
+function applyTheme(t){if(t==='mono')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);mark('cz-themes',t)}
+function applyFont(f){if(f==='syne')root.removeAttribute('data-font');else root.setAttribute('data-font',f);mark('cz-fonts',f)}
+function mark(id,v){document.querySelectorAll('#'+id+' .opt').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)})}
+var theme=(OWNER&&load('pf.theme'))||DEFAULTS.theme, font=(OWNER&&load('pf.font'))||DEFAULTS.font;
+applyTheme(theme);applyFont(font);
+
+// photo
+function setPhoto(src){
+  document.querySelectorAll('[data-photo]').forEach(function(el){
+    if(src){el.style.backgroundImage='url("'+src+'")';el.classList.add('has')}
+    else{el.style.backgroundImage='';el.classList.remove('has')}
+  });
+  var has=!!src;
+  var dl=document.getElementById('cz-dl'),rm=document.getElementById('cz-rm');
+  dl.style.display=(has&&dl.dataset.canDl==='1')?'block':'none';
+  rm.style.display=(OWNER&&load('pf.photo'))?'block':'none';
 }
-function demoCall(q){
- let db=LS.get("demo")||JSON.parse(JSON.stringify(DEMO_SEED));
- let out={ok:true};
- if(q.action==="login")out.token="demo";
- else if(q.action==="all")out.data=db;
- else if(q.action==="save"){out.rows=(q.rows||[q.row]).map(r=>{r={...r};if(!r.id)r.id=uid();const t=db[q.table];const i=t.findIndex(x=>x.id===r.id);if(i<0)t.push(r);else t[i]=r;return r})}
- else if(q.action==="summary"){out.text="Demo: no email sent"}
- else if(q.action==="delete"){const ids=q.ids||[q.id];db[q.table]=db[q.table].filter(x=>!ids.includes(x.id))}
- LS.set("demo",db);return Promise.resolve(out);
-}
-async function sync(quiet){
- try{const j=await call({action:"all"});D=j.data;D.Inbox=D.Inbox||[];D.Recurring=D.Recurring||[];LS.set("data",D);LS.set("synced",Date.now());if(!quiet)toast("Up to date");render()}
- catch(e){if(!quiet||!D)toast(e.message)}
-}
-async function save(table,rows){
- rows=Array.isArray(rows)?rows:[rows];
- rows.forEach(r=>{if(!r.id)r.id=uid()});
- await call({action:"save",table,rows});
- rows.forEach(r=>{const t=D[table];const i=t.findIndex(x=>x.id===r.id);if(i<0)t.push(r);else t[i]=r});
- LS.set("data",D);
-}
-async function del(table,ids){
- ids=Array.isArray(ids)?ids:[ids];if(!ids.length)return;
- await call({action:"delete",table,ids});
- D[table]=D[table].filter(x=>!ids.includes(x.id));LS.set("data",D);
+var saved=OWNER?load('pf.photo'):null;
+if(saved){document.getElementById('cz-dl').dataset.canDl='1';setPhoto(saved)}
+else{var im=new Image();im.onload=function(){setPhoto('profile.jpg')};im.onerror=function(){setPhoto(null)};im.src='profile.jpg'}
+
+// owner panel
+if(OWNER){
+  var btn=document.getElementById('cz-btn'),panel=document.getElementById('cz');
+  btn.style.display='block';
+  btn.onclick=function(){panel.classList.toggle('open')};
+  document.getElementById('cz-themes').onclick=function(e){var b=e.target.closest('.opt');if(!b)return;applyTheme(b.dataset.v);store('pf.theme',b.dataset.v)};
+  document.getElementById('cz-fonts').onclick=function(e){var b=e.target.closest('.opt');if(!b)return;applyFont(b.dataset.v);store('pf.font',b.dataset.v)};
+  var file=document.getElementById('cz-file');
+  document.getElementById('cz-up').onclick=function(){file.click()};
+  file.onchange=function(){
+    var f=file.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var S=720,c=document.createElement('canvas');c.width=c.height=S;
+        var m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/3; // bias toward the top (faces)
+        c.getContext('2d').drawImage(img,sx,Math.max(0,sy),m,m,0,0,S,S);
+        var url=c.toDataURL('image/jpeg',.88);
+        store('pf.photo',url);
+        document.getElementById('cz-dl').dataset.canDl='1';
+        setPhoto(url);
+      };
+      img.src=r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  document.getElementById('cz-dl').onclick=function(){
+    var a=document.createElement('a');a.href=load('pf.photo');a.download='profile.jpg';document.body.appendChild(a);a.click();a.remove();
+  };
+  document.getElementById('cz-rm').onclick=function(){store('pf.photo',null);document.getElementById('cz-dl').dataset.canDl='';location.reload()};
 }
 
-/* ---------------- calculations ---------------- */
-const det=k=>{const r=(D.Details||[]).find(x=>x.id===k);return r?r.value:""};
-const client=id=>D.Clients.find(c=>c.id===id)||{name:id?"(deleted client)":"",id:""};
-const cname=id=>client(id).name;
-const linesOf=iid=>D.Lines.filter(l=>l.inv===iid);
-const lineAmt=l=>(l.qty===""||l.qty==null?1:num(l.qty))*num(l.rate);
-const invTotal=i=>linesOf(i.id).reduce((s,l)=>s+lineAmt(l),0);
-const paysOf=iid=>D.MoneyIn.filter(p=>p.inv===iid).sort((a,b)=>a.date<b.date?-1:1);
-const invPaid=i=>paysOf(i.id).reduce((s,p)=>s+num(p.amount),0);
-function invStatus(i){const t=invTotal(i),p=invPaid(i),b=t-p;if(b<=0&&t>0)return"Paid";if(i.due&&today()>i.due)return"Overdue";if(p>0)return"Part paid";return"Unpaid"}
-const pill=s=>`<span class="pill p-${s.split(" ")[0]}">${s}</span>`;
-function clientStats(cid){const inv=D.Invoices.filter(i=>i.client===cid).reduce((s,i)=>s+invTotal(i),0);const rec=D.MoneyIn.filter(p=>p.client===cid).reduce((s,p)=>s+num(p.amount),0);return{inv,rec,bal:inv-rec,jobs:D.Jobs.filter(j=>j.client===cid).length}}
-const jobInvoiced=jid=>D.Lines.filter(l=>l.job===jid).reduce((s,l)=>s+lineAmt(l),0);
-const inYear=(d,y)=>d&&d.slice(0,4)===String(y);
-function nextInvNo(){let m=0;D.Invoices.forEach(i=>{const x=/^TOC-(\d+)$/.exec(i.no||"");if(x)m=Math.max(m,+x[1])});return"TOC-"+String(m+1).padStart(3,"0")}
-function nextJobCode(){let m=0;D.Jobs.forEach(j=>{const x=/^J-(\d+)$/.exec(j.code||"");if(x)m=Math.max(m,+x[1])});return"J-"+String(m+1).padStart(3,"0")}
-
-/* ---------------- forms ---------------- */
-function field(f,v){
- const id="f_"+f.k,val=v??f.def??"";
- let inp;
- if(f.type==="select")inp=`<select id="${id}">${f.blank!==false?'<option value=""></option>':""}${f.opts.map(o=>{const[ov,ot]=Array.isArray(o)?o:[o,o];return`<option value="${esc(ov)}"${String(ov)===String(val)?" selected":""}>${esc(ot)}</option>`}).join("")}</select>`;
- else if(f.type==="textarea")inp=`<textarea id="${id}">${esc(val)}</textarea>`;
- else inp=`<input id="${id}" type="${f.type||"text"}" ${f.type==="number"?'inputmode="decimal" step="any"':""} value="${esc(val)}" ${f.ph?`placeholder="${esc(f.ph)}"`:""}>`;
- return`<div class="f"><label for="${id}">${esc(f.label)}</label>${inp}</div>`;
-}
-function readFields(fs,obj){fs.forEach(f=>{const e=document.getElementById("f_"+f.k);if(e)obj[f.k]=f.type==="number"?(e.value===""?"":num(e.value)):e.value.trim()});return obj}
-function openSheet(html){$("#sheetBox").innerHTML=html;$("#sheet").classList.remove("hidden");$("#sheetBox").scrollTop=0}
-function closeSheet(){$("#sheet").classList.add("hidden");$("#sheetBox").innerHTML=""}
-$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
-async function busy(btn,fn){btn.disabled=true;const t=btn.textContent;btn.textContent="Saving…";try{await fn()}catch(e){toast(e.message);btn.disabled=false;btn.textContent=t;return false}return true}
-
-function formFor(title,fs,rec,onSave,onDelete){
- openSheet(`<h3>${esc(title)}</h3>${fs.map(f=>f.pair?`<div class="f2">${f.pair.map(p=>field(p,rec[p.k])).join("")}</div>`:field(f,rec[f.k])).join("")}
- <div class="acts"><div>${onDelete?'<button class="btn r" id="fDel">Delete</button>':""}</div><div style="display:flex;gap:8px"><button class="btn w" id="fCan">Cancel</button><button class="btn g" id="fSave">Save</button></div></div>`);
- const flat=fs.flatMap(f=>f.pair||[f]);
- $("#fCan").onclick=closeSheet;
- $("#fSave").onclick=async e=>{const r=readFields(flat,{...rec});const err=onSave.validate&&onSave.validate(r);if(err)return toast(err);if(await busy(e.target,()=>onSave(r))){closeSheet();toast("Saved");render()}};
- if(onDelete)$("#fDel").onclick=async e=>{if(!confirm("Delete this for good?"))return;if(await busy(e.target,onDelete)){closeSheet();toast("Deleted");location.hash=onDelete.back||location.hash;render()}};
- return flat;
-}
-const clientOpts=()=>D.Clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.id,c.name]);
-
-function editClient(c){
- c=c||{since:today()};
- const fs=[{k:"name",label:"Client / business name"},{pair:[{k:"contact",label:"Contact person"},{k:"phone",label:"Phone",type:"tel"}]},{k:"email",label:"Email",type:"email"},{pair:[{k:"location",label:"Location"},{k:"business",label:"Type of business"}]},{k:"since",label:"Client since",type:"date"},{k:"notes",label:"Notes",type:"textarea"}];
- const s=r=>save("Clients",r);s.validate=r=>!r.name&&"Type the client's name";
- let d=null;if(c.id){d=async()=>{if(D.Jobs.some(j=>j.client===c.id)||D.Invoices.some(i=>i.client===c.id))throw new Error("This client has jobs or invoices. Delete those first.");await del("Clients",c.id)};d.back="#clients"}
- formFor(c.id?"Edit client":"New client",fs,c,s,d);
-}
-function editJob(j,preClient){
- j=j||{code:nextJobCode(),date:today(),status:"Agreed",client:preClient||""};
- const fs=[{pair:[{k:"code",label:"Job ID"},{k:"date",label:"Date started",type:"date"}]},{k:"client",label:"Client",type:"select",opts:clientOpts()},{k:"type",label:"Type of work",type:"select",opts:LISTS.types},{k:"what",label:"What I did",type:"textarea"},{pair:[{k:"status",label:"Status",type:"select",opts:LISTS.status,blank:false},{k:"price",label:"Agreed price (KSh)",type:"number"}]},{k:"finished",label:"Date finished",type:"date"},{k:"notes",label:"Notes",type:"textarea"}];
- const s=r=>save("Jobs",r);s.validate=r=>!r.client&&"Pick the client (add them in Clients first)";
- let d=null;if(j.id){d=()=>del("Jobs",j.id);d.back="#jobs"}
- formFor(j.id?"Edit job":"New job",fs,j,s,d);
-}
-function editMoneyIn(p,preInv){
- const iv=preInv&&D.Invoices.find(i=>i.id===preInv);
- p=p||{date:today(),method:"M-Pesa",inv:preInv||"",client:iv?iv.client:"",amount:iv?Math.max(0,invTotal(iv)-invPaid(iv))||"":""};
- const invs=D.Invoices.slice().sort((a,b)=>(invStatus(a)==="Paid")-(invStatus(b)==="Paid")||(a.date<b.date?1:-1)).map(i=>[i.id,`${i.no} · ${cname(i.client)} · owes ${k0(invTotal(i)-invPaid(i))}`]);
- const fs=[{pair:[{k:"date",label:"Date received",type:"date"},{k:"amount",label:"Amount (KSh)",type:"number"}]},{k:"inv",label:"For invoice (optional)",type:"select",opts:invs},{k:"client",label:"From client",type:"select",opts:clientOpts()},{pair:[{k:"method",label:"Method",type:"select",opts:LISTS.methods,blank:false},{k:"ref",label:"M-Pesa / bank code"}]},{k:"notes",label:"Notes",type:"textarea"}];
- const s=async r=>{if(r.inv){const i=D.Invoices.find(x=>x.id===r.inv);if(i)r.client=i.client}const fromBox=r._inbox;delete r._inbox;await save("MoneyIn",r);if(fromBox){const b=D.Inbox.find(x=>x.id===fromBox);if(b)await save("Inbox",{...b,status:"recorded",moneyIn:r.id})}};s.validate=r=>(!num(r.amount)&&"Type the amount")||(!r.inv&&!r.client&&"Pick the invoice or the client");
- let d=null;if(p.id){d=()=>del("MoneyIn",p.id)}
- formFor(p.id?"Edit money in":"Money in",fs,p,s,d);
- $("#f_ref").style.textTransform="uppercase";
- $("#f_inv").onchange=e=>{const i=D.Invoices.find(x=>x.id===e.target.value);if(i){$("#f_client").value=i.client;if(!$("#f_amount").value)$("#f_amount").value=Math.max(0,invTotal(i)-invPaid(i))}};
-}
-function editMoneyOut(x){
- x=x||{date:today(),method:"M-Pesa",rebill:"No"};
- const fs=[{pair:[{k:"date",label:"Date",type:"date"},{k:"amount",label:"Amount (KSh)",type:"number"}]},{k:"category",label:"Category",type:"select",opts:LISTS.cats},{pair:[{k:"paidTo",label:"Paid to"},{k:"what",label:"What for"}]},{pair:[{k:"method",label:"Method",type:"select",opts:LISTS.methods,blank:false},{k:"ref",label:"Code / receipt"}]},{pair:[{k:"client",label:"For client (optional)",type:"select",opts:clientOpts()},{k:"rebill",label:"Client pays it back?",type:"select",opts:LISTS.yesno,blank:false}]},{k:"notes",label:"Notes",type:"textarea"}];
- const s=r=>save("MoneyOut",r);s.validate=r=>(!num(r.amount)&&"Type the amount")||(!r.category&&"Pick a category");
- let d=null;if(x.id){d=()=>del("MoneyOut",x.id)}
- formFor(x.id?"Edit money out":"Money out",fs,x,s,d);
-}
-function editInvoice(inv,preClient){
- const isNew=!inv;
- inv=inv?{...inv}:{no:nextInvNo(),date:today(),client:preClient||"",due:"",dueNote:"On receipt"};
- let lines=isNew?[{id:"",item:"",details:"",qty:1,rate:"",job:""}]:linesOf(inv.id).map(l=>({...l}));
- const head=[{pair:[{k:"no",label:"Invoice no."},{k:"date",label:"Date",type:"date"}]},{k:"client",label:"Client",type:"select",opts:clientOpts()},{pair:[{k:"due",label:"Due date",type:"date"},{k:"dueNote",label:"Or due note (if no date)",ph:"On receipt"}]}];
- function jobOpts(){const c=$("#f_client")?$("#f_client").value:inv.client;return D.Jobs.filter(j=>!c||j.client===c).map(j=>[j.id,`${j.code} · ${j.what||j.type}`])}
- function lineHtml(l,i){return`<div class="lineed" data-i="${i}">${field({k:"item_"+i,label:"Item "+(i+1)},l.item)}${field({k:"details_"+i,label:"Details (small text)",type:"textarea"},l.details)}
-  <div class="f3">${field({k:"qty_"+i,label:"Qty",type:"number"},l.qty)}${field({k:"rate_"+i,label:"Rate (KSh)",type:"number"},l.rate)}${field({k:"job_"+i,label:"Job",type:"select",opts:jobOpts()},l.job)}</div>
-  <button class="btn r sm" data-rm="${i}">Remove line</button></div>`}
- function grab(){lines.forEach((l,i)=>{["item","details","qty","rate","job"].forEach(k=>{const e=document.getElementById(`f_${k}_${i}`);if(e)l[k]=(k==="qty"||k==="rate")?(e.value===""?"":num(e.value)):e.value.trim()})})}
- function draw(){
-  const keep=readFields(head.flatMap(f=>f.pair||[f]),{});if($("#f_no"))Object.assign(inv,keep);
-  openSheet(`<h3>${isNew?"New invoice":"Edit invoice "+esc(inv.no)}</h3>${head.map(f=>f.pair?`<div class="f2">${f.pair.map(p=>field(p,inv[p.k])).join("")}</div>`:field(f,inv[f.k])).join("")}
-  <h2 style="margin-top:14px">Items</h2><div id="lns">${lines.map(lineHtml).join("")}</div>
-  <button class="btn w sm" id="addLn">+ Add item</button> ${D.Jobs.length?'<button class="btn w sm" id="fromJob">+ From a job</button>':""}
-  <div class="card" style="margin-top:12px;display:flex;justify-content:space-between"><b>Total</b><b id="invTot"></b></div>
-  ${field({k:"notes",label:"Private note (not printed)",type:"textarea"},inv.notes)}
-  <div class="acts"><div>${!isNew?'<button class="btn r" id="fDel">Delete invoice</button>':""}</div><div style="display:flex;gap:8px"><button class="btn w" id="fCan">Cancel</button><button class="btn g" id="fSave">Save</button></div></div>`);
-  const tot=()=>{grab();$("#invTot").textContent=ksh(lines.reduce((s,l)=>s+lineAmt(l),0))};tot();
-  $("#lns").oninput=tot;
-  $("#lns").onclick=e=>{const i=e.target.dataset.rm;if(i!==undefined){grab();lines.splice(+i,1);draw()}};
-  $("#addLn").onclick=()=>{grab();lines.push({item:"",details:"",qty:1,rate:"",job:""});draw()};
-  if($("#fromJob"))$("#fromJob").onclick=()=>{grab();const c=$("#f_client").value;const js=D.Jobs.filter(j=>(!c||j.client===c)&&j.status!=="Cancelled");if(!js.length)return toast("No jobs for this client");const pick=js.find(j=>num(j.price)-jobInvoiced(j.id)>0)||js[0];if(!c)$("#f_client").value=pick.client;lines=lines.filter(l=>l.item||l.rate);lines.push({item:pick.what||pick.type,details:"",qty:1,rate:Math.max(0,num(pick.price)-jobInvoiced(pick.id))||num(pick.price)||"",job:pick.id});draw()};
-  $("#f_client").onchange=()=>{grab();draw()};
-  $("#fCan").onclick=closeSheet;
-  $("#fSave").onclick=async e=>{grab();const h=readFields(head.flatMap(f=>f.pair||[f]).concat([{k:"notes"}]),{...inv});
-   if(!h.client)return toast("Pick the client");if(!h.no)return toast("Type the invoice number");
-   if(D.Invoices.some(x=>x.no===h.no&&x.id!==h.id))return toast("Invoice number "+h.no+" is already used");
-   const good=lines.filter(l=>l.item||num(l.rate));if(!good.length)return toast("Add at least one item");
-   if(await busy(e.target,async()=>{if(!h.id)h.id=uid();await save("Invoices",h);const old=linesOf(h.id).map(l=>l.id);const rows=good.map(l=>({id:l.id||uid(),inv:h.id,job:l.job||"",item:l.item,details:l.details,qty:l.qty,rate:l.rate}));await save("Lines",rows);await del("Lines",old.filter(id=>!rows.some(r=>r.id===id)));inv.id=h.id})){closeSheet();toast("Invoice saved");location.hash="#inv/"+inv.id;render()}};
-  if($("#fDel"))$("#fDel").onclick=async e=>{if(paysOf(inv.id).length)return toast("This invoice has payments. Delete them first (Money tab).");if(!confirm("Delete invoice "+inv.no+"?"))return;if(await busy(e.target,async()=>{await del("Lines",linesOf(inv.id).map(l=>l.id));await del("Invoices",inv.id)})){closeSheet();location.hash="#invoices";render()}};
- }
- draw();
-}
-function recordInbox(b){
- const c=D.Clients.find(x=>(x.phone||"").replace(/\D/g,"").slice(-9)===String(b.phone).replace(/\D/g,"").slice(-9));
- editMoneyIn({date:b.date,amount:num(b.amount),method:"M-Pesa",ref:b.code,client:c?c.id:"",inv:"",notes:"M-Pesa from "+b.name+" "+b.phone,_inbox:b.id});
-}
-function inboxSheet(id){
- const b=D.Inbox.find(x=>x.id===id);if(!b)return;
- openSheet(`<h3>${ksh(b.amount)} from ${esc(b.name)}</h3><p class="mut">${fdate(b.date)} ${esc(b.time)} · ${esc(b.phone)} · ${esc(b.code)}</p><div class="card" style="font-size:12.5px">${esc(b.sms)}</div>
- <p>Is this money for the business?</p><div class="acts"><button class="btn w" id="bPers">Personal, ignore</button><button class="btn g" id="bBiz">Business, record it</button></div>`);
- $("#bBiz").onclick=()=>{closeSheet();recordInbox(b)};
- $("#bPers").onclick=async e=>{if(await busy(e.target,()=>save("Inbox",{...b,status:"ignored"}))){closeSheet();toast("Marked personal");render()}};
-}
-function editRecurring(r){
- r=r||{every:"Monthly",next:today(),dueDays:7,active:"Yes",email:"Yes"};
- const fs=[{k:"client",label:"Client",type:"select",opts:clientOpts()},{k:"item",label:"What is charged (prints on the invoice)",ph:"Website hosting (monthly)"},{k:"details",label:"Details (optional)"},
- {pair:[{k:"amount",label:"Amount (KSh)",type:"number"},{k:"every",label:"Repeats",type:"select",opts:["Weekly","Monthly","Quarterly","Yearly"],blank:false}]},
- {pair:[{k:"next",label:"Next invoice date",type:"date"},{k:"dueDays",label:"Days to pay",type:"number"}]},
- {pair:[{k:"email",label:"Email it to the client?",type:"select",opts:["Yes","No"],blank:false},{k:"active",label:"Active?",type:"select",opts:["Yes","No"],blank:false}]},{k:"notes",label:"Notes",type:"textarea"}];
- const s=x=>save("Recurring",x);s.validate=x=>(!x.client&&"Pick the client")||(!x.item&&"Type what is charged")||(!num(x.amount)&&"Type the amount")||(!x.next&&"Pick the next date");
- let d=null;if(r.id){d=()=>del("Recurring",r.id);d.back="#recurring"}
- formFor(r.id?"Edit repeat invoice":"New repeat invoice",fs,r,s,d);
-}
-const AUTO_FIELDS=[["SummaryOn","Morning summary email to me (about 7 AM)","yn"],["SummaryEmail","Send my summary to (blank = my email in My details)",""],["AutoRemind","Email clients when an invoice is overdue (with the invoice PDF)","yn"],["RemindEvery","Days between reminders for the same invoice",""],["TaxOn","Turnover Tax reminder on the 15th","yn"],["TaxRate","Turnover Tax rate (%)",""],["BackupOn","Excel backup to Google Drive every Sunday","yn"]];
-function editAuto(){
- const DEF={SummaryOn:"Yes",AutoRemind:"Yes",RemindEvery:"7",TaxOn:"Yes",TaxRate:"1.5",BackupOn:"Yes"};const rec={};AUTO_FIELDS.forEach(([k])=>rec[k]=det(k)||DEF[k]||"");
- const fs=AUTO_FIELDS.map(([k,label,t])=>t==="yn"?{k,label,type:"select",opts:["Yes","No"],blank:false}:{k,label});
- formFor("Automations",fs,rec,async r=>{await save("Details",AUTO_FIELDS.map(([k])=>({id:k,value:r[k]})))});
- $("#sheetBox").insertAdjacentHTML("beforeend",`<p class="mut" style="font-size:12.5px;margin-top:14px">Reminders only go to clients who have an email saved. ${IN_APP?"M-Pesa auto-record: "+(TocholaApp.smsOn&&TocholaApp.smsOn()?"<b>ON</b>":"<b>OFF</b>")+" (More > M-Pesa auto-record).":"M-Pesa auto-record works in the phone app."}</p><button class="btn w" id="sumNow">Email me today's summary now</button>`);
- $("#sumNow").onclick=async e=>{if(await busy(e.target,()=>call({action:"summary"}))){e.target.textContent="Sent. Check your email";}};
-}
-function editDetails(){
- const rec={};DETAIL_FIELDS.forEach(([k])=>rec[k]=det(k));
- const fs=DETAIL_FIELDS.map(([k,label])=>({k,label,type:k==="PayNote"?"textarea":"text"}));
- formFor("My details (print on invoices)",fs,rec,async r=>{await save("Details",DETAIL_FIELDS.map(([k])=>({id:k,value:r[k]})))});
-}
-
-/* ---------------- views ---------------- */
-const V={};
-function rowHtml(href,title,sub,amt,amtSub){return`<div class="row" data-go="${href}"><div class="m"><b>${title}</b><small>${sub}</small></div><div class="amt">${amt}${amtSub?`<small>${amtSub}</small>`:""}</div></div>`}
-function invRow(i){const t=invTotal(i),b=t-invPaid(i),s=invStatus(i);return rowHtml("#inv/"+i.id,esc(i.no)+" · "+esc(cname(i.client)),fdate(i.date)+" "+pill(s),ksh(t),b>0?`<span class="neg">owes ${k0(b)}</span>`:"")}
-V.home=()=>{
- const y=new Date().getFullYear();
- const rec=D.MoneyIn.filter(p=>inYear(p.date,y)).reduce((s,p)=>s+num(p.amount),0);
- const spent=D.MoneyOut.filter(p=>inYear(p.date,y)).reduce((s,p)=>s+num(p.amount),0);
- const open=D.Invoices.filter(i=>invTotal(i)-invPaid(i)>0);
- const owed=open.reduce((s,i)=>s+invTotal(i)-invPaid(i),0);
- const ym=today().slice(0,7);
- const recM=D.MoneyIn.filter(p=>(p.date||"").startsWith(ym)).reduce((s,p)=>s+num(p.amount),0);
- const notInv=D.Jobs.filter(j=>j.status!=="Cancelled"&&num(j.price)>0).reduce((s,j)=>s+Math.max(0,num(j.price)-jobInvoiced(j.id)),0);
- const recent=[...D.MoneyIn.map(p=>({d:p.date,t:"in",p})),...D.MoneyOut.map(p=>({d:p.date,t:"out",p}))].sort((a,b)=>a.d<b.d?1:-1).slice(0,6);
- return`<h1>Hello ${esc((det("Owner")||"").split(" ")[0])} 👋</h1>
- <div class="kpis"><div class="kpi dark"><small>Profit ${y} (cash)</small><b>${ksh(rec-spent)}</b></div><div class="kpi"><small>Received ${y}</small><b>${ksh(rec)}</b></div><div class="kpi"><small>Spent ${y}</small><b>${ksh(spent)}</b></div><div class="kpi"><small>Owed to me</small><b class="${owed>0?"neg":""}">${ksh(owed)}</b></div></div>
- <div class="kpis" style="margin-top:10px"><div class="kpi"><small>Received this month</small><b>${ksh(recM)}</b></div><div class="kpi"><small>Work not yet invoiced</small><b>${ksh(notInv)}</b></div></div>
- ${newBox().length?`<div class="card" data-go="#money/check" style="cursor:pointer;border-color:#f59e0b;background:#fffbeb;margin-top:12px"><b>📩 ${newBox().length} M-Pesa payment${newBox().length>1?"s":""} to check</b><div class="mut" style="font-size:13px">Tap to mark each one Business or Personal</div></div>`:""}
- <div class="quick"><button class="btn g" data-act="in">+ Money in</button><button class="btn" data-act="out">− Money out</button><button class="btn w" data-act="inv">+ Invoice</button><button class="btn w" data-act="job">+ Job</button><button class="btn w" data-act="cl">+ Client</button></div>
- <h2>Waiting for payment</h2><div class="list">${open.length?open.sort((a,b)=>(a.due||a.date)<(b.due||b.date)?-1:1).map(invRow).join(""):'<div class="empty">Nobody owes you. 🎉</div>'}</div>
- <h2>Latest money</h2><div class="list">${recent.length?recent.map(r=>r.t==="in"?rowHtml("#money","↓ "+esc(cname(r.p.client)||"Money in"),fdate(r.p.date)+" · "+esc(r.p.method)+" "+esc(r.p.ref||""),`<span class="pos">+${k0(r.p.amount)}</span>`):rowHtml("#money/out","↑ "+esc(r.p.what||r.p.category),fdate(r.p.date)+" · "+esc(r.p.category),`<span class="neg">−${k0(r.p.amount)}</span>`)).join(""):'<div class="empty">Nothing yet</div>'}</div>`;
-};
-V.clients=()=>{
- const q=(V.clients.q||"").toLowerCase();
- const cs=D.Clients.filter(c=>!q||(c.name+c.contact+c.phone+c.business).toLowerCase().includes(q)).map(c=>({c,s:clientStats(c.id)})).sort((a,b)=>b.s.bal-a.s.bal||a.c.name.localeCompare(b.c.name));
- return`<h1>Clients <span class="mut" style="font-size:15px">${D.Clients.length}</span></h1><div class="toolbar"><input id="q" placeholder="Search clients" value="${esc(V.clients.q||"")}"><button class="btn g" data-act="cl">+ Client</button></div>
- <div class="list">${cs.length?cs.map(({c,s})=>rowHtml("#client/"+c.id,esc(c.name),esc([c.business,c.phone].filter(Boolean).join(" · "))+` · ${s.jobs} job${s.jobs===1?"":"s"}`,ksh(s.rec),s.bal>0?`<span class="neg">owes ${k0(s.bal)}</span>`:"received")).join(""):'<div class="empty">No clients yet</div>'}</div>`;
-};
-V.client=id=>{
- const c=D.Clients.find(x=>x.id===id);if(!c)return'<div class="empty">Client not found</div>';
- const s=clientStats(id);const js=D.Jobs.filter(j=>j.client===id);const is=D.Invoices.filter(i=>i.client===id).sort((a,b)=>a.date<b.date?1:-1);const ps=D.MoneyIn.filter(p=>p.client===id).sort((a,b)=>a.date<b.date?1:-1);
- const tel=(c.phone||"").split("/")[0].replace(/\D/g,"");const wa=tel?("254"+tel.replace(/^0/,"").replace(/^254/,"")):"";
- return`<p class="noprint"><a href="#clients">← Clients</a></p><h1>${esc(c.name)}</h1>
- <div class="card">${[["Contact",c.contact],["Phone",c.phone],["Email",c.email],["Location",c.location],["Business",c.business],["Client since",fdate(c.since)],["Notes",c.notes]].filter(x=>x[1]).map(([a,b])=>`<div><span class="mut">${a}:</span> ${esc(b)}</div>`).join("")}
- <div class="quick" style="margin-bottom:0">${tel?`<a class="btn w sm" href="tel:${tel}">Call</a><a class="btn w sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button class="btn w sm" data-act="editcl" data-id="${id}">Edit</button></div></div>
- <div class="kpis"><div class="kpi"><small>Invoiced</small><b>${ksh(s.inv)}</b></div><div class="kpi"><small>Received</small><b>${ksh(s.rec)}</b></div><div class="kpi ${s.bal>0?"dark":""}"><small>Owes me</small><b>${ksh(s.bal)}</b></div><div class="kpi"><small>Jobs</small><b>${s.jobs}</b></div></div>
- <div class="quick"><button class="btn w sm" data-act="job" data-c="${id}">+ Job</button><button class="btn w sm" data-act="inv" data-c="${id}">+ Invoice</button></div>
- <h2>Jobs</h2><div class="list">${js.length?js.map(jobRow).join(""):'<div class="empty">No jobs</div>'}</div>
- <h2>Invoices</h2><div class="list">${is.length?is.map(invRow).join(""):'<div class="empty">No invoices</div>'}</div>
- <h2>Payments</h2><div class="list">${ps.length?ps.map(p=>rowHtml("pay:"+p.id,fdate(p.date)+" · "+esc(p.method),esc(p.ref||"")+" "+esc(invNo(p.inv)),`<span class="pos">${k0(p.amount)}</span>`)).join(""):'<div class="empty">No payments</div>'}</div>`;
-};
-const invNo=iid=>{const i=D.Invoices.find(x=>x.id===iid);return i?i.no:""};
-function jobRow(j){const ni=num(j.price)>0&&j.status!=="Cancelled"?num(j.price)-jobInvoiced(j.id):0;return rowHtml("job:"+j.id,esc(j.code)+" · "+esc(j.what||j.type),esc(cname(j.client))+" · "+esc(j.type||"")+" · "+esc(j.status),j.price===""?'<span class="mut">no price</span>':ksh(j.price),ni>0?`<span class="neg">not invoiced ${k0(ni)}</span>`:"")}
-V.jobs=()=>{
- const st=V.jobs.st||"Open";
- const open=j=>!["Done","Handed over","Cancelled"].includes(j.status);
- const js=D.Jobs.filter(j=>st==="All"||(st==="Open"?open(j):!open(j))).sort((a,b)=>(a.date||"")<(b.date||"")?1:-1);
- return`<h1>Jobs</h1><div class="seg" data-seg="jobs">${["Open","Finished","All"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">${x}</button>`).join("")}</div>
- <div class="toolbar"><button class="btn g" data-act="job">+ Job</button></div><div class="list">${js.length?js.map(jobRow).join(""):'<div class="empty">No jobs here</div>'}</div>`;
-};
-V.invoices=()=>{
- const st=V.invoices.st||"Unpaid";
- const is=D.Invoices.filter(i=>st==="All"||(st==="Paid")===(invStatus(i)==="Paid")).sort((a,b)=>a.date<b.date?1:-1);
- return`<h1>Invoices</h1><div class="seg" data-seg="invoices">${["Unpaid","Paid","All"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">${x}</button>`).join("")}</div>
- <div class="toolbar"><button class="btn g" data-act="inv">+ Invoice</button></div><div class="list">${is.length?is.map(invRow).join(""):'<div class="empty">No invoices here</div>'}</div>`;
-};
-V.inv=id=>{
- const i=D.Invoices.find(x=>x.id===id);if(!i)return'<div class="empty">Invoice not found</div>';
- const c=client(i.client),ls=linesOf(id),ps=paysOf(id),t=invTotal(i),b=t-invPaid(i);
- const due=i.due?fdateL(i.due):(i.dueNote||"On receipt");
- const bank=det("BankName")?`<div>Bank: ${esc(det("BankName"))} · ${esc(det("BankAcc"))}${det("BankBranch")?" · "+esc(det("BankBranch"))+" branch":""}</div>`:"";
- const tel=(c.phone||"").split("/")[0].replace(/\D/g,"");const wa=tel?("254"+tel.replace(/^0/,"").replace(/^254/,"")):"";
- const msg=`Hello ${c.contact||c.name}, this is ${det("Owner")} from ${det("CoName")}. Invoice ${i.no}: total ${ksh(t)}${b>0?`, balance due ${ksh(b)} (${due})`:", paid in full. Thank you!"}.${b>0?` Pay via M-Pesa ${det("MpesaHow")} ${det("MpesaNo")} (${det("MpesaName")}).`:""}`;
- return`<div class="noprint"><p><a href="#invoices">← Invoices</a></p>
- <div class="quick"><button class="btn g" data-act="print">Save PDF / Print</button>${b>0?`<button class="btn" data-act="in" data-inv="${id}">+ Record payment</button>`:""}<a class="btn w" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">WhatsApp client</a><button class="btn w" data-act="editinv" data-id="${id}">Edit</button></div>
- <p class="mut" style="font-size:12.5px">Tip: to send the PDF, tap <b>Save PDF / Print</b> and choose "Save as PDF", then attach it on WhatsApp or email.</p></div>
- <div class="paper"><div class="hd"><div><div class="wm">${esc((det("CoName")||"").toLowerCase())}</div><div class="tag">${esc(det("CoTag"))}</div></div><div class="ti">INVOICE<small>${esc(det("CoWeb"))}</small></div></div>
- <div class="bd"><div class="three"><div><div class="lb">From</div><b>${esc(det("CoName"))}</b><br>${esc(det("Owner"))}<br>${esc(det("CoPhone"))}<br>${esc(det("CoEmail"))}<br>${esc(det("CoWeb"))}<br><b>KRA PIN: ${esc(det("CoKRA")||"__________")}</b></div>
- <div><div class="lb">Billed to</div><b>${esc(c.name)}</b>${[c.contact,c.location,c.phone,c.email].filter(Boolean).map(x=>"<br>"+esc(x)).join("")}</div>
- <div class="r"><div class="lb">Invoice no.</div><b>${esc(i.no)}</b><div class="lb" style="margin-top:6px">Date</div>${fdateL(i.date)}<div class="lb" style="margin-top:6px">Due</div><b>${esc(due)}</b></div></div>
- <table><tr><th>DESCRIPTION</th><th class="n">QTY</th><th class="n">RATE (KSH)</th><th class="n">AMOUNT (KSH)</th></tr>
- ${ls.map(l=>`<tr><td><b>${esc(l.item)}</b>${l.details?`<div class="dt">${esc(l.details)}</div>`:""}</td><td class="n">${l.qty===""?1:esc(l.qty)}</td><td class="n">${k0(l.rate)}</td><td class="n">${k0(lineAmt(l))}</td></tr>`).join("")}</table>
- <table style="margin-top:8px"><tr class="tot"><td class="n"><b>Total</b></td><td class="n" style="width:140px"><b>${ksh(t)}</b></td></tr>
- ${ps.map(p=>`<tr class="tot"><td class="n">Less: paid ${fdate(p.date)} (${esc(p.method)}${p.ref?" "+esc(p.ref):""})</td><td class="n pos">- ${ksh(p.amount)}</td></tr>`).join("")}
- <tr class="due"><td>BALANCE DUE</td><td class="n">${b>0?ksh(b):"PAID IN FULL"}</td></tr></table>
- <div class="pay"><div class="lb">How to pay</div><b>M-Pesa ${esc(det("MpesaHow"))}: ${esc(det("MpesaNo"))} (${esc(det("MpesaName"))})</b>${bank}<div class="dt" style="margin-top:6px">${esc(det("PayNote"))}</div></div>
- <p class="thanks">Thank you for your business.</p></div>
- <div class="ft">${[det("CoName"),det("CoWeb"),det("CoPhone"),det("CoEmail")].map(esc).join("  ·  ")}</div><div class="so">${esc(det("Socials"))}</div></div>`;
-};
-const newBox=()=>(D.Inbox||[]).filter(x=>x.status==="new").sort((a,b)=>a.date<b.date?1:-1);
-V.money=arg=>{
- if(arg==="check"){V.money.st="Check";history.replaceState(null,"","#money")}
- const st=V.money.st||"In";
- if(st==="Check"){const bx=newBox();return`<h1>Money</h1><div class="seg" data-seg="money">${["In","Out","Check"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">${x==="Check"?"To check ("+bx.length+")":"Money "+x.toLowerCase()}</button>`).join("")}</div>
- <p class="mut" style="font-size:13px">M-Pesa payments from numbers that are not saved on a client. Tap one: <b>Business</b> records it, <b>Personal</b> ignores it.</p>
- <div class="list">${bx.length?bx.map(b=>rowHtml("box:"+b.id,esc(b.name)+" · "+esc(b.phone),fdate(b.date)+" "+esc(b.time)+" · "+esc(b.code),`<span class="pos">+${k0(b.amount)}</span>`)).join(""):'<div class="empty">Nothing to check 👍</div>'}</div>`}
- const y=V.money.y||String(new Date().getFullYear());
- const yrs=[...new Set([...D.MoneyIn,...D.MoneyOut].map(p=>(p.date||"").slice(0,4)).filter(Boolean).concat([String(new Date().getFullYear())]))].sort().reverse();
- const rows=(st==="In"?D.MoneyIn:D.MoneyOut).filter(p=>inYear(p.date,y)).sort((a,b)=>a.date<b.date?1:-1);
- const tot=rows.reduce((s,p)=>s+num(p.amount),0);
- return`<h1>Money</h1><div class="seg" data-seg="money">${["In","Out","Check"].map(x=>`<button class="${x===st?"on":""}" data-v="${x}">${x==="Check"?"To check ("+newBox().length+")":"Money "+x.toLowerCase()}</button>`).join("")}</div>
- <div class="toolbar"><select id="yr">${yrs.map(x=>`<option${x===y?" selected":""}>${x}</option>`).join("")}</select><button class="btn ${st==="In"?"g":""}" data-act="${st==="In"?"in":"out"}">${st==="In"?"+ Money in":"− Money out"}</button></div>
- <div class="card" style="display:flex;justify-content:space-between"><b>Total ${st==="In"?"received":"spent"} ${y}</b><b class="${st==="In"?"pos":"neg"}">${ksh(tot)}</b></div>
- <div class="list">${rows.length?rows.map(p=>st==="In"?rowHtml("pay:"+p.id,esc(cname(p.client)||"Money in"),fdate(p.date)+" · "+esc(p.method)+" "+esc(p.ref||"")+(p.inv?" · "+esc(invNo(p.inv)):""),`<span class="pos">+${k0(p.amount)}</span>`):rowHtml("exp:"+p.id,esc(p.what||p.category),fdate(p.date)+" · "+esc(p.category)+(p.paidTo?" · "+esc(p.paidTo):"")+(p.rebill==="Yes"?" · <b>rebill "+esc(cname(p.client))+"</b>":""),`<span class="neg">−${k0(p.amount)}</span>`)).join(""):'<div class="empty">Nothing recorded</div>'}</div>`;
-};
-V.recurring=()=>{const rs=(D.Recurring||[]).slice().sort((a,b)=>(a.next||"")<(b.next||"")?-1:1);return`<p><a href="#more">← More</a></p><h1>Repeat invoices</h1>
- <p class="mut" style="font-size:13px">Charges that repeat (hosting, domains, retainers). On the date, the invoice is created by itself${""} and, if you choose, emailed to the client with the PDF.</p>
- <div class="toolbar"><button class="btn g" data-act="rec">+ Repeat invoice</button></div>
- <div class="list">${rs.length?rs.map(r=>rowHtml("rec:"+r.id,esc(r.item)+" · "+esc(cname(r.client)),esc(r.every)+" · next "+fdate(r.next)+(r.active==="No"?" · <b>paused</b>":""),ksh(r.amount))).join(""):'<div class="empty">No repeat invoices yet</div>'}</div>`};
-V.more=()=>`<h1>More</h1><div class="list">
- ${rowHtml("#reports","📊 Reports","Year summary, months, type of work, spending","")}
- ${rowHtml("auto:","⚙ Automations","Morning summary, client reminders, tax reminder, backup","")}
- ${rowHtml("#recurring","🔁 Repeat invoices","Hosting, domains, retainers: invoiced by themselves",(D.Recurring||[]).filter(r=>r.active!=="No").length||"")}
- ${IN_APP&&TocholaApp.smsOn?rowHtml("sms:","📩 M-Pesa auto-record: "+(TocholaApp.smsOn()?"ON":"OFF"),"Reads M-Pesa 'received' messages and records client payments by themselves",""):""}
- ${rowHtml("details:","🏢 My details","Company name, KRA PIN, M-Pesa, bank: what prints on invoices","")}
- ${rowHtml("pin:","🔒 Change my PIN","","")}
- ${det("SheetUrl")?rowHtml("sheet:","📄 Open my Google Sheet","Your records. File > Download > Excel for a copy","") :""}
- ${rowHtml("csv:","⬇ Download backup","All records as a JSON file","")}
- ${IN_APP?rowHtml("bubble:","🫧 Floating bubble: "+(TocholaApp.bubbleOn()?"ON":"OFF"),"Tap to turn "+(TocholaApp.bubbleOn()?"off":"on")+". The bubble stays on your screen over other apps.",""):rowHtml("install:","📲 Install on this phone / computer","","")}
- ${rowHtml("out:","Sign out of this device","","")}</div>
- <p class="mut" style="font-size:12px">${isDemo()?"<b>DEMO MODE</b> (sample data, saved on this device only). ":""}Last synced: ${LS.get("synced")?new Date(LS.get("synced")).toLocaleString("en-GB"):"never"}</p>`;
-V.reports=()=>{
- const y=V.reports.y||String(new Date().getFullYear());
- const yrs=[...new Set([...D.MoneyIn,...D.MoneyOut,...D.Invoices].map(p=>(p.date||"").slice(0,4)).filter(Boolean).concat([String(new Date().getFullYear())]))].sort().reverse();
- const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
- const sumBy=(arr,f,mm)=>arr.filter(p=>(p.date||"").startsWith(y+"-"+mm)).reduce((s,p)=>s+f(p),0);
- let T=[0,0,0];
- const mrows=M.map((m,i)=>{const mm=String(i+1).padStart(2,"0");const a=sumBy(D.Invoices,invTotal,mm),b=sumBy(D.MoneyIn,p=>num(p.amount),mm),c=sumBy(D.MoneyOut,p=>num(p.amount),mm);T[0]+=a;T[1]+=b;T[2]+=c;return`<tr><td>${m}</td><td class="n">${k0(a)}</td><td class="n">${k0(b)}</td><td class="n">${k0(c)}</td><td class="n ${b-c<0?"neg":""}">${k0(b-c)}</td></tr>`}).join("");
- const byType=LISTS.types.map(t=>{const js=D.Jobs.filter(j=>j.type===t&&inYear(j.date,y));return[t,js.length,js.reduce((s,j)=>s+num(j.price),0),js.reduce((s,j)=>s+jobInvoiced(j.id),0)]}).filter(r=>r[1]);
- const byCat=LISTS.cats.map(c=>[c,D.MoneyOut.filter(p=>p.category===c&&inYear(p.date,y)).reduce((s,p)=>s+num(p.amount),0)]).filter(r=>r[1]);
- const byCl=D.Clients.map(c=>[c.name,D.MoneyIn.filter(p=>p.client===c.id&&inYear(p.date,y)).reduce((s,p)=>s+num(p.amount),0),clientStats(c.id).bal]).filter(r=>r[1]||r[2]).sort((a,b)=>b[1]-a[1]);
- return`<p><a href="#more">← More</a></p><h1>Reports</h1><div class="toolbar"><select id="ryr">${yrs.map(x=>`<option${x===y?" selected":""}>${x}</option>`).join("")}</select><button class="btn w sm" data-act="print">Print / PDF</button></div>
- <div class="kpis"><div class="kpi"><small>Invoiced ${y}</small><b>${ksh(T[0])}</b></div><div class="kpi"><small>Received</small><b>${ksh(T[1])}</b></div><div class="kpi"><small>Spent</small><b>${ksh(T[2])}</b></div><div class="kpi dark"><small>Profit (cash)</small><b>${ksh(T[1]-T[2])}</b></div></div>
- <h2>By month</h2><div class="tw"><table class="t"><tr><th>Month</th><th class="n">Invoiced</th><th class="n">Received</th><th class="n">Spent</th><th class="n">Profit</th></tr>${mrows}<tr><td><b>Total</b></td><td class="n"><b>${k0(T[0])}</b></td><td class="n"><b>${k0(T[1])}</b></td><td class="n"><b>${k0(T[2])}</b></td><td class="n"><b>${k0(T[1]-T[2])}</b></td></tr></table></div>
- <h2>By client</h2><div class="tw"><table class="t"><tr><th>Client</th><th class="n">Received ${y}</th><th class="n">Owes me now</th></tr>${byCl.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${k0(r[1])}</td><td class="n ${r[2]>0?"neg":""}">${k0(r[2])}</td></tr>`).join("")||'<tr><td colspan="3" class="mut">Nothing yet</td></tr>'}</table></div>
- <h2>By type of work (jobs started ${y})</h2><div class="tw"><table class="t"><tr><th>Type</th><th class="n">Jobs</th><th class="n">Agreed</th><th class="n">Invoiced</th></tr>${byType.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${k0(r[2])}</td><td class="n">${k0(r[3])}</td></tr>`).join("")||'<tr><td colspan="4" class="mut">Nothing yet</td></tr>'}</table></div>
- <h2>Spending by category</h2><div class="tw"><table class="t"><tr><th>Category</th><th class="n">Amount</th></tr>${byCat.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${k0(r[1])}</td></tr>`).join("")||'<tr><td colspan="2" class="mut">Nothing yet</td></tr>'}</table></div>
- <p class="mut" style="font-size:12px">Profit is on a cash basis: money received minus money spent in the year.</p>`;
-};
-
-/* ---------------- router + events ---------------- */
-function render(){
- if(!D)return;
- const h=(location.hash||"#home").slice(1);const [v,arg]=h.split("/");
- const view=V[v]?v:"home";
- $("#app").innerHTML=V[view](arg);
- const tab={client:"clients",inv:"invoices",reports:"more",recurring:"more"}[view]||view;
- document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab));
- const q=$("#q");if(q){q.oninput=()=>{V.clients.q=q.value;const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)}}
- const yr=$("#yr");if(yr)yr.onchange=()=>{V.money.y=yr.value;render()};
- const ryr=$("#ryr");if(ryr)ryr.onchange=()=>{V.reports.y=ryr.value;render()};
-}
-window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
-$("#app").addEventListener("click",async e=>{
- const seg=e.target.closest("[data-seg] button");if(seg){V[seg.parentNode.dataset.seg].st=seg.dataset.v;render();return}
- const a=e.target.closest("[data-act]");
- if(a){const t=a.dataset.act;
-  if(t==="in")editMoneyIn(null,a.dataset.inv);else if(t==="out")editMoneyOut();else if(t==="inv")editInvoice(null,a.dataset.c);else if(t==="job")editJob(null,a.dataset.c);else if(t==="cl")editClient();
-  else if(t==="editcl")editClient({...D.Clients.find(c=>c.id===a.dataset.id)});else if(t==="editinv")editInvoice(D.Invoices.find(i=>i.id===a.dataset.id));
-  else if(t==="print")doPrint();else if(t==="rec")editRecurring();
-  return}
- const r=e.target.closest("[data-go]");if(!r)return;
- const g=r.dataset.go;
- if(g.startsWith("#"))location.hash=g;
- else{const[k,id]=g.split(":");
-  if(k==="job")editJob({...D.Jobs.find(j=>j.id===id)});
-  else if(k==="pay")editMoneyIn({...D.MoneyIn.find(p=>p.id===id)});
-  else if(k==="exp")editMoneyOut({...D.MoneyOut.find(p=>p.id===id)});
-  else if(k==="details")editDetails();
-  else if(k==="auto")editAuto();
-  else if(k==="rec")editRecurring({...D.Recurring.find(r=>r.id===id)});
-  else if(k==="box")inboxSheet(id);
-  else if(k==="sms"){TocholaApp.sms(!TocholaApp.smsOn());setTimeout(render,800)}
-  else if(k==="pin")changePin();
-  else if(k==="sheet")window.open(det("SheetUrl"),"_blank");
-  else if(k==="csv")backup();
-  else if(k==="install")installHelp();
-  else if(k==="bubble"){TocholaApp.bubble(!TocholaApp.bubbleOn());setTimeout(render,600)}
-  else if(k==="out"){if(confirm("Sign out of this device?"))signOut()}
- }
+// scroll progress bar
+window.addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);document.getElementById('bar').style.width=(p*100)+'%'},{passive:true});
+// typing effect
+(function(){
+  var el=document.getElementById('ty');
+  var words=['an Accountant.','a Systems Builder.','a Web Developer.','a Teacher &amp; Trainer.'.replace('&amp;','&')],w=0,i=0,del=false;
+  (function tick(){
+    var t=words[w];
+    if(del){i--;if(i<=0){del=false;w=(w+1)%words.length;t=words[w]}}
+    else{i++;if(i>=t.length){del=true;el.textContent=t;return setTimeout(tick,1700)}}
+    el.textContent=words[w].slice(0,Math.max(i,0));
+    setTimeout(tick,del?35:70);
+  })();
+  setTimeout(function(){},0);
+})();
+// demo buttons on the project cards (same order as the cards on the page)
+// walk = the walkthrough page in work/<folder>/ ; live = the real site if it is online (adds a second button).
+// If a walkthrough is missing, the button falls back to asking on WhatsApp.
+var DEMOS=[
+  {name:'Tabby T',walk:'work/tabby-t/index.html'},
+  {name:'Biashara',walk:'work/biashara/index.html'},
+  {name:'the Café ordering system',walk:'work/cafe/index.html',live:'https://rasunas.com'},
+  {name:'My Account ledger',walk:'work/my-account/index.html'},
+  {name:'the Business books',walk:'work/business-books/index.html'},
+  {name:'PDF Signer',walk:'work/pdf-signer/index.html'},
+  {name:'Mtaa Yangu',walk:'work/mtaa-yangu/index.html'},
+  {name:'DJ2san',walk:'work/dj2san/index.html'},
+  {name:'MacFlex',walk:'work/macflex/index.html'},
+  {name:'Kaka Tech',walk:'work/kaka-tech/index.html'},
+  {name:'Sokoni Hub',walk:'work/sokoni-hub/index.html'}
+];
+document.querySelectorAll('.proj .body').forEach(function(b,i){
+  var d=DEMOS[i];if(!d)return;
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-top:22px';
+  var a=document.createElement('a');a.className='btn demo';a.style.marginTop='0';
+  if(d.walk){a.href=d.walk;a.textContent='See the walkthrough →'}
+  else{a.href='https://wa.me/254726630656?text='+encodeURIComponent('Hi Tom, I would like to see a demo of '+d.name+'.');a.target='_blank';a.rel='noopener';a.textContent='Request a demo →'}
+  wrap.appendChild(a);
+  if(d.live){var l=document.createElement('a');l.className='btn ghost demo';l.style.marginTop='0';l.href=d.live;l.target='_blank';l.rel='noopener';l.textContent='Visit live site ↗';wrap.appendChild(l)}
+  b.appendChild(wrap);
 });
-function changePin(){
- openSheet(`<h3>Change my PIN</h3>${field({k:"np",label:"New PIN (at least 4 digits)",type:"password"})}${field({k:"np2",label:"Type it again",type:"password"})}<div class="acts"><span></span><div style="display:flex;gap:8px"><button class="btn w" id="fCan">Cancel</button><button class="btn g" id="fSave">Change PIN</button></div></div>`);
- $("#fCan").onclick=closeSheet;
- $("#fSave").onclick=async e=>{const a=$("#f_np").value,b=$("#f_np2").value;if(!/^\d{4,}$/.test(a))return toast("At least 4 digits");if(a!==b)return toast("The two PINs differ");if(await busy(e.target,()=>call({action:"pin",newPin:a}))){closeSheet();toast("PIN changed")}};
-}
-function doPrint(){if(window.TocholaApp)TocholaApp.print();else window.print()}
-const IN_APP=!!window.TocholaApp;
-function tcAction(a){if(!D||!TOKEN)return;closeSheet();if(a==="check"){location.hash="#money/check";render()}else if(a==="in")editMoneyIn();else if(a==="out")editMoneyOut();else if(a==="inv")editInvoice();else if(a==="job")editJob();else if(a==="cl")editClient()}
-function backup(){if(IN_APP){TocholaApp.share("Tochola.co backup "+today(),JSON.stringify(D));return}const blob=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="Tochola.co-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-let deferredInstall=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#instBtn").classList.remove("hidden")});
-$("#instBtn").onclick=()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall=null;$("#instBtn").classList.add("hidden")}};
-function installHelp(){
- if(deferredInstall){deferredInstall.prompt();deferredInstall=null;return}
- openSheet(`<h3>Install Tochola.co</h3><p><b>Android (Chrome):</b> tap the ⋮ menu (top right) → <b>Add to Home screen</b> / <b>Install app</b>.</p><p><b>iPhone (Safari):</b> tap Share ⬆ → <b>Add to Home Screen</b>.</p><p><b>Computer (Chrome or Edge):</b> click the install icon ⊕ at the right end of the address bar, or menu → <b>Apps</b> → <b>Install Tochola.co</b>.</p><p class="mut">If you already installed it, you are using the app now.</p><div class="acts"><span></span><button class="btn g" id="fCan">OK</button></div>`);
- $("#fCan").onclick=closeSheet;
-}
-$("#syncBtn").onclick=()=>sync(false);
-
-/* ---------------- sign in ---------------- */
-function showLogin(){
- $("#login").classList.remove("hidden");$("#app").classList.add("hidden");$("#nav").classList.add("hidden");$("#syncBtn").classList.add("hidden");
- $("#linkBox").classList.toggle("hidden",!!API);$("#apiIn").value=API;
-}
-function giveAuth(){if(IN_APP&&TocholaApp.setAuth)TocholaApp.setAuth(isDemo()?"":API,isDemo()?"":TOKEN)}
-function showApp(){giveAuth();$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#nav").classList.remove("hidden");$("#syncBtn").classList.remove("hidden");render()}
-function signOut(keepLink){TOKEN="";D=null;LS.del("token");LS.del("data");if(IN_APP&&TocholaApp.setAuth)TocholaApp.setAuth("","");if(!keepLink){}showLogin()}
-$("#chgLink").onclick=e=>{e.preventDefault();$("#linkBox").classList.remove("hidden")};
-$("#loginBtn").onclick=async()=>{
- const link=$("#apiIn").value.trim();
- if(!$("#linkBox").classList.contains("hidden")){
-  if(link!=="demo"&&!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(link)){$("#loginErr").textContent="Paste the Web app link from Google (starts with https://script.google.com/)";return}
-  API=link;LS.set("api",API);
- }
- if(!API){$("#linkBox").classList.remove("hidden");$("#loginErr").textContent="Paste the Google link first";return}
- $("#loginErr").textContent="";$("#loginBtn").disabled=true;$("#loginBtn").textContent="Signing in…";
- try{const j=await call({action:"login",pin:$("#pinIn").value.trim()});if(!j.token)throw new Error("Wrong PIN");TOKEN=j.token;LS.set("token",TOKEN);$("#pinIn").value="";await sync(true);if(!D)throw new Error("Could not load your records");showApp()}
- catch(e){$("#loginErr").textContent=e.message}
- $("#loginBtn").disabled=false;$("#loginBtn").textContent="Sign in";
-};
-$("#pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginBtn").click()});
-
-const START_ACT=new URLSearchParams(location.search).get("act");
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&TOKEN&&D)render()});
-if(TOKEN&&API&&D){showApp();sync(true);if(START_ACT)setTimeout(()=>tcAction(START_ACT),50)}else if(TOKEN&&API){sync(true).then(()=>D?showApp():showLogin())}else showLogin();
-if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+// animated counters
+document.querySelectorAll('[data-n]').forEach(function(el){
+  var n=+el.dataset.n,done=false;
+  new IntersectionObserver(function(es,o){
+    if(es[0].isIntersecting&&!done){done=true;var s=null;
+      (function f(t){s=s||t;var p=Math.min((t-s)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(performance.now());
+      o.disconnect()}
+  }).observe(el);
+});
+// highlight the nav link of the section in view
+(function(){
+  var links={};document.querySelectorAll('#menu a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY+120,cur=null;
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id});
+    Object.keys(links).forEach(function(id){links[id].classList.toggle('active',id===cur)});
+  },{passive:true});
+})();
+// card spotlight follows the mouse
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+// scroll reveal
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
+document.getElementById('qf').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var f=ev.target;
+  var t='Hi Tom, my name is '+f.n.value+' ('+f.c.value+'). I need: '+f.s.value+'.\n\n'+f.m.value;
+  var ok=document.getElementById('ok');
+  function done(msg){ok.textContent=msg;ok.style.display='block';f.reset();setTimeout(function(){ok.style.display='none'},7000)}
+  function wa(){window.open('https://wa.me/254726630656?text='+encodeURIComponent(t),'_blank');done('✅ Opening WhatsApp. Press Send there to deliver your message.')}
+  if(!FORMSPREE){wa();return}
+  fetch('https://formspree.io/f/'+FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:f.n.value,contact:f.c.value,service:f.s.value,message:f.m.value,_gotcha:f._gotcha.value,_subject:'Portfolio enquiry: '+f.s.value})})
+    .then(function(r){if(r.ok)done('✅ Message sent! I will reply shortly.');else wa()}).catch(wa);
+});
+</script>
+<script>
+// cursor glow on cards and hero (separate from the main script so nothing else can stop it)
+document.addEventListener('mousemove',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var c=t.closest('.card');
+  if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  var h=t.closest('.hero');
+  if(h){var q=h.getBoundingClientRect();h.style.setProperty('--hx',(e.clientX-q.left)+'px');h.style.setProperty('--hy',(e.clientY-q.top)+'px')}
+});
 </script>
 </body>
 </html>
